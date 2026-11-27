@@ -199,3 +199,184 @@
  .rc-model-library{grid-template-columns:1fr}
  .rc-subpanel-top{flex-wrap:wrap}
 }
+
+
+/* Visual edition 2026-11 — existing VascuQuest identity, editorial / instrument.
+   Presentation only: no scientific data, chart scaling or JS changes. */
+:root{--vq-rule:#c5d0cf;--vq-accent:#994752;--vq-paper:#f6f7f5;--vq-soft:#e7eeeb;--vq-night:#09141c}
+.site-header{background:rgba(246,247,245,.98)}
+.header-inner{gap:clamp(1.25rem,2.5vw,2.5rem)}
+.desktop-nav{font-size:.8125rem;gap:clamp(1rem,2vw,2rem)}
+.header-cta{min-height:2.75rem;border-color:var(--ink);font-size:.8125rem}
+.hero{padding-top:1.5rem;position:relative;background:var(--vq-paper)}
+.hero-grid{gap:clamp(2rem,4vw,4rem);align-items:stretch;min-height:0}
+.hero-copy{padding:clamp(2.5rem,5.5vw,5.5rem) 0 1.5rem;justify-content:center}
+.hero h1{font-size:clamp(3.25rem,5.7vw,5.75rem);line-height:1.01;letter-spacing:-.068em;max-width:13ch;margin:1.75rem 0 1.5rem;text-wrap:balance}
+.hero h1 .serif-accent{display:block;white-space:normal;color:var(--vq-accent);line-height:1.08}
+.hero-text{font-size:clamp(1rem,1.35vw,1.1875rem);line-height:1.65;color:var(--ink2);max-width:32rem}
+.eyebrow{font-size:.6875rem;letter-spacing:.13em}
+.hero-actions{margin-top:2rem;gap:.75rem;flex-wrap:wrap}
+.button{font-size:.875rem;min-height:3.5rem;padding-inline:1.25rem;gap:1rem}
+.button-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.button-dark:hover{background:#2b454e;border-color:#2b454e}
+.button-outline{border-color:#9eaeaf}
+.hero-footer{padding-top:2.5rem;color:#566c73;font-size:.625rem}
+.hero-scroll{white-space:nowrap}
+.hero-visual.endovascular-visual{min-height:0;aspect-ratio:660/700;width:100%;max-height:none;border:1px solid #304853;border-radius:0;box-shadow:0 1.25rem 3rem #142a3526;align-self:center}
+.endovascular-visual::after{z-index:2;box-shadow:inset 0 0 3rem #02081042}
+.endovascular-visual .visual-topline,.endovascular-visual .visual-bottomline{left:1.25rem;right:1.25rem;gap:.5rem;font-size:.625rem}
+.endovascular-visual .visual-topline{top:1.25rem;padding-bottom:.75rem;border-bottom:1px solid #aac1c84a}
+.endovascular-visual .visual-bottomline{bottom:1.25rem;padding-top:.75rem;border-top:1px solid #aac1c84a}
+.visual-label{display:inline-flex;align-items:center;white-space:nowrap}
+.visual-label .v-dot{flex:none}
+.endovascular-visual .visual-badge{right:1.25rem;bottom:4rem;border-color:#b9cfd46b;background:#0c1b24f2;padding:.75rem 1rem;font-size:.75rem}
+.visual-disclaimer{display:block;font:400 .625rem/1.45 var(--mono);color:#c5d5d9;margin-top:.375rem}
+.hero-stats{margin-top:2rem;padding:1.625rem 2rem;background:var(--ink);color:#f5f7f5;border:0;gap:0}
+.stat{padding:0 1.5rem;border-color:#8ea3a54d;gap:.5rem}
+.stat:first-child{padding-left:0}
+.stat strong{font-size:clamp(2.25rem,3.5vw,3.5rem);font-weight:500;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.stat strong span{color:#f0b0ad;font-size:.7em}
+.stat>span{color:#c3d3d5;font-size:.6875rem;letter-spacing:.08em}
+.frontiers,.capabilities,.evidence,.science-process{padding-block:clamp(4.5rem,8vw,8rem)}
+.section-heading{margin-bottom:2.5rem;gap:2rem}
+.section-heading h2,.process-intro h2,.evidence-copy h2{line-height:1.06}
+.section-heading em,.process-intro em,.evidence-copy em{color:var(--vq-accent)}
+.kicker{font-size:.6875rem;letter-spacing:.12em;margin-bottom:1rem}
+.section-sidecopy,.process-intro>p:last-child,.evidence-copy>p:not(.kicker){color:var(--ink2)}
+.frontier-grid{gap:1rem}
+.frontier-card{min-height:0;background:#fff;border-color:var(--vq-rule);transition:none}
+.frontier-card:hover{transform:none;box-shadow:none}
+.frontier-head{height:auto;min-height:3.75rem;padding:1rem 1.5rem;border-bottom:1px solid var(--vq-rule);font-size:.625rem;color:var(--ink2)}
+.frontier-arrow{display:none}
+.frontier-visual{height:clamp(11rem,16vw,15rem);background-color:#e9eeeb;border-bottom:1px solid var(--vq-rule)}
+.frontier-content{padding:1.5rem;margin-top:0;flex:1;display:flex;flex-direction:column}
+.frontier-content h3{font-size:clamp(1.5rem,2.2vw,2rem);margin-bottom:1rem}
+.frontier-content .micro{color:#824550;font-size:.625rem}
+.frontier-content>p:last-child{font-size:.9375rem;line-height:1.65;color:var(--ink2)}
+.science-process{background:#e7eeeb}
+.process-flow{margin-top:3rem;background:#f6f7f5;border-color:var(--vq-rule)}
+.flow-step{min-height:11rem;padding:1.5rem;border-color:var(--vq-rule)}
+.flow-step:first-child{padding-left:1.5rem}
+.flow-number{color:#596e75}
+.flow-step small{color:#41575f;font-size:.8125rem}
+.flow-symbol{color:var(--vq-accent)}
+.laboratory{padding-block:clamp(5rem,8vw,8rem);background:#0b131b}
+.lab-heading{margin-bottom:2.5rem}
+.lab-heading>p{font-size:1rem;max-width:25rem}
+.research-console{border-color:#536c76;box-shadow:0 1.5rem 4rem #0005}
+.rc-top{background:#182e39}
+.rc-top-left strong{font-size:1rem}
+.rc-top-left small,.rc-data-tag,.rc-dataset-status{font-size:.625rem;color:#b3c8ce}
+.rc-dataset-status{color:#b2ead6}
+.rc-metrics strong{font-size:clamp(1.625rem,2.6vw,2.25rem);font-variant-numeric:tabular-nums}
+.rc-metrics span{font-size:.625rem;color:#b3c8ce;letter-spacing:.035em}
+.rc-section-head,.rc-eyebrow{font-size:.625rem;color:#b4cbd0}
+.rc-section-head small{font-size:.5625rem;color:#a0b7bf;white-space:normal;text-align:right}
+.rc-site strong{font-size:.75rem}
+.rc-site span{color:#a9c0c6}
+.rc-site.active{background:#2d4955;border-color:#688590}
+.rc-channel-selector button{min-height:3rem;color:#c6d9dc}
+.rc-channel-selector button small{color:#adc5cc}
+.rc-channel-selector button.active{background:#375560;border-color:#a7c1c6}
+.rc-plot-legend button{min-height:2.75rem;color:#bad0d5}
+.rc-plot-caption,.rc-subpanel p,.rc-model-library p,.rc-foot{color:#b0c6cd;font-size:.6875rem}
+.rc-reading span{color:#b0c6cd;font-size:.625rem}
+.rc-reading-primary{background:#294954;border-color:#68848d}
+.rc-reading strong{font-variant-numeric:tabular-nums}
+.rc-heatmap th{color:#b2c8cf}
+.rc-heatmap button{min-height:2.75rem}
+.rc-model-library a{min-height:2.75rem}
+.rc-foot a{white-space:normal;overflow-wrap:anywhere}
+.capability-grid{gap:1rem}
+.capability-card{background:#fff;border-color:var(--vq-rule);padding:1.5rem;min-height:20rem}
+.capability-card:hover,.capability-card:focus-visible{background:#eaf0ed;transform:translateY(-2px)}
+.capability-lead{background:#142630;border-color:#142630}
+.capability-lead:hover,.capability-lead:focus-visible{background:#203c47}
+.cap-top{font-size:.625rem;color:#52676f}
+.cap-bottom h3{font-size:1.375rem}
+.cap-bottom p{font-size:.875rem;color:var(--ink2)}
+.capability-lead .cap-bottom p{color:#c6d9dc}
+.capability-lead .cap-bottom h3{font-size:clamp(1.75rem,3vw,2.5rem)}
+.evidence{background:#e7eeeb}
+.evidence-panel{background:#fff;box-shadow:none;border-color:#aabdbb}
+.panel-top,.panel-bottom{font-size:.625rem;color:#435b65}
+.evidence-items span{color:#506d75}
+.evidence-items small{font-size:.8125rem;color:var(--ink2)}
+.closing{padding-block:clamp(5rem,9vw,8.5rem)}
+.closing-content>p:not(.kicker){color:#c2d1d5}
+.install-command{max-width:46rem}
+.install-command button{min-height:2.75rem}
+.footer-top>div a{display:inline-flex;align-items:center;min-height:2.75rem}
+.footer-bottom{font-size:.625rem}
+@media(min-width:1001px){
+ .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+ .hero-copy{align-self:stretch}
+ .hero-footer{margin-top:auto}
+ .frontier-grid{grid-template-columns:1.12fr 1fr 1fr}
+}
+@media(max-width:1250px) and (min-width:1001px){
+ .header-inner{gap:1rem}.brand{min-width:0;flex-shrink:0}
+ .desktop-nav{gap:1rem;font-size:.75rem}
+ .header-cta{padding-inline:.75rem;font-size:.75rem}
+ .hero h1{font-size:clamp(3.125rem,5.4vw,4.5rem)}
+ .hero-footer{flex-wrap:wrap}
+}
+@media(max-width:1000px){
+ .hero-grid{gap:1.5rem}
+ .hero-copy{padding:3rem 0 0}
+ .hero h1{font-size:clamp(3.5rem,8.5vw,5.5rem);max-width:14ch}
+ .hero-footer{margin-top:1.5rem;padding-top:0}
+ .hero-visual.endovascular-visual{max-width:44rem;justify-self:center}
+ .frontier-card:last-child{min-height:0;grid-template-rows:auto auto}
+ .frontier-card:last-child .frontier-content{align-self:center}
+ .rc-metrics span{font-size:.5625rem}
+}
+@media(max-width:740px){
+ .rc-metrics>div{padding:.875rem .75rem}
+ .rc-channel-selector{flex-wrap:wrap}
+ .rc-channel-selector button{flex:1 1 6rem;font-size:.75rem}
+ .rc-channel-selector button small{font-size:.625rem}
+ .rc-site-list{padding-bottom:.5rem}
+ .rc-site{min-height:3.125rem}
+ .rc-reading strong{font-size:1.375rem;overflow-wrap:anywhere}
+ .rc-reading-primary strong{font-size:1.625rem}
+}
+@media(max-width:720px){
+ .hero{padding-top:0}
+ .hero-copy{padding:2.5rem 0 0}
+ .hero h1{font-size:clamp(2.75rem,10.5vw,4.5rem);margin:1.25rem 0 1rem;max-width:14ch}
+ .hero-text{font-size:1rem}
+ .hero-actions{margin-top:1.5rem}
+ .hero-footer{margin-top:1.25rem}
+ .hero-visual.endovascular-visual{aspect-ratio:660/700;min-height:0;max-width:none}
+ .endovascular-visual .visual-topline,.endovascular-visual .visual-bottomline{left:.75rem;right:.75rem;font-size:.5rem}
+ .endovascular-visual .visual-topline{top:.75rem;padding-bottom:.375rem}
+ .endovascular-visual .visual-bottomline{bottom:.75rem;padding-top:.375rem}
+ .endovascular-visual .visual-badge{right:.75rem;bottom:2.5rem;font-size:.625rem;padding:.5rem .625rem}
+ .visual-disclaimer{font-size:.5rem}
+ .hero-stats{margin-top:1.25rem;padding:.5rem 1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat{padding:1rem 0 1rem 1rem;border-bottom:1px solid #8ea3a54d}
+ .stat:first-child{border-bottom:1px solid #8ea3a54d}
+ .stat:nth-child(odd){padding-left:0}
+ .stat:nth-child(n+3){border-bottom:0}
+ .stat strong{font-size:2.25rem}
+ .stat>span{font-size:.625rem}
+ .frontier-card,.frontier-card:last-child{min-height:0}
+ .frontier-visual,.frontier-card:last-child .frontier-visual{height:12rem}
+ .frontier-content,.frontier-card:last-child .frontier-content{align-self:stretch;padding:1.25rem}
+ .frontier-head{padding-inline:1.25rem}
+ .flow-step,.flow-step:first-child{padding:1rem}
+ .capability-card{min-height:17rem}
+ .capability-lead{min-height:21rem}
+ .install-command{gap:.75rem}
+}
+@media(max-width:420px){
+ .hero h1{font-size:clamp(2.4rem,10.5vw,3rem)}
+ .hero-footer{font-size:.5625rem}
+ .endovascular-visual .visual-bottomline{font-size:.4375rem}
+ .hero-stats .stat>span{letter-spacing:.025em}
+}
+@media(prefers-reduced-motion:reduce){
+ .button:hover,.capability-card:hover,.capability-card:focus-visible{transform:none}
+ .button,.capability-card{transition:none}
+}
