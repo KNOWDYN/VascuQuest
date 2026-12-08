@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <meta name="description" content="Explore archived computational cohort data and the analytical blood–wall model for endogenous cardioacoustic excitation.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://knowdyn.github.io/VascuQuest/cardioacoustics/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VascuQuest">
+  <meta property="og:title" content="Cardioacoustics: arterial frequency response and endothelial loading">
+  <meta property="og:description" content="Explore archived computational cohort data and the analytical blood–wall model for endogenous cardioacoustic excitation.">
+  <meta property="og:url" content="https://knowdyn.github.io/VascuQuest/cardioacoustics/">
+  <meta property="og:image" content="https://knowdyn.github.io/VascuQuest/assets/social-preview.png?v=vq-identity-1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VascuQuest computational vascular science visual identity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cardioacoustics: arterial frequency response and endothelial loading">
+  <meta name="twitter:description" content="Explore archived computational cohort data and the analytical blood–wall model for endogenous cardioacoustic excitation.">
+  <meta name="twitter:image" content="https://knowdyn.github.io/VascuQuest/assets/social-preview.png?v=vq-identity-1">
+  <title>Cardioacoustics: arterial frequency response and endothelial loading | VascuQuest</title>
+  <link rel="icon" href="../assets/favicon.svg?v=vq-identity-1" type="image/svg+xml">
+  <link rel="alternate" type="application/ld+json" title="VascuQuest public knowledge graph" href="../knowledge-graph.jsonld">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=public-qualification-3-final">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#page-cardioacoustics",
+      "@type": "WebPage",
+      "name": "Cardioacoustics: arterial frequency response and endothelial loading",
+      "description": "Explore archived computational cohort data and the analytical blood–wall model for endogenous cardioacoustic excitation.",
+      "url": "https://knowdyn.github.io/VascuQuest/cardioacoustics/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#website"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#dashboard"
+      },
+      "about": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#software"
+      },
+      "citation": [
+        "https://github.com/KNOWDYN/VascuQuest/blob/main/docs/CARDIOACOUSTICS.md"
+      ],
+      "relatedLink": [
+        "https://knowdyn.github.io/VascuQuest/datasets/pwdb/",
+        "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
+        "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
+        "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+      ],
+      "mentions": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#archive"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+        }
+      ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#dashboard",
+      "@type": "Dataset",
+      "name": "VascuQuest Cardioacoustics Research Signal Explorer — curated summary",
+      "url": "https://knowdyn.github.io/VascuQuest/cardioacoustics/",
+      "description": "Derived cohort summaries for 102 virtual subjects across five arterial sites and three modelled wall states; 21 samples of the original 61-bin 10–40 Hz frequency grid, 18 Hz pressure phasor summaries and pulse-wave velocity by age stratum.",
+      "isBasedOn": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#archive"
+      },
+      "distribution": {
+        "@type": "DataDownload",
+        "contentUrl": "https://knowdyn.github.io/VascuQuest/assets/cardioacoustics-dashboard.json",
+        "encodingFormat": "application/json"
+      },
+      "variableMeasured": [
+        "Pressure transfer gain (dB)",
+        "Endothelial traction transfer (mPa/Pa)",
+        "Wall displacement transfer (nm/Pa)",
+        "Pressure phasor magnitude (Pa)",
+        "Carotid–femoral pulse wave velocity (m/s)"
+      ],
+      "subjectOf": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#page-cardioacoustics"
+      }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#archive",
+      "@type": "Dataset",
+      "name": "Cardioacoustics_ECs_v1.0.0",
+      "description": "Separate frozen research archive underlying the public dashboard. The source ZIP is not redistributed by this website.",
+      "citation": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#pwdb",
+      "@type": "Dataset",
+      "name": "Pulse Wave Database (PWDB): A database of arterial pulse waves representative of healthy adults",
+      "alternateName": "PWDB",
+      "description": "External dataset of simulated arterial pulse waves for 4,374 virtual subjects aged 25–75 years, designed to represent healthy adult physiology.",
+      "identifier": "https://doi.org/10.5281/zenodo.3275625",
+      "url": "https://doi.org/10.5281/zenodo.3275625",
+      "creator": [
+        {
+          "@type": "Person",
+          "name": "Peter H Charlton",
+          "sameAs": "https://orcid.org/0000-0003-3836-8655"
+        },
+        {
+          "@type": "Person",
+          "name": "Jorge Mariscal Harana"
+        },
+        {
+          "@type": "Person",
+          "name": "Samuel Vennin"
+        },
+        {
+          "@type": "Person",
+          "name": "Ye Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Phil Chowienczyk"
+        },
+        {
+          "@type": "Person",
+          "name": "Jordi Alastruey",
+          "sameAs": "https://orcid.org/0000-0003-3742-5259"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zenodo"
+      },
+      "datePublished": "2019-04-10",
+      "version": "0.2.0 Revised Submission to AJP Heart Circ",
+      "license": "https://opendatacommons.org/licenses/pddl/1.0/"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#website",
+      "@type": "WebSite",
+      "name": "VascuQuest",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#organization",
+      "@type": "Organization",
+      "name": "KNOWDYN",
+      "url": "https://github.com/KNOWDYN"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#software",
+      "@type": "SoftwareApplication",
+      "name": "VascuQuest",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://api.github.com/repos/KNOWDYN/VascuQuest/zipball/v1.0.0",
+      "isAccessibleForFree": true,
+      "releaseNotes": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
+    }
+  ]
+}</script>
+</head>
+<body class="research-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="research-header"><div class="container research-header-inner">
+    <a class="brand" href="../" aria-label="VascuQuest home"><span class="brand-symbol" aria-hidden="true"><img src="../assets/favicon.svg" width="64" height="64" alt=""></span><span class="brand-lockup"><strong>VascuQuest</strong><small>COMPUTATIONAL VASCULAR SCIENCE</small></span></a>
+    <nav aria-label="Primary navigation"><a href="../#laboratory">Research explorer</a><a href="../documentation/">Research library</a><a href="../citation/">Citation</a><a href="https://github.com/KNOWDYN/VascuQuest">GitHub ↗</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="research-masthead"><div class="container">
+      <nav class="research-breadcrumb" aria-label="Breadcrumb"><a href="../">VascuQuest</a><span aria-hidden="true">/</span><a href="../documentation/">Research library</a><span aria-hidden="true">/</span><span aria-current="page">Cardioacoustics</span></nav>
+      <p class="kicker">VASCUQUEST / RESEARCH LIBRARY / V1.0</p>
+      <h1>Cardioacoustics: arterial frequency response and endothelial loading</h1><p class="research-deck">Explore archived computational cohort data and the analytical blood–wall model for endogenous cardioacoustic excitation.</p>
+    </div></div>
+    <div class="container research-body">
+      <article aria-label="Scientific overview">
+        <section id="section-1"><h2>A mechanical input to the arterial wall</h2><p>The cardioacoustics extension studies independently supplied root-pressure spectra as mechanical excitations of the virtual arterial network. It combines an oscillatory Womersley flow relation with a linearised elastic-Voigt wall law; it does not treat PWDB high-order pulse harmonics as measured heart sounds.</p></section>
+        <section id="section-2"><h2>A curated research dataset</h2><p>The public summary derives from Cardioacoustics_ECs_v1.0.0. The frozen archive is not redistributed here. Its cohort consists of 102 virtual subjects, five arterial sites and three modelled wall states; the browser presents 21 samples of a 61-bin frequency grid spanning 10–40 Hz.</p></section>
+        <section id="section-3"><h2>What the measures mean</h2><p>Pressure transfer gain is expressed in dB; endothelial traction transfer in mPa per Pa of root pressure; and wall displacement transfer in nm per Pa. The 18 Hz WP2/A2 exposure uses a 310 Pa root-pressure input. The displayed harmonic reconstruction is a single-frequency component for virtual subject #1048, not a measured time-domain signal.</p></section>
+        <section id="section-4"><h2>Frequency-domain arterial mechanics</h2><p>The local wall compliance is complex and frequency dependent: C*A(ω) = [β/(2A₀) + iωΓ/√A₀]⁻¹, where A₀ is reference area, β and Γ are the documented elastic and viscous wall parameters, and ω is angular frequency (rad/s). The Womersley relation supplies the oscillatory flow factor. These together define a coupled blood–wall propagation mode rather than a bulk-fluid sound-speed approximation.</p></section>
+        <section id="section-5"><h2>Network assembly and termination</h2><p>Analytical transfer matrices for individual arterial cells are cascaded and reduced to a two-port pressure/volume-flow admittance per arterial segment. The optional pyva backend assembles the network and junctions. It imposes the root pressure spectrum and uses matched terminal impedances; this isolates wall-state effects without asserting that low-frequency Windkessel parameters describe acoustic terminations.</p></section>
+        <section id="section-6"><h2>How to read the public results</h2><p>A transfer magnitude normalised by root pressure is distinct from absolute pressure, traction or displacement under the 310 Pa exposure. The archived pressure medians are magnitudes across the cohort, not the mean of signed instantaneous pressures. The reference phasor uses one subject&#39;s complex coefficient and should not be conflated with a cohort-average waveform. The network backend requires Python 3.12 or later and its optional dependency.</p></section>
+        <section id="section-7"><h2>Research question</h2><p>How do prescribed wall states alter the magnitude of the predicted mechanical response across different arterial locations? The table below presents archived cohort medians, not patient measurements.</p></section>
+        <section class="research-data" aria-labelledby="data-heading"><h2 id="data-heading">Archived 18 Hz pressure response</h2><p>Median absolute local pressure phasor magnitude (Pa), WP2/A2, 102 virtual subjects. Values are read from the unchanged public JSON.</p><div class="research-table-scroll" tabindex="0" role="region" aria-label="Archived pressure-response table"><table><caption>Median pressure phasor magnitude (Pa) by arterial site and modelled wall state</caption><thead><tr><th scope="col">Arterial site</th><th scope="col">Healthy</th><th scope="col">Partially stiffened</th><th scope="col">Stiffened</th></tr></thead><tbody><tr><th scope="row">Proximal aorta</th><td>280.7</td><td>274.2</td><td>274.7</td></tr><tr><th scope="row">Left common carotid</th><td>240.6</td><td>244.6</td><td>245.7</td></tr><tr><th scope="row">Abdominal aorta IV</th><td>313.0</td><td>335.8</td><td>342.2</td></tr><tr><th scope="row">Left common iliac</th><td>279.0</td><td>294.5</td><td>301.8</td></tr><tr><th scope="row">Left femoral pathway</th><td>143.8</td><td>180.2</td><td>192.0</td></tr></tbody></table></div><p><a href="../assets/cardioacoustics-dashboard.json">Inspect the public JSON dataset</a> · <a href="../#laboratory">Open the interactive Research Signal Explorer</a>.</p><p class="research-fine">Source archive: Cardioacoustics_ECs_v1.0.0. Recorded source SHA-256: <code>2848af6d21765129ba66179734ee54a756e484c833de2af3c22143c437f693bb</code>. The original archive is not distributed here; no independent DOI or licence is asserted for the summary.</p></section>
+        <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>The analytical coupled blood–wall mode is not three-dimensional CFD or numerical FSI. Physical plausibility and predicted loading do not establish a biological endothelial response or a clinical outcome.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
+      </article>
+      <aside class="research-rail" aria-label="Technical references and related research">
+        <h2>Authoritative documentation</h2><p>Original repository contracts remain authoritative.</p>
+        <ul><li><a href="https://github.com/KNOWDYN/VascuQuest/blob/main/docs/CARDIOACOUSTICS.md">CARDIOACOUSTICS ↗</a></li></ul>
+        <h2>Related research</h2><ul><li><a href="../datasets/pwdb/">Pulse Wave Database (PWDB)</a></li><li><a href="../vascular-mechanics/">Vascular mechanics</a></li><li><a href="../spectral-analysis/">Spectral and wave analysis</a></li><li><a href="../scientific-integrity/">Scientific integrity</a></li></ul>
+        <a class="research-rail-cta" href="../#laboratory">Explore archived research signals →</a>
+      </aside>
+    </div>
+    <section class="research-directory" aria-labelledby="directory-title"><div class="container"><h2 id="directory-title">Research library</h2><div class="research-directory-grid"><a href="../hemospace/"><strong>HEMOSPACE</strong><span>Construct and interrogate provenance-aware virtual cardiovascular records and phenotype-driven cohorts from the Pulse Wave Database.</span></a><a href="../virtual-disease/"><strong>Virtual Disease</strong><span>Create controlled one-dimensional vascular disease counterfactuals from canonical healthy PWDB simulation instances.</span></a><a href="../vascular-mechanics/"><strong>Vascular mechanics</strong><span>Derive local arterial mechanical descriptors from aligned VascuQuest pressure and luminal-area waveforms.</span></a><a href="../kinematics/"><strong>Exact vascular kinematics</strong><span>Reconstruct the continuum velocity and vorticity fields implied by path-resolved mean velocity and luminal area under declared axioms.</span></a><a href="../mechanical-closure/"><strong>Mechanical closure</strong><span>Investigate strain, rotation, Lamb loading, hydrodynamic charge and traction using existing certified axisymmetric fields.</span></a><a href="../spectral-analysis/"><strong>Spectral and wave analysis</strong><span>Analyse arterial waveforms using Fourier harmonics, spectra, impedance, wave separation and frequency-domain relationships.</span></a><a href="../statistics/"><strong>Virtual cohort statistics and scientific inference</strong><span>Compare native VascuQuest scientific results with explicit subject alignment, resampling, regression and uncertainty analysis.</span></a><a href="../scientific-visualisation/"><strong>Scientific visualisation</strong><span>Create declarative, traceable scientific figures from already-defined VascuQuest results.</span></a><a href="../datasets/pwdb/"><strong>Pulse Wave Database (PWDB)</strong><span>Understand the canonical external database of simulated arterial pulse waves used by VascuQuest, its identity and reuse terms.</span></a><a href="../scientific-integrity/"><strong>Scientific integrity</strong><span>Understand the evidence classification, scientific provenance and interpretation boundaries of VascuQuest.</span></a><a href="../citation/"><strong>Cite VascuQuest</strong><span>Find the official VascuQuest 1.0.0 release, historical DOI and separate source-dataset attribution.</span></a><a href="../documentation/"><strong>VascuQuest research library and documentation</strong><span>Navigate the scientific capabilities, authoritative technical contracts and reproducible research workflows of VascuQuest.</span></a></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-top"><a class="footer-brand" href="../">VascuQuest<span> / KNOWDYN</span></a><div><a href="../documentation/">Research library</a><a href="../citation/">Citation</a><a href="../knowledge-graph.jsonld">Knowledge graph</a><a href="https://github.com/KNOWDYN/VascuQuest/blob/main/LICENSE">Software: Apache-2.0</a></div></div><div class="container footer-bottom"><span>© 2026 KNOWDYN LTD · RESEARCH SOFTWARE</span><span>IN SILICO · NOT FOR CLINICAL DECISIONS</span></div></footer>
+</body>
+</html>

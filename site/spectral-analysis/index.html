@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <meta name="description" content="Analyse arterial waveforms using Fourier harmonics, spectra, impedance, wave separation and frequency-domain relationships.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://knowdyn.github.io/VascuQuest/spectral-analysis/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VascuQuest">
+  <meta property="og:title" content="Spectral and wave analysis: arterial haemodynamic signals">
+  <meta property="og:description" content="Analyse arterial waveforms using Fourier harmonics, spectra, impedance, wave separation and frequency-domain relationships.">
+  <meta property="og:url" content="https://knowdyn.github.io/VascuQuest/spectral-analysis/">
+  <meta property="og:image" content="https://knowdyn.github.io/VascuQuest/assets/social-preview.png?v=vq-identity-1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VascuQuest computational vascular science visual identity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Spectral and wave analysis: arterial haemodynamic signals">
+  <meta name="twitter:description" content="Analyse arterial waveforms using Fourier harmonics, spectra, impedance, wave separation and frequency-domain relationships.">
+  <meta name="twitter:image" content="https://knowdyn.github.io/VascuQuest/assets/social-preview.png?v=vq-identity-1">
+  <title>Spectral and wave analysis: arterial haemodynamic signals | VascuQuest</title>
+  <link rel="icon" href="../assets/favicon.svg?v=vq-identity-1" type="image/svg+xml">
+  <link rel="alternate" type="application/ld+json" title="VascuQuest public knowledge graph" href="../knowledge-graph.jsonld">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=public-qualification-3-final">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#page-spectral-analysis",
+      "@type": "WebPage",
+      "name": "Spectral and wave analysis: arterial haemodynamic signals",
+      "description": "Analyse arterial waveforms using Fourier harmonics, spectra, impedance, wave separation and frequency-domain relationships.",
+      "url": "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#website"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#spectral-analysis"
+      },
+      "about": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#software"
+      },
+      "citation": [
+        "https://github.com/KNOWDYN/VascuQuest/blob/main/docs/SPECTRAL_ANALYSIS.md"
+      ],
+      "relatedLink": [
+        "https://knowdyn.github.io/VascuQuest/cardioacoustics/",
+        "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
+        "https://knowdyn.github.io/VascuQuest/statistics/"
+      ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#spectral-analysis",
+      "@type": "DefinedTerm",
+      "name": "Spectral and wave analysis",
+      "description": "Analyse arterial waveforms using Fourier harmonics, spectra, impedance, wave separation and frequency-domain relationships.",
+      "url": "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
+      "subjectOf": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#page-spectral-analysis"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
+      }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities",
+      "@type": "DefinedTermSet",
+      "name": "VascuQuest scientific capability vocabulary",
+      "description": "Defined scientific research capabilities documented by the VascuQuest public research library; not independent software applications or clinical services.",
+      "url": "https://knowdyn.github.io/VascuQuest/documentation/"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#website",
+      "@type": "WebSite",
+      "name": "VascuQuest",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#organization",
+      "@type": "Organization",
+      "name": "KNOWDYN",
+      "url": "https://github.com/KNOWDYN"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#software",
+      "@type": "SoftwareApplication",
+      "name": "VascuQuest",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://api.github.com/repos/KNOWDYN/VascuQuest/zipball/v1.0.0",
+      "isAccessibleForFree": true,
+      "releaseNotes": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
+    }
+  ]
+}</script>
+</head>
+<body class="research-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="research-header"><div class="container research-header-inner">
+    <a class="brand" href="../" aria-label="VascuQuest home"><span class="brand-symbol" aria-hidden="true"><img src="../assets/favicon.svg" width="64" height="64" alt=""></span><span class="brand-lockup"><strong>VascuQuest</strong><small>COMPUTATIONAL VASCULAR SCIENCE</small></span></a>
+    <nav aria-label="Primary navigation"><a href="../#laboratory">Research explorer</a><a href="../documentation/">Research library</a><a href="../citation/">Citation</a><a href="https://github.com/KNOWDYN/VascuQuest">GitHub ↗</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="research-masthead"><div class="container">
+      <nav class="research-breadcrumb" aria-label="Breadcrumb"><a href="../">VascuQuest</a><span aria-hidden="true">/</span><a href="../documentation/">Research library</a><span aria-hidden="true">/</span><span aria-current="page">Spectral and wave analysis</span></nav>
+      <p class="kicker">VASCUQUEST / RESEARCH LIBRARY / V1.0</p>
+      <h1>Spectral and wave analysis: arterial haemodynamic signals</h1><p class="research-deck">Analyse arterial waveforms using Fourier harmonics, spectra, impedance, wave separation and frequency-domain relationships.</p>
+    </div></div>
+    <div class="container research-body">
+      <article aria-label="Scientific overview">
+        <section id="section-1"><h2>Examine the frequency domain</h2><p>The spectral module provides Fourier amplitudes and phases, power and cross-spectral density, coherence, transfer functions and time–frequency analysis through STFT and CWT.</p></section>
+        <section id="section-2"><h2>Study arterial wave physics</h2><p>Pressure–flow impedance, characteristic-impedance estimates, wave separation, reflection magnitude and wave intensity can be evaluated when the required aligned local signals and explicit assumptions are available.</p></section>
+        <section id="section-3"><h2>Preserve sampling and location</h2><p>Frequency-domain methods require native uniform time sampling. Local pressure–flow relations require co-location. Cross-site signal associations require the same virtual subject and aligned time coordinates.</p></section>
+        <section id="section-4"><h2>Pressure–flow input impedance</h2><p>For aligned local pressure and volumetric flow after mean removal, complex harmonic impedance is Z_n = P_n/Q_n. Its magnitude has units Pa·s/m³ and its phase is reported in radians. Harmonics whose flow coefficient is below the declared denominator threshold are undefined rather than assigned arbitrary impedance. The higher-harmonic median estimator of characteristic impedance is method dependent.</p></section>
+        <section id="section-5"><h2>Forward and backward waves</h2><p>With pulsatile pressure P′ (Pa), flow Q′ (m³/s) and explicit characteristic impedance Zc (Pa·s/m³), separated pressure components are (P′ + ZcQ′)/2 and (P′ − ZcQ′)/2. The implemented reflection magnitude is the ratio of maximum absolute backward pressure to maximum absolute forward pressure, not every reflection coefficient used in the literature.</p></section>
+        <section id="section-6"><h2>Choose the appropriate analysis</h2><p>For aligned local pressure and velocity, net wave intensity is (dP/dt)(dU/dt); separated components additionally require density and wave speed. Spectral density and coherence answer different questions from wave separation. Report native sampling, harmonic range, denominator threshold, location and impedance assumptions. Compare only source-supported path positions when studying spatial harmonic evolution.</p></section>
+        <section id="section-7"><h2>Research question</h2><p>Compare the spectral structure of pressure and flow across matched virtual states, or quantify cross-site signal association without assuming causation.</p></section>
+        
+        <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>Coherence is not proof of causal transmission. Wave separation inherits the supplied impedance assumptions, and derived spectra do not create new physiological measurements.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
+      </article>
+      <aside class="research-rail" aria-label="Technical references and related research">
+        <h2>Authoritative documentation</h2><p>Original repository contracts remain authoritative.</p>
+        <ul><li><a href="https://github.com/KNOWDYN/VascuQuest/blob/main/docs/SPECTRAL_ANALYSIS.md">SPECTRAL ANALYSIS ↗</a></li></ul>
+        <h2>Related research</h2><ul><li><a href="../cardioacoustics/">Cardioacoustics</a></li><li><a href="../vascular-mechanics/">Vascular mechanics</a></li><li><a href="../statistics/">Virtual cohort statistics and scientific inference</a></li></ul>
+        <a class="research-rail-cta" href="../#laboratory">Explore archived research signals →</a>
+      </aside>
+    </div>
+    <section class="research-directory" aria-labelledby="directory-title"><div class="container"><h2 id="directory-title">Research library</h2><div class="research-directory-grid"><a href="../hemospace/"><strong>HEMOSPACE</strong><span>Construct and interrogate provenance-aware virtual cardiovascular records and phenotype-driven cohorts from the Pulse Wave Database.</span></a><a href="../virtual-disease/"><strong>Virtual Disease</strong><span>Create controlled one-dimensional vascular disease counterfactuals from canonical healthy PWDB simulation instances.</span></a><a href="../cardioacoustics/"><strong>Cardioacoustics</strong><span>Explore archived computational cohort data and the analytical blood–wall model for endogenous cardioacoustic excitation.</span></a><a href="../vascular-mechanics/"><strong>Vascular mechanics</strong><span>Derive local arterial mechanical descriptors from aligned VascuQuest pressure and luminal-area waveforms.</span></a><a href="../kinematics/"><strong>Exact vascular kinematics</strong><span>Reconstruct the continuum velocity and vorticity fields implied by path-resolved mean velocity and luminal area under declared axioms.</span></a><a href="../mechanical-closure/"><strong>Mechanical closure</strong><span>Investigate strain, rotation, Lamb loading, hydrodynamic charge and traction using existing certified axisymmetric fields.</span></a><a href="../statistics/"><strong>Virtual cohort statistics and scientific inference</strong><span>Compare native VascuQuest scientific results with explicit subject alignment, resampling, regression and uncertainty analysis.</span></a><a href="../scientific-visualisation/"><strong>Scientific visualisation</strong><span>Create declarative, traceable scientific figures from already-defined VascuQuest results.</span></a><a href="../datasets/pwdb/"><strong>Pulse Wave Database (PWDB)</strong><span>Understand the canonical external database of simulated arterial pulse waves used by VascuQuest, its identity and reuse terms.</span></a><a href="../scientific-integrity/"><strong>Scientific integrity</strong><span>Understand the evidence classification, scientific provenance and interpretation boundaries of VascuQuest.</span></a><a href="../citation/"><strong>Cite VascuQuest</strong><span>Find the official VascuQuest 1.0.0 release, historical DOI and separate source-dataset attribution.</span></a><a href="../documentation/"><strong>VascuQuest research library and documentation</strong><span>Navigate the scientific capabilities, authoritative technical contracts and reproducible research workflows of VascuQuest.</span></a></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-top"><a class="footer-brand" href="../">VascuQuest<span> / KNOWDYN</span></a><div><a href="../documentation/">Research library</a><a href="../citation/">Citation</a><a href="../knowledge-graph.jsonld">Knowledge graph</a><a href="https://github.com/KNOWDYN/VascuQuest/blob/main/LICENSE">Software: Apache-2.0</a></div></div><div class="container footer-bottom"><span>© 2026 KNOWDYN LTD · RESEARCH SOFTWARE</span><span>IN SILICO · NOT FOR CLINICAL DECISIONS</span></div></footer>
+</body>
+</html>

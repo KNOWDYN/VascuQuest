@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "tools/site/**"
+      - "tests/site/**"
+      - "CITATION.cff"
+      - "pyproject.toml"
       - "README.md"
       - "docs/*.md"
       - ".github/workflows/pages.yml"
@@ -24,23 +28,22 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Assemble Pages artifact
-        shell: bash
+      - name: Verify public site and semantic identity
         run: |
-          rm -rf "$RUNNER_TEMP/vascuquest-pages"
-          cp -R site "$RUNNER_TEMP/vascuquest-pages"
-
-          # Keep the repository documentation reachable from the Pages origin
-          # while the public website remains a deliberately small static build.
-          cp README.md "$RUNNER_TEMP/vascuquest-pages/README.md"
-          mkdir -p "$RUNNER_TEMP/vascuquest-pages/docs"
-          cp docs/*.md "$RUNNER_TEMP/vascuquest-pages/docs/"
-
+          node --check site/app.js
+          python3 tests/site/check_site.py
+          python3 tools/site/sync_knowledge_graph.py --check
+          node tools/site/build_public_library.mjs --check
+      - name: Assemble Pages artifact
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes librsvg2-bin
+          python3 tools/site/assemble_public_site.py "$RUNNER_TEMP/vascuquest-pages"
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
@@ -52,3 +55,6 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Verify deployed public pages and crawl configuration
+        run: python3 tests/site/check_live_site.py "$RUNNER_TEMP/vascuquest-pages"

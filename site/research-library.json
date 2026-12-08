@@ -1,0 +1,627 @@
+{
+  "base": "https://knowdyn.github.io/VascuQuest/",
+  "repository": "https://github.com/KNOWDYN/VascuQuest",
+  "pages": [
+    {
+      "slug": "hemospace",
+      "title": "HEMOSPACE: virtual cardiovascular records",
+      "description": "Construct and interrogate provenance-aware virtual cardiovascular records and phenotype-driven cohorts from the Pulse Wave Database.",
+      "entity": "hemospace",
+      "docs": [
+        "HEMOSPACE",
+        "HEMOSPACE_QUANTITY_CATALOGUE",
+        "HEMOSPACE_KNOWLEDGE_CLOSURE"
+      ],
+      "sections": [
+        [
+          "From a simulation to a cardiovascular record",
+          "HEMOSPACE consolidates source information, deterministic reconstructions and derived physiological quantities for one canonical PWDB simulation instance. Each knowledge item carries its scientific meaning, evidence class, location, method and provenance."
+        ],
+        [
+          "Choose the depth of investigation",
+          "Scalar records describe source configurations and haemodynamic variables. Geometry records add the subject-specific 116-segment vascular network. Comprehensive records provide access to supported waveform and path-resolved information, subject to the source and reader contract."
+        ],
+        [
+          "Build scientifically aligned virtual cohorts",
+          "Phenotype-driven selection supports controlled population research. Where a qualified Virtual Disease bundle exists, healthy and disease states can be paired by canonical subject identity without rerunning the solver. Explicit knowledge closure distinguishes available, derivable and unknowable quantities."
+        ],
+        [
+          "Quantities, units and anatomical paths",
+          "For aligned source velocity U (m/s) and luminal area A (m²), volumetric flow Q = U × A (m³/s) is reconstructed rather than independently measured. Dense path access provides source distances, artery and segment identifiers, onset times and supported pressure, velocity and area signals. The apparent path pulse-wave velocity is estimated from a distance-versus-onset-time regression; the fit quality remains relevant to interpretation."
+        ],
+        [
+          "From selection to a paired response",
+          "A cohort is a deterministic selection from the PWDB design space, with explicit criteria and stable selection identity. For a counterfactual analysis, select healthy subjects first, then match persisted disease results by the same canonical identities. Report actual model inputs and unavailable endpoints rather than replacing missing information with clinical assumptions."
+        ],
+        [
+          "Implementation and qualification",
+          "The scalar record can be inspected with vascuquest hemospace record --subject 2104 --depth scalar. Dense HDF5-backed MATLAB paths require the optional path dependency. Reader qualification combines canonical artifact checksums, the authoritative exporter layout and an executed regression fixture; it is not a claim of an exhaustive fresh scan of every multi-gigabyte artifact."
+        ],
+        [
+          "Research question",
+          "How does the distribution of a defined arterial mechanical quantity vary across designed age strata or aligned virtual disease responses? The record provides traceable inputs, not a clinical diagnosis."
+        ]
+      ],
+      "limit": "PWDB source simulations carry a male model-population assumption; designed variations are not clinical z-scores. HEMOSPACE cannot recover absent clinical histories, symptoms, genetics or future event risk.",
+      "related": [
+        "datasets/pwdb",
+        "virtual-disease",
+        "vascular-mechanics",
+        "statistics",
+        "scientific-integrity"
+      ]
+    },
+    {
+      "slug": "virtual-disease",
+      "title": "Virtual Disease: mechanistic arterial disease modelling",
+      "description": "Create controlled one-dimensional vascular disease counterfactuals from canonical healthy PWDB simulation instances.",
+      "entity": "virtual-disease",
+      "docs": [
+        "VIRTUAL_DISEASE",
+        "VIRTUAL_DISEASE_PHYSICS",
+        "VIRTUAL_DISEASE_COHORTS"
+      ],
+      "sections": [
+        [
+          "A controlled counterfactual experiment",
+          "Virtual Disease starts with a healthy virtual subject and applies an explicit causal vascular modification. The one-dimensional cardiovascular model is solved and stored as a separate modelled dataset, preserving the source subject identity for comparisons."
+        ],
+        [
+          "Four disease presets",
+          "Carotid stenosis and iliac stenosis represent local arterial narrowing. Fusiform abdominal aortic aneurysm represents an altered arterial geometry. Large-artery stiffening changes arterial wall properties. Each preset has its own documented physical and execution contract."
+        ],
+        [
+          "Reproducible population studies",
+          "Parameterized cohorts preserve selection, intervention, backend and runtime identities. Researchers can inspect persisted disease-state waveforms and compare paired responses with healthy baselines using HEMOSPACE and the qualified analysis modules."
+        ],
+        [
+          "Interventions are model inputs, not prescribed outputs",
+          "Stenosis transformations modify local lumen geometry and incorporate a Young/Seeley-style excess pressure-loss term. Fusiform aneurysm uses a smooth raised-cosine dilation constrained to the specified abdominal-aortic path. Large-artery stiffening scales wall stiffness to achieve an admissible model-space carotid–femoral wave-speed target. Healthy inflow and terminal-bed state remain unchanged unless explicitly modified by a preset."
+        ],
+        [
+          "Define a reproducible parameter study",
+          "Specify a disease condition, anatomical extent and severity within its documented admissible domain. Cohort planning must reject invalid geometry or a stiffening target below the healthy baseline rather than silently clipping it. Keep healthy and counterfactual dataset identities separate, and preserve backend, numerical configuration, subject identity and warnings in the persisted result bundle."
+        ],
+        [
+          "Interpret the difference correctly",
+          "An aligned pressure or flow difference is a response to the declared intervention, conditional on the one-dimensional model and its boundary conditions. Subsequent statistics and derived mechanics can quantify that response, but do not convert it into observed therapeutic benefit, clinical severity or risk."
+        ],
+        [
+          "Research question",
+          "How does an explicitly prescribed stenosis or stiffness change affect modelled pressure, flow or wave mechanics in aligned virtual subjects?"
+        ]
+      ],
+      "limit": "The modelled states are not patients or clinically validated digital twins. The one-dimensional model does not resolve three-dimensional sac recirculation, thrombosis, rupture, plaque vulnerability or treatment efficacy.",
+      "related": [
+        "hemospace",
+        "vascular-mechanics",
+        "statistics",
+        "scientific-integrity"
+      ]
+    },
+    {
+      "slug": "cardioacoustics",
+      "title": "Cardioacoustics: arterial frequency response and endothelial loading",
+      "description": "Explore archived computational cohort data and the analytical blood–wall model for endogenous cardioacoustic excitation.",
+      "entity": "dashboard",
+      "docs": [
+        "CARDIOACOUSTICS"
+      ],
+      "sections": [
+        [
+          "A mechanical input to the arterial wall",
+          "The cardioacoustics extension studies independently supplied root-pressure spectra as mechanical excitations of the virtual arterial network. It combines an oscillatory Womersley flow relation with a linearised elastic-Voigt wall law; it does not treat PWDB high-order pulse harmonics as measured heart sounds."
+        ],
+        [
+          "A curated research dataset",
+          "The public summary derives from Cardioacoustics_ECs_v1.0.0. The frozen archive is not redistributed here. Its cohort consists of 102 virtual subjects, five arterial sites and three modelled wall states; the browser presents 21 samples of a 61-bin frequency grid spanning 10–40 Hz."
+        ],
+        [
+          "What the measures mean",
+          "Pressure transfer gain is expressed in dB; endothelial traction transfer in mPa per Pa of root pressure; and wall displacement transfer in nm per Pa. The 18 Hz WP2/A2 exposure uses a 310 Pa root-pressure input. The displayed harmonic reconstruction is a single-frequency component for virtual subject #1048, not a measured time-domain signal."
+        ],
+        [
+          "Frequency-domain arterial mechanics",
+          "The local wall compliance is complex and frequency dependent: C*A(ω) = [β/(2A₀) + iωΓ/√A₀]⁻¹, where A₀ is reference area, β and Γ are the documented elastic and viscous wall parameters, and ω is angular frequency (rad/s). The Womersley relation supplies the oscillatory flow factor. These together define a coupled blood–wall propagation mode rather than a bulk-fluid sound-speed approximation."
+        ],
+        [
+          "Network assembly and termination",
+          "Analytical transfer matrices for individual arterial cells are cascaded and reduced to a two-port pressure/volume-flow admittance per arterial segment. The optional pyva backend assembles the network and junctions. It imposes the root pressure spectrum and uses matched terminal impedances; this isolates wall-state effects without asserting that low-frequency Windkessel parameters describe acoustic terminations."
+        ],
+        [
+          "How to read the public results",
+          "A transfer magnitude normalised by root pressure is distinct from absolute pressure, traction or displacement under the 310 Pa exposure. The archived pressure medians are magnitudes across the cohort, not the mean of signed instantaneous pressures. The reference phasor uses one subject's complex coefficient and should not be conflated with a cohort-average waveform. The network backend requires Python 3.12 or later and its optional dependency."
+        ],
+        [
+          "Research question",
+          "How do prescribed wall states alter the magnitude of the predicted mechanical response across different arterial locations? The table below presents archived cohort medians, not patient measurements."
+        ]
+      ],
+      "limit": "The analytical coupled blood–wall mode is not three-dimensional CFD or numerical FSI. Physical plausibility and predicted loading do not establish a biological endothelial response or a clinical outcome.",
+      "related": [
+        "datasets/pwdb",
+        "vascular-mechanics",
+        "spectral-analysis",
+        "scientific-integrity"
+      ]
+    },
+    {
+      "slug": "vascular-mechanics",
+      "title": "Vascular mechanics: arterial stiffness and pressure–area analysis",
+      "description": "Derive local arterial mechanical descriptors from aligned VascuQuest pressure and luminal-area waveforms.",
+      "entity": "vascular-mechanics",
+      "docs": [
+        "VASCULAR_MECHANICS"
+      ],
+      "sections": [
+        [
+          "Measure mechanical response",
+          "Vascular mechanics derives area and equivalent-diameter strain, area compliance, area distensibility, effective pressure–area slope, Peterson elastic modulus and beta stiffness index from existing results."
+        ],
+        [
+          "Understand wave propagation",
+          "The Bramwell–Hill wave-speed estimate connects pressure–area mechanics to a local wave-speed descriptor under its assumptions. Pressure–area loop integrals describe local cyclic behaviour without claiming a complete three-dimensional energy balance."
+        ],
+        [
+          "Alignment and evidence",
+          "Pressure and area must correspond to the same subject, vascular location and time coordinates. The methods retain provenance and do not silently resample. Quantities derived from modelled disease waveforms remain descriptors of modelled data."
+        ],
+        [
+          "Cycle-wise definitions in SI units",
+          "Let ΔA = Amax − Amin and ΔP = Pmax − Pmin for aligned pressure and area samples. Area compliance is C_A = ΔA/ΔP (m²/Pa); area distensibility is D_A = ΔA/(Amin ΔP) (Pa⁻¹). Positive area and nonzero pulse pressure are required. This fixes the baseline-area convention rather than treating alternative distensibility definitions as interchangeable."
+        ],
+        [
+          "Stiffness and propagation",
+          "The equivalent circular diameter is D = √(4A/π). The Peterson modulus is ΔP/[(Dmax − Dmin)/Dmin] in pascals; the beta index is ln(Ps/Pd)/[(Ds − Dd)/Dd] and dimensionless. Bramwell–Hill speed c = 1/√(ρD_A), in m/s, requires appropriate density ρ (kg/m³). The documented method defaults to 1060 kg/m³ unless specified."
+        ],
+        [
+          "A defensible comparison",
+          "Compute descriptors individually using aligned native waveforms, retain the canonical subject and site identity, then compare matched cohort vectors. A cycle-wise pressure–area regression slope and its fit quality describe effective response, not a pressure-independent tissue modulus. At supported path positions the same local definitions apply; missing spatial samples must not be filled merely to create a smooth profile."
+        ],
+        [
+          "Research question",
+          "Compare local pressure–area compliance across matched healthy and stiffened virtual arteries while retaining subject-level identity and physical units."
+        ]
+      ],
+      "limit": "This is post-processing, not coupled FSI or clinical transit-time pulse-wave velocity measurement. Beta stiffness is pressure dependent, and no three-dimensional wall stress field is inferred.",
+      "related": [
+        "hemospace",
+        "virtual-disease",
+        "spectral-analysis",
+        "statistics"
+      ]
+    },
+    {
+      "slug": "kinematics",
+      "title": "Exact vascular kinematics: axisymmetric velocity and vorticity",
+      "description": "Reconstruct the continuum velocity and vorticity fields implied by path-resolved mean velocity and luminal area under declared axioms.",
+      "entity": "kinematics",
+      "docs": [
+        "KINEMATIC_LIFT",
+        "MECHANICAL_CLOSURE"
+      ],
+      "sections": [
+        [
+          "Recover fields from reduced-order signals",
+          "The kinematic lift uses path-resolved mean velocity U(z,t) and area A(z,t). Under the declared parabolic axial profile, axisymmetry, no swirl and incompressibility axioms, it reconstructs axial and radial velocity and azimuthal vorticity."
+        ],
+        [
+          "Exactness has a defined boundary",
+          "The continuum identities are exact under the source axioms. Derivatives on stored nonuniform spatial samples are numerical approximations, calculated without hidden interpolation, resampling or smoothing."
+        ],
+        [
+          "Certificate and reuse",
+          "The certificate checks identities including incompressibility, mean-velocity recovery, wall conditions, curl and the rigid-tube limit. The reconstructed fields can feed mechanical-closure analysis without rerunning a CFD or FSI solver."
+        ],
+        [
+          "Continuum equations and dimensions",
+          "For equivalent radius R = √(A/π) (m) and radial coordinate r (m), the assumed axial profile is u_z = 2U(1 − r²/R²), in m/s. Axisymmetric incompressibility and regularity at the axis uniquely determine u_r = −rU_z + r³U_z/(2R²) − r³UR_z/R³, where subscripts on U and R denote derivatives with respect to axial path distance. Azimuthal vorticity is ωθ = ∂u_r/∂z − ∂u_z/∂r (s⁻¹)."
+        ],
+        [
+          "Moving-wall compatibility",
+          "At the wall, u_r(R) = −RU_z/2 − UR_z. If source fields satisfy A_t + (AU)_z = 0, this equals R_t. Time-dependent compatibility therefore depends on source continuity and known physical timing; exact continuum reconstruction does not imply a zero numerical residual on arbitrary sampled inputs."
+        ],
+        [
+          "Spatial differentiation and qualification",
+          "Nonuniform finite differences use stored physical coordinates, never crossing declared anatomical boundaries. Runs with fewer than three stored positions cannot identify the required second spatial derivative, so derivative-dependent values are masked explicitly. Inspect valid_path_mask, spacing diagnostics and certificate residuals before downstream analysis. The rigid-tube limit retains ordinary axial-shear vorticity even without wall motion."
+        ],
+        [
+          "Research question",
+          "Investigate how axial shear and radial-motion/path-variation contributions to azimuthal vorticity differ along a supported arterial path."
+        ]
+      ],
+      "limit": "This is not unrestricted three-dimensional flow reconstruction, CFD, turbulence modelling, secondary flow or independently validated wall shear stress.",
+      "related": [
+        "mechanical-closure",
+        "hemospace",
+        "vascular-mechanics",
+        "scientific-integrity"
+      ]
+    },
+    {
+      "slug": "mechanical-closure",
+      "title": "Mechanical closure: haemodynamic mechanical-state analysis",
+      "description": "Investigate strain, rotation, Lamb loading, hydrodynamic charge and traction using existing certified axisymmetric fields.",
+      "entity": "mechanical-closure",
+      "docs": [
+        "MECHANICAL_CLOSURE",
+        "KINEMATIC_LIFT"
+      ],
+      "sections": [
+        [
+          "Go beyond a scalar shear descriptor",
+          "The mechanical-closure layer derives strain and rotation tensors, Q, Lamb vector, hydrodynamic charge and complete Newtonian wall traction from an existing KinematicLift and explicit physical inputs."
+        ],
+        [
+          "Independent physical construction",
+          "Generalized Crocco terms are constructed independently rather than forcing a residual to zero. Near-wall Lamb loading is evaluated in an explicitly defined radial-shell control volume; for a sloped wall this is not silently redefined as a strictly normal shell."
+        ],
+        [
+          "Compare mechanical states",
+          "Dimensionless mechanical-state vectors and declared correspondence weights support closure-distance comparisons. Pressure, time, density, viscosity and characteristic scales must be supplied explicitly. Analytical Poiseuille benchmarks and independent certificates delimit the qualification."
+        ],
+        [
+          "Independent identities and physical units",
+          "With strain tensor S and rotation tensor Ω (s⁻¹), Q = (Ω:Ω − S:S)/2 has units s⁻². For velocity u and vorticity ω, the Lamb vector convention is ℓ = u × ω, with L = −ℓ. Hydrodynamic charge is independently evaluated as div(L) and −2Q − ∇²K, where K is kinetic energy per unit mass. Their difference is a numerical implementation check, not a fitted closure."
+        ],
+        [
+          "Traction and mechanical-head decomposition",
+          "Newtonian tangential traction is the projection (I − nnᵀ)(2μS)n at the local wall normal n; μ is dynamic viscosity in Pa·s. The generalised Crocco decomposition independently constructs unsteady acceleration, mechanical-head gradient and viscous diffusion, retaining the vector residual. Inputs include explicit physical time, pressure in Pa, density, viscosity and characteristic scales."
+        ],
+        [
+          "Qualification and comparison design",
+          "Effective third source derivatives require at least four stored positions within an anatomical differentiation run; shorter runs are masked. The analytical Poiseuille paired regression demonstrates equal wall shear when U/R is fixed but a different near-wall Lamb load, with a fourfold difference in the documented benchmark. This qualifies the comparison under declared correspondence and thresholds; it is not evidence of different biological responses."
+        ],
+        [
+          "Research question",
+          "Can two states with similar wall-shear descriptors differ in their broader mechanical-state representation? The qualified closure metric supports that defined comparison."
+        ]
+      ],
+      "limit": "Deterministic post-processing under the declared kinematic and Newtonian assumptions; not a general CFD/FSI solution or proof of a biological mechanism.",
+      "related": [
+        "kinematics",
+        "vascular-mechanics",
+        "spectral-analysis",
+        "scientific-integrity"
+      ]
+    },
+    {
+      "slug": "spectral-analysis",
+      "title": "Spectral and wave analysis: arterial haemodynamic signals",
+      "description": "Analyse arterial waveforms using Fourier harmonics, spectra, impedance, wave separation and frequency-domain relationships.",
+      "entity": "spectral-analysis",
+      "docs": [
+        "SPECTRAL_ANALYSIS"
+      ],
+      "sections": [
+        [
+          "Examine the frequency domain",
+          "The spectral module provides Fourier amplitudes and phases, power and cross-spectral density, coherence, transfer functions and time–frequency analysis through STFT and CWT."
+        ],
+        [
+          "Study arterial wave physics",
+          "Pressure–flow impedance, characteristic-impedance estimates, wave separation, reflection magnitude and wave intensity can be evaluated when the required aligned local signals and explicit assumptions are available."
+        ],
+        [
+          "Preserve sampling and location",
+          "Frequency-domain methods require native uniform time sampling. Local pressure–flow relations require co-location. Cross-site signal associations require the same virtual subject and aligned time coordinates."
+        ],
+        [
+          "Pressure–flow input impedance",
+          "For aligned local pressure and volumetric flow after mean removal, complex harmonic impedance is Z_n = P_n/Q_n. Its magnitude has units Pa·s/m³ and its phase is reported in radians. Harmonics whose flow coefficient is below the declared denominator threshold are undefined rather than assigned arbitrary impedance. The higher-harmonic median estimator of characteristic impedance is method dependent."
+        ],
+        [
+          "Forward and backward waves",
+          "With pulsatile pressure P′ (Pa), flow Q′ (m³/s) and explicit characteristic impedance Zc (Pa·s/m³), separated pressure components are (P′ + ZcQ′)/2 and (P′ − ZcQ′)/2. The implemented reflection magnitude is the ratio of maximum absolute backward pressure to maximum absolute forward pressure, not every reflection coefficient used in the literature."
+        ],
+        [
+          "Choose the appropriate analysis",
+          "For aligned local pressure and velocity, net wave intensity is (dP/dt)(dU/dt); separated components additionally require density and wave speed. Spectral density and coherence answer different questions from wave separation. Report native sampling, harmonic range, denominator threshold, location and impedance assumptions. Compare only source-supported path positions when studying spatial harmonic evolution."
+        ],
+        [
+          "Research question",
+          "Compare the spectral structure of pressure and flow across matched virtual states, or quantify cross-site signal association without assuming causation."
+        ]
+      ],
+      "limit": "Coherence is not proof of causal transmission. Wave separation inherits the supplied impedance assumptions, and derived spectra do not create new physiological measurements.",
+      "related": [
+        "cardioacoustics",
+        "vascular-mechanics",
+        "statistics"
+      ]
+    },
+    {
+      "slug": "statistics",
+      "title": "Virtual cohort statistics and scientific inference",
+      "description": "Compare native VascuQuest scientific results with explicit subject alignment, resampling, regression and uncertainty analysis.",
+      "entity": "statistics",
+      "docs": [
+        "STATS",
+        "ANALYSIS"
+      ],
+      "sections": [
+        [
+          "Statistics with scientific identity",
+          "The qualified statistics namespace preserves dataset, quantity, units, cohort membership, canonical subject IDs and evidence status before operating on a numerical vector."
+        ],
+        [
+          "Methods for controlled comparisons",
+          "Descriptive statistics, empirical quantiles, paired and independent comparisons, bootstrap confidence intervals, permutation inference, regression, diagnostics, ANOVA and ANCOVA are provided under their documented contracts."
+        ],
+        [
+          "Pairing is not inferred from array length",
+          "Paired tests require identical canonical subject identities in deterministic order. A disease-state comparison remains a modelled counterfactual comparison, even when its statistical result is well defined."
+        ],
+        [
+          "Define the estimand before selecting a test",
+          "For a matched virtual disease study, define each subject's paired difference as disease endpoint minus healthy endpoint, in the original quantity's units. The mean of those differences describes that selected designed cohort. Independent comparisons require an independent cohort design rather than repurposing a paired analysis. Neither result estimates clinical event probability."
+        ],
+        [
+          "Reproducible inference and diagnostics",
+          "Bootstrap confidence intervals require a declared confidence level, resample count and seed; permutation tests respect the paired or independent design. Regression preserves aligned predictors and outcomes. Partial correlation uses linear residualisation against controls, and a coefficient remains an association unless a separately justified causal design supports interpretation."
+        ],
+        [
+          "Report an interpretable result",
+          "Record cohort membership and exclusions, endpoint definition, effect size where supported, uncertainty, method parameters and diagnostics. Where multiple hypotheses are tested, the implemented Benjamini–Hochberg adjustment can control the declared false-discovery-rate procedure. A statistically significant modelled response is not equivalent to a clinically validated difference."
+        ],
+        [
+          "Research question",
+          "Estimate the paired distribution of a modelled arterial response to a prescribed disease intervention in an explicitly selected cohort."
+        ]
+      ],
+      "limit": "Empirical fractions in a designed virtual population are not patient risk estimates or epidemiological prevalence. Resampling and p-values do not establish clinical validity.",
+      "related": [
+        "hemospace",
+        "virtual-disease",
+        "vascular-mechanics",
+        "scientific-integrity",
+        "scientific-visualisation"
+      ]
+    },
+    {
+      "slug": "scientific-visualisation",
+      "title": "Scientific visualisation: reproducible haemodynamic figures",
+      "description": "Create declarative, traceable scientific figures from already-defined VascuQuest results.",
+      "entity": "scientific-visualisation",
+      "docs": [
+        "PLOTTING"
+      ],
+      "sections": [
+        [
+          "Figures as reproducible specifications",
+          "FigureSpec, PanelSpec and LayerSpec describe multipanel layouts and the scientific results being displayed. Insets, waveforms, distributions, spectra, heatmaps and mechanics results can share a documented figure specification."
+        ],
+        [
+          "Large-cohort rendering",
+          "Rendering may rasterise dense graphics for efficiency, but it must not silently drop observations. Aggregation and density estimation are explicit transformations rather than hidden changes to data."
+        ],
+        [
+          "Publication-oriented layout",
+          "The engine supports externally placed legends with collision checks and repeatable figure geometry. Statistical annotations should originate in declared analytical results rather than being silently recalculated for decoration."
+        ],
+        [
+          "The figure is a scientific recipe",
+          "A FigureSpec defines ordered panels with unique identities; each PanelSpec contains one or more layers and may contain insets. A layer refers to a scientific result with its quantity, coordinate and provenance. Line, scatter and step plots require compatible one-dimensional coordinates; a heatmap requires a two-dimensional result with declared axis semantics."
+        ],
+        [
+          "Choose representations that retain meaning",
+          "An empirical cumulative distribution can display cohort distributions without hiding individual membership in an unexplained scatter reduction. Hexbin plots aggregate explicitly specified x/y observations into cells, while histograms declare their bin count. These transformations should be reported when material to interpretation; rendering optimisation alone must not change scientific values."
+        ],
+        [
+          "Reproduce the publication output",
+          "Persist the figure specification alongside the analysed results and rendered output. Multiple arterial time series retain separate location and provenance references even on one axis. Insets remain within parent bounds; exterior legends are measured and checked against plots, axis labels, titles and neighbouring panels. Numerical claims should originate in explicit analytical outputs, not the renderer."
+        ],
+        [
+          "Research question",
+          "Reproduce a multipanel comparison of healthy and modelled disease waveforms using the same declared inputs and figure specification."
+        ]
+      ],
+      "limit": "The plotting layer is not the source of scientific values and does not change evidence semantics.",
+      "related": [
+        "statistics",
+        "spectral-analysis",
+        "scientific-integrity"
+      ]
+    },
+    {
+      "slug": "datasets/pwdb",
+      "title": "Pulse Wave Database (PWDB): source data and attribution",
+      "description": "Understand the canonical external database of simulated arterial pulse waves used by VascuQuest, its identity and reuse terms.",
+      "entity": "pwdb",
+      "docs": [
+        "HEMOSPACE",
+        "SCIENTIFIC_MODEL",
+        "DATA_ENGINEERING"
+      ],
+      "sections": [
+        [
+          "Canonical external source",
+          "The PWDB revised submission is a dataset of simulated pulse waves representative of healthy adult physiology. Its DataCite record identifies 4,374 virtual subjects across ages 25–75 in ten-year increments. It is not a dataset of 4,374 real patients."
+        ],
+        [
+          "What is available",
+          "The source includes arterial pressure, flow velocity, luminal area and photoplethysmogram waves at supported sites. MATLAB, CSV and WFDB distributions are provided by the upstream source. VascuQuest preserves canonical dataset and artifact identity."
+        ],
+        [
+          "Attribution and rights",
+          "The source record is Peter H Charlton, Jorge Mariscal Harana, Samuel Vennin, Ye Li, Phil Chowienczyk and Jordi Alastruey (2019), Pulse Wave Database (PWDB): A database of arterial pulse waves representative of healthy adults. DOI 10.5281/zenodo.3275625. The deposited licence is PDDL 1.0."
+        ],
+        [
+          "Identity and acquisition",
+          "The canonical manifest names individual artifacts with source locators and expected checksums. Source tables, geometry, common-site waveforms and dense path-resolved files have different representations and capabilities. A matching filename alone is insufficient to establish trusted source identity. Selective access and local registration must preserve the canonical record and verify the applicable artifact."
+        ],
+        [
+          "A designed physiological population",
+          "Variations include arterial diameter, heart rate, proximal aortic length, ejection time, mean pressure, peripheral compliance, wave speed, reverse-flow volume, stroke volume and peak-flow timing. They are prescribed deviations around age-specific model means, not measured clinical z-scores. The 116-segment geometry represents the source vascular model, not observed three-dimensional patient anatomy."
+        ],
+        [
+          "Source waveform and reconstruction boundary",
+          "The source provides pressure P, mean velocity U, luminal area A and supported PPG waves. Flow Q = UA is recoverable where source quantities align. Dense path access uses canonical MATLAB/HDF5 structure and bounded reading; it does not interpolate missing positions or turn an unavailable waveform into a source measurement. Cite both the source record and actual software release."
+        ],
+        [
+          "Separate from VascuQuest",
+          "VascuQuest accesses PWDB without re-hosting or relicensing the source. The cardioacoustics archive and its public derived summary are separate identities, not the canonical dataset."
+        ]
+      ],
+      "limit": "Designed simulations are not a representative clinical or epidemiological sample. The PWDB licence does not establish the licence of every independently derived research archive.",
+      "related": [
+        "hemospace",
+        "cardioacoustics",
+        "citation",
+        "scientific-integrity"
+      ]
+    },
+    {
+      "slug": "scientific-integrity",
+      "title": "Scientific integrity: provenance, evidence and limitations",
+      "description": "Understand the evidence classification, scientific provenance and interpretation boundaries of VascuQuest.",
+      "entity": "evidence-classes",
+      "docs": [
+        "SCIENTIFIC_MODEL",
+        "TEST_VALIDATION_CONTRACT",
+        "V1_RESEARCH_PLATFORM"
+      ],
+      "sections": [
+        [
+          "Five evidence classes",
+          "SOURCE identifies a canonical scientific record. RECONSTRUCTED identifies deterministic source recovery. DERIVED identifies an explicit calculation. INFERRED identifies qualified analytical inference. MODELLED identifies a mechanistic research output."
+        ],
+        [
+          "Evidence is not validity",
+          "The class explains how a result arose. Validity, availability, plausibility, numerical qualification and clinical applicability are separate questions. A result retains subject, dataset, location, method, units and provenance context."
+        ],
+        [
+          "Reproducibility by design",
+          "Scientific methods consume existing aligned results; analysis does not silently mutate source datasets or regenerate disease states. Analytical and numerical qualification evidence must be interpreted within the method and execution scope it actually supports."
+        ],
+        [
+          "What a scientific result must identify",
+          "A ScientificResult records dataset identity, subject or cohort, quantity, units, vascular location, coordinates, method and provenance. Identity must not depend on a local filename or cache path. Pairing follows canonical subject IDs; simultaneous waveform operations also require aligned time coordinates and compatible location semantics."
+        ],
+        [
+          "Evidence across the research chain",
+          "A supported pressure waveform decoded from PWDB is SOURCE. Flow reconstructed as Q = UA from aligned source values is RECONSTRUCTED. A pressure–area distensibility calculation is DERIVED. An output of a separately identified inference method is INFERRED, subject to its validity domain. A disease-state waveform generated by an explicit intervention is MODELLED; later calculations on it preserve that modelled ancestry."
+        ],
+        [
+          "Report numerical qualification separately",
+          "Analytical tests and manufactured signals establish bounded method properties. Reader qualification establishes compatibility with the authoritative data layout and fixture, not full re-execution of every source artifact. Solver validation applies to the configurations and evidence actually assessed. Document missing, masked or unsupported results rather than treating an absent value as zero or a validated clinical observation."
+        ],
+        [
+          "Interpretation boundary",
+          "VascuQuest is a computational research platform, not a patient record, diagnosis, clinical prognosis, treatment recommendation or evidence of intervention efficacy. Independent validation is required for any such claim."
+        ]
+      ],
+      "limit": "All public scientific claims must respect the documented scope. A numerical certificate or a provenance record alone is not clinical validation.",
+      "related": [
+        "hemospace",
+        "virtual-disease",
+        "kinematics",
+        "statistics",
+        "citation"
+      ]
+    },
+    {
+      "slug": "citation",
+      "title": "Cite VascuQuest: software, releases and datasets",
+      "description": "Find the official VascuQuest 1.0.0 release, historical DOI and separate source-dataset attribution.",
+      "entity": "software",
+      "docs": [
+        "SCIENTIFIC_MODEL"
+      ],
+      "sections": [
+        [
+          "Current software release",
+          "VascuQuest 1.0.0, Khalid M. Saqr, 8 October 2026, KNOWDYN. The official versioned GitHub release identifies the current open-source Python package. The software is licensed under Apache-2.0."
+        ],
+        [
+          "Historical persistent identifier",
+          "DataCite identifies DOI 10.13140/RG.2.2.26784.96004 as VascuQuest 0.1.0: A Provenance-Aware Scientific Software Interface to the Pulse Wave DataBase. It must not be presented as a verified DOI of release 1.0.0. The repository citation file remains unchanged."
+        ],
+        [
+          "Cite source data independently",
+          "PWDB is an externally authored dataset published in 2019, DOI 10.5281/zenodo.3275625, with PDDL 1.0 rights. Cite the original record whenever using its data. The frozen cardioacoustics research archive and the derived public dashboard summary do not have a verified independent DOI or asserted dataset-specific licence here."
+        ],
+        [
+          "How to cite the actual computation",
+          "A reproducible software citation should name the author, software, exact release and versioned release URL. If using a specific repository revision rather than an official release, record its commit SHA as well. The historical DOI is a separate reference to the earlier code record, not a substitute for the version identifier of the software actually used."
+        ],
+        [
+          "Dataset and method provenance",
+          "A publication using PWDB should identify its canonical DOI and relevant source artifacts. A study based on a generated disease cohort should also identify the intervention, canonical parent subjects, execution configuration, persisted modelled dataset identity and analysis methods. Refer to the relevant technical contract for definitions and assumptions."
+        ],
+        [
+          "Citation versus validation",
+          "A persistent identifier establishes discoverable record identity; it does not establish independent peer review or clinical validity. A source-code release under Apache-2.0 does not grant rights to unrelated datasets. The public dashboard is a derivative summary of a separate frozen archive; its recorded checksum provides lineage but is not an independent registered dataset identifier."
+        ],
+        [
+          "Trace a computational result",
+          "Record the actual software version, source dataset identity, cohort and method parameters, and evidence class. Consult the scientific contract for the scope of every result."
+        ]
+      ],
+      "limit": "No new DOI, peer-reviewed publication, clinical validation or dataset ownership is claimed by this website.",
+      "related": [
+        "datasets/pwdb",
+        "cardioacoustics",
+        "scientific-integrity",
+        "documentation"
+      ]
+    },
+    {
+      "slug": "documentation",
+      "title": "VascuQuest research library and documentation",
+      "description": "Navigate the scientific capabilities, authoritative technical contracts and reproducible research workflows of VascuQuest.",
+      "entity": "documentation-topic",
+      "docs": [
+        "README",
+        "V1_RESEARCH_PLATFORM",
+        "API_PLUGIN_CONTRACT",
+        "CLI_CONTRACT"
+      ],
+      "sections": [
+        [
+          "Start with the scientific question",
+          "Use HEMOSPACE for source records and cohort selection, Virtual Disease for controlled counterfactual modelling, mechanics or kinematics for physical descriptors, spectral analysis for signal relationships and statistics for aligned cohort inference."
+        ],
+        [
+          "From inputs to scientific outputs",
+          "Identify the dataset and virtual subjects; select or materialise the appropriate state; calculate quantities using the documented method; analyse aligned results; and render a reproducible figure. The software retains provenance and scientific evidence classifications throughout."
+        ],
+        [
+          "Read the governing contracts",
+          "The linked repository documentation distinguishes normative current contracts from frozen qualification and historical records. The research library summarises current capabilities; the original contracts remain authoritative for equations, APIs, assumptions and limitations."
+        ],
+        [
+          "Choose a documented entry point",
+          "The repository release supports core Python installation from the checked-out source using the command “python -m pip install .”. Optional research, plotting, path-reading, JAX and cardioacoustics dependencies are selected according to the task. Importing the core package does not itself download PWDB or execute a disease simulation. Consult the current release documentation before choosing runtime extras."
+        ],
+        [
+          "A complete study design",
+          "For example, select a canonical virtual cohort, define a carotid stenosis intervention, materialise the modelled states, calculate matched pressure–area or spectral endpoints, apply paired statistics and produce a declared figure specification. Retain the input dataset, intervention and result identities across each stage. A downstream analysis does not silently regenerate or alter the disease solver state."
+        ],
+        [
+          "Navigate evidence as well as functionality",
+          "Read the scientific model for identity, evidence and interpretation rules; subsystem documentation for formulas and input contracts; and the relevant qualification record for its execution scope. Frozen historical qualification labels are not blanket claims about every current capability. The research guides provide a starting point for method selection, but the original documented contracts govern actual software."
+        ],
+        [
+          "Install and explore",
+          "The official release and repository provide the Python package and command-line interface. Python 3.11–3.14 is supported by the current package; optional dependencies vary by capability."
+        ]
+      ],
+      "limit": "These pages are explanatory research guides, not scholarly articles or a replacement for the technical contracts.",
+      "related": [
+        "hemospace",
+        "virtual-disease",
+        "cardioacoustics",
+        "vascular-mechanics",
+        "kinematics",
+        "mechanical-closure",
+        "spectral-analysis",
+        "statistics",
+        "scientific-visualisation",
+        "datasets/pwdb",
+        "scientific-integrity",
+        "citation"
+      ]
+    }
+  ]
+}
