@@ -64,7 +64,7 @@
 .rc-site strong{font-size:11px;font-weight:500;line-height:1.25;flex:1}
 .rc-site i{font-style:normal;color:#a5bdc5;opacity:0}
 .rc-site.active{background:#253d48;border-color:#587783;color:#f5f8f6}
-.rc-site.active span{color:#e6a08f}.rc-site.active i{opacity:1}
+.rc-site.active span{color:#f1b4a5}.rc-site.active i{opacity:1}
 .rc-site:hover,.rc-site:focus-visible{background:#263e49}
 .rc-rail-foot{border-top:1px solid #2c4550;margin-top:25px;padding:17px 5px 0}
 .rc-rail-foot>span{font:500 9px var(--mono);letter-spacing:.08em;color:#84a8ae}
