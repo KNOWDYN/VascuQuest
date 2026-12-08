@@ -60,6 +60,9 @@ function renderPublic(registry,graph,data){
   <meta property="og:description" content="${esc(p.description)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${base}assets/social-preview.png?v=vq-identity-1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VascuQuest computational vascular science visual identity">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(p.title)}">
   <meta name="twitter:description" content="${esc(p.description)}">
@@ -67,7 +70,10 @@ function renderPublic(registry,graph,data){
   <title>${esc(p.title)} | VascuQuest</title>
   <link rel="icon" href="${prefix}assets/favicon.svg?v=vq-identity-1" type="image/svg+xml">
   <link rel="alternate" type="application/ld+json" title="VascuQuest public knowledge graph" href="${prefix}knowledge-graph.jsonld">
-  <link rel="stylesheet" href="${prefix}styles.css?v=public-library-2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="${prefix}styles.css?v=public-qualification-3">
   <script type="application/ld+json">${j(scoped)}</script>
 </head>
 <body class="research-page">

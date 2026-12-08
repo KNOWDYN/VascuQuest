@@ -24,7 +24,7 @@
       mobile.hidden = !open;
     });
     mobile.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
-    window.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+    window.addEventListener("keydown", e => { if (e.key === "Escape" && !mobile.hidden) { closeMenu(); toggle.focus(); } });
     window.addEventListener("resize", () => { if (window.innerWidth > 1000) closeMenu(); });
   }
   function updateHeader() { header?.classList.toggle("scrolled", window.scrollY > 12); }
@@ -134,6 +134,14 @@
       tip.setAttribute("aria-hidden","false");
     };
     svg.onpointerleave=()=>tip.setAttribute("aria-hidden","true");
+    tip.setAttribute("aria-hidden","true");
+    const body=byId("rc-frequency-body");body.replaceChildren();
+    setText("rc-frequency-caption",cfg.title+" for "+site.label+" ("+cfg.suffix+")");
+    for(let i=0;i<xs.length;i++){
+      const row=doc.createElement("tr"),th=doc.createElement("th");th.scope="row";th.textContent=fmt(xs[i],1);row.appendChild(th);
+      for(const st of site.states){const td=doc.createElement("td");td.textContent=fmt(st[state.channel][i],cfg.decimals);row.appendChild(td);}
+      body.appendChild(row);
+    }
   }
 
   function drawPhasor() {
@@ -144,7 +152,7 @@
       const t=i/(n-1)*.18;
       return st.refP[0]*Math.cos(2*Math.PI*18*t)-st.refP[1]*Math.sin(2*Math.PI*18*t);
     }));
-    const all=values.flat(),max=Math.max(...all.map(Math.abs))*1.12;
+    const all=values.flat(),max=Math.max(...all.map(Math.abs),1e-12)*1.12;
     const X=i=>44+i/(n-1)*380;
     const Y=v=>81-v/max*60;
     append(labels,"line",{x1:44,x2:424,y1:81,y2:81,stroke:"#76949c","stroke-dasharray":"3 5",opacity:.5});
@@ -178,15 +186,17 @@
   }
 
   function drawMatrix() {
-    const table=byId("rc-matrix-body");table.replaceChildren();
+    const table=byId("rc-matrix-body");
+    const focused=table.contains(doc.activeElement)?doc.activeElement.dataset.matrixKey:null;
+    table.replaceChildren();
     const values=archive.sites.flatMap(site=>site.states.map(s=>s.p50));
     const min=Math.min(...values),max=Math.max(...values);
     for(const site of archive.sites){
       const tr=doc.createElement("tr");
       if(site.id===state.site)tr.className="is-selected";
-      const first=doc.createElement("td");
+      const first=doc.createElement("th");first.scope="row";
       const siteBtn=doc.createElement("button");siteBtn.type="button";siteBtn.textContent=site.label;
-      siteBtn.setAttribute("aria-label","Select "+site.label);
+      siteBtn.setAttribute("aria-label","Select "+site.label);siteBtn.dataset.matrixKey=site.id;siteBtn.setAttribute("aria-pressed",String(site.id===state.site));
       siteBtn.onclick=()=>{state.site=site.id;refresh();};
       first.appendChild(siteBtn);tr.appendChild(first);
       for(let si=0;si<3;si++){
@@ -195,12 +205,14 @@
         b.type="button";b.textContent=fmt(val,1);
         b.style.background="rgba(230,160,143,"+(0.07+norm*.28).toFixed(2)+")";
         b.className=norm>.7?"rc-cell-hot":"";
+        b.dataset.matrixKey=site.id+":"+archive.states[si];b.setAttribute("aria-pressed",String(site.id===state.site&&archive.states[si]===state.wall));
         b.setAttribute("aria-label",site.label+", "+names[archive.states[si]]+": "+val+" pascals; select");
         b.onclick=()=>{state.site=site.id;state.wall=archive.states[si];refresh();};
         td.appendChild(b);tr.appendChild(td);
       }
       table.appendChild(tr);
     }
+    if(focused) [...table.querySelectorAll("[data-matrix-key]")].find(b=>b.dataset.matrixKey===focused)?.focus({preventScroll:true});
   }
 
   function updateInspector() {
@@ -232,30 +244,55 @@
 
   host.addEventListener("click",e=>{
     const site=e.target.closest("[data-site]"),wall=e.target.closest("[data-state]"),channel=e.target.closest("[data-channel]");
+    if(!archive)return;
     if(site)state.site=site.dataset.site;
     if(wall)state.wall=wall.dataset.state;
     if(channel)state.channel=channel.dataset.channel;
     if(site||wall||channel)refresh();
   });
 
+  function validateArchive(a){
+    const finite=v=>typeof v==="number"&&Number.isFinite(v);
+    const vector=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(finite);
+    const siteIDs=["proximal_aorta","left_common_carotid","abdominal_aorta_iv","left_common_iliac","left_femoral_path"];
+    if(!a||a.archive!=="Cardioacoustics_ECs_v1.0.0"||a.subjects!==102||
+      !Array.isArray(a.sites)||a.sites.length!==5||JSON.stringify(a.states)!=='["healthy","partial","stiff"]'||
+      !vector(a.sampleFrequencyHz,21)||a.sampleFrequencyHz.some((v,i)=>v!==10+1.5*i)||
+      !vector(a.age,6)||a.age.some((v,i)=>v!==25+10*i)||a.source_event_frequency_hz!==18||a.source_event_pressure_pa!==310||
+      !a.pwv||!a.states.every(k=>vector(a.pwv[k],6)&&a.pwv[k].every(v=>v>=0))||
+      !a.sites.every((s,i)=>s.id===siteIDs[i]&&typeof s.label==="string"&&s.segment===[1,15,39,42,46][i]&&Array.isArray(s.states)&&s.states.length===3&&s.states.every(st=>
+        ["gain","traction","motion"].every(k=>vector(st[k],21))&&vector(st.refP,2)&&["p50","t50","m50","acc50","grad50"].every(k=>finite(st[k])&&st[k]>=0))))
+      throw new Error("Archive summary does not match the expected scientific structure");
+    return a;
+  }
   (async function loadData(){
-    const status=byId("rc-status");
+    const status=byId("rc-status"),fallback=byId("rc-fallback");
+    const controls=[...host.querySelectorAll("[data-site],[data-state],[data-channel]")];
+    status.textContent="LOADING DATA";
     try{
       const url=new URL(host.getAttribute("data-source"),doc.baseURI);
       const resp=await fetch(url.href,{cache:"no-cache"});
       if(!resp.ok)throw new Error("HTTP "+resp.status);
-      archive=await resp.json();
-      if(archive.subjects!==102||archive.sites.length!==5||archive.states.length!==3||archive.sampleFrequencyHz.length!==21)
-        throw new Error("Archive summary has an unexpected structure");
-      if(archive.sites.some(site=>site.states.length!==3||site.states.some(s=>s.gain.length!==21||s.traction.length!==21||s.motion.length!==21)))
-        throw new Error("Signal lengths do not match the frequency grid");
-      status.textContent="DATASET READY";
+      archive=validateArchive(await resp.json());
       refresh();
+      host.dataset.ready="true";
+      controls.forEach(b=>b.disabled=false);
+      byId("rc-spectrum-data").hidden=false;
+      fallback.hidden=true;
+      status.textContent="DATASET READY";
     }catch(error){
+      archive=null;
+      host.dataset.ready="false";
+      controls.forEach(b=>b.disabled=true);
+      byId("rc-spectrum-data").hidden=true;
+      fallback.hidden=false;
+      for(const id of ["rc-spectrum-grid","rc-spectrum-series","rc-spectrum-markers","rc-spectrum-axes","rc-phasor-series","rc-phasor-labels","rc-pwv-bars","rc-matrix-body","rc-frequency-body"])byId(id).replaceChildren();
+      for(const [id,unit] of [["rc-pressure","Pa"],["rc-traction","Pa"],["rc-displacement","µm"],["rc-acceleration","m/s²"],["rc-gradient","Pa/s"]]){
+        const el=byId(id);el.replaceChildren(doc.createTextNode("— "));appendUnit(el,unit);
+      }
       status.textContent="DATASET UNAVAILABLE";
       status.setAttribute("title",String(error));
-      const plot=byId("rc-chart-heading");
-      if(plot)plot.textContent="Unable to load archived research data";
+      setText("rc-chart-heading","Unable to load archived research data");
     }
   })();
 })();

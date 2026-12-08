@@ -437,3 +437,19 @@
 .research-home-links a{display:flex;justify-content:space-between;align-items:center;gap:.5rem;min-height:3rem;padding:.75rem;border:1px solid var(--hair);font-size:.875rem;font-weight:600}
 .research-home-links a:hover{color:var(--oxide);border-color:var(--oxide)}
 @media(max-width:740px){.research-body{grid-template-columns:1fr}.research-header-inner{gap:.5rem}.research-header nav{gap:.25rem 1rem}.research-header nav a{font-size:.8125rem}.research-boundary{padding:1rem}}
+
+/* Qualification: accessible data alternatives and reliable failure states. */
+[hidden]{display:none!important}
+.rc-fallback{margin:0;padding:1rem 1.25rem;color:#e4efef;background:#20343d;font-size:.875rem}
+.rc-fallback a{text-decoration:underline;text-underline-offset:3px;color:#f2c5b9}
+.research-console button:disabled{cursor:not-allowed;opacity:.55}
+.rc-spectrum-data{margin:.75rem 0;color:#d8e6e7;font-size:.8125rem}
+.rc-spectrum-data summary{cursor:pointer;min-height:2.75rem;padding:.625rem 0;text-decoration:underline;text-underline-offset:3px}
+.rc-spectrum-data table caption{padding:.5rem;text-align:left;color:#d8e6e7}
+.rc-spectrum-data td,.rc-spectrum-data th{padding:.5rem;text-align:right}
+.rc-spectrum-data table{min-width:24rem}
+.rc-heatmap th[scope=row]{text-align:left}
+.rc-matrix-scroll:focus-visible,.rc-spectrum-data summary:focus-visible{outline:2px solid #f3c5ba;outline-offset:2px}
+.enhanced .reveal:focus-within{opacity:1;transform:none}
+.research-page .research-header .brand{min-width:0}
+@media(max-width:420px){.research-page .research-header-inner{width:calc(100% - 32px)}}

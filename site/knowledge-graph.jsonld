@@ -204,7 +204,8 @@
         {
           "@id": "https://knowdyn.github.io/VascuQuest/#scientific-visualisation"
         }
-      ]
+      ],
+      "releaseNotes": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0"
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#source-code",

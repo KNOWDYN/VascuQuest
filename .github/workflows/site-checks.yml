@@ -43,3 +43,19 @@ jobs:
         run: python3 tools/site/sync_knowledge_graph.py --check
       - name: Check generated research pages and sitemap
         run: node tools/site/build_public_library.mjs --check
+      - name: Install isolated browser qualification tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/vq-browser"
+          "$RUNNER_TEMP/vq-browser/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/vq-browser/bin/python" -m playwright install --with-deps chromium
+      - name: Qualify real browser rendering and failure handling
+        env:
+          VQ_SCREENSHOTS: ${{ runner.temp }}/vq-screenshots
+        run: '"$RUNNER_TEMP/vq-browser/bin/python" tests/site/check_browser.py site'
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-site-browser-evidence
+          path: ${{ runner.temp }}/vq-screenshots
+          if-no-files-found: ignore

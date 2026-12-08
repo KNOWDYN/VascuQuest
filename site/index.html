@@ -31,8 +31,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=public-library-2">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=public-qualification-3">
+  <script defer src="app.js?v=public-qualification-3"></script>
   <script type="application/ld+json" id="vq-knowledge-graph">
 {
   "@context": "https://schema.org",
@@ -240,7 +240,8 @@
         {
           "@id": "https://knowdyn.github.io/VascuQuest/#scientific-visualisation"
         }
-      ]
+      ],
+      "releaseNotes": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0"
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#source-code",
@@ -1098,6 +1099,7 @@
       <a class="header-cta" href="https://github.com/KNOWDYN/VascuQuest" target="_blank" rel="noopener noreferrer">Explore on GitHub <span aria-hidden="true">↗</span></a>
       <button class="mobile-toggle" data-menu-toggle type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
     </div>
+    <noscript><div class="container"><a href="documentation/">Research library</a> · <a href="cardioacoustics/">Static research data</a></div></noscript>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-mobile-nav hidden>
       <a href="#frontiers">Research frontiers</a><a href="#laboratory">Explore the science</a><a href="#capabilities">Platform</a><a href="documentation/">Research library</a><a href="#start">Get started</a><a href="https://github.com/KNOWDYN/VascuQuest">GitHub ↗</a>
     </nav>
@@ -1202,10 +1204,10 @@
           </div>
           <p>A multi-site research workstation connecting cardioacoustic signatures, arterial wall mechanics and virtual cardiovascular states through an inspectable computational cohort.</p>
         </div>
-        <div class="research-console reveal" data-research-console data-source="assets/cardioacoustics-dashboard.json">
+        <div class="research-console reveal" data-research-console data-ready="false" data-source="assets/cardioacoustics-dashboard.json">
           <header class="rc-top">
             <div class="rc-top-left"><span class="rc-indicator"></span><div><strong>VascuQuest / Research Signal Explorer</strong><small>CARDIOVASCULAR COMPUTATIONAL WORKSTATION</small></div></div>
-            <div class="rc-top-right"><span class="rc-data-tag">ARCHIVED DATASET / V1.0.0</span><span class="rc-dataset-status" id="rc-status" role="status">LOADING DATA</span></div>
+            <div class="rc-top-right"><span class="rc-data-tag">ARCHIVED DATASET / V1.0.0</span><span class="rc-dataset-status" id="rc-status" role="status">AWAITING DATA</span></div>
           </header>
           <div class="rc-metrics" aria-label="Study inventory">
             <div><strong>102</strong><span>VIRTUAL SUBJECTS</span></div>
@@ -1214,9 +1216,10 @@
             <div><strong>61</strong><span>FREQUENCY BINS / 10–40 HZ</span></div>
             <div><strong>06</strong><span>AGE STRATA / 25–75 Y</span></div>
           </div>
+          <p class="rc-fallback" id="rc-fallback">Interactive readings require the archived dataset and JavaScript. <a href="cardioacoustics/">Read the static study data and methods</a>.</p>
           <div class="rc-grid">
             <aside class="rc-arteries" aria-labelledby="rc-arteries-title">
-              <div class="rc-section-head"><span>01 / ANATOMICAL LOCATION</span><small>PWDB SITE MAP</small></div>
+              <div class="rc-section-head"><span id="rc-arteries-title">01 / ANATOMICAL LOCATION</span><small>PWDB SITE MAP</small></div>
               <div class="rc-artery-mark" aria-hidden="true">
                 <svg viewBox="0 0 170 220">
                   <path d="M86 207V126C86 100 86 80 86 62M86 79C69 66 63 51 63 26M86 80C100 65 109 47 108 23M86 124C66 144 60 166 56 207M86 124C104 143 113 169 119 209" fill="none" stroke="#6b8c95" stroke-width="9" stroke-linecap="round"/>
@@ -1230,13 +1233,13 @@
                 <span>5-SITE ARTERIAL ATLAS</span>
               </div>
               <div class="rc-site-list" role="group" aria-label="Select arterial location">
-                <button type="button" class="rc-site active" data-site="left_common_carotid" aria-pressed="true"><span>15</span><strong>Left common carotid</strong><i>↗</i></button>
-                <button type="button" class="rc-site" data-site="proximal_aorta" aria-pressed="false"><span>01</span><strong>Proximal aorta</strong><i>↗</i></button>
-                <button type="button" class="rc-site" data-site="abdominal_aorta_iv" aria-pressed="false"><span>39</span><strong>Abdominal aorta IV</strong><i>↗</i></button>
-                <button type="button" class="rc-site" data-site="left_common_iliac" aria-pressed="false"><span>42</span><strong>Left common iliac</strong><i>↗</i></button>
-                <button type="button" class="rc-site" data-site="left_femoral_path" aria-pressed="false"><span>46</span><strong>Left femoral path</strong><i>↗</i></button>
+                <button type="button" class="rc-site active" data-site="left_common_carotid" aria-pressed="true" disabled><span>15</span><strong>Left common carotid</strong><i>↗</i></button>
+                <button type="button" class="rc-site" data-site="proximal_aorta" aria-pressed="false" disabled><span>01</span><strong>Proximal aorta</strong><i>↗</i></button>
+                <button type="button" class="rc-site" data-site="abdominal_aorta_iv" aria-pressed="false" disabled><span>39</span><strong>Abdominal aorta IV</strong><i>↗</i></button>
+                <button type="button" class="rc-site" data-site="left_common_iliac" aria-pressed="false" disabled><span>42</span><strong>Left common iliac</strong><i>↗</i></button>
+                <button type="button" class="rc-site" data-site="left_femoral_path" aria-pressed="false" disabled><span>46</span><strong>Left femoral path</strong><i>↗</i></button>
               </div>
-              <div class="rc-rail-foot"><span>LOCATION CONTEXT</span><p>Measured values shown are computational cohort outputs mapped to the named arterial segment.</p></div>
+              <div class="rc-rail-foot"><span>LOCATION CONTEXT</span><p>Values shown are computational cohort outputs mapped to the named arterial segment.</p></div>
             </aside>
             <div class="rc-centre">
               <div class="rc-plot-head">
@@ -1244,9 +1247,9 @@
                 <div class="rc-exposure-tag"><span class="rc-status-pulse"></span> MODEL-BASED COHORT <strong>102 / 102</strong></div>
               </div>
               <div class="rc-channel-selector" role="group" aria-label="Select signal channel">
-                <button type="button" data-channel="gain" class="active" aria-pressed="true">Pressure <small>gain · dB</small></button>
-                <button type="button" data-channel="traction" aria-pressed="false">Endothelial traction <small>mPa/Pa</small></button>
-                <button type="button" data-channel="motion" aria-pressed="false">Wall displacement <small>nm/Pa</small></button>
+                <button type="button" data-channel="gain" class="active" aria-pressed="true" disabled>Pressure <small>gain · dB</small></button>
+                <button type="button" data-channel="traction" aria-pressed="false" disabled>Endothelial traction <small>mPa/Pa</small></button>
+                <button type="button" data-channel="motion" aria-pressed="false" disabled>Wall displacement <small>nm/Pa</small></button>
               </div>
               <div class="rc-chart-shell">
                 <div class="rc-chart-heading"><span id="rc-chart-heading">Median pressure transfer gain</span><span id="rc-chart-unit">GAIN / dB</span></div>
@@ -1257,10 +1260,11 @@
                   <div id="rc-plot-tooltip" class="rc-plot-tooltip" aria-hidden="true"></div>
                 </div>
                 <div class="rc-plot-legend" role="group" aria-label="Select foreground wall state">
-                  <button type="button" data-state="healthy" class="active" aria-pressed="true"><span class="rc-swatch healthy"></span> Healthy elastic</button>
-                  <button type="button" data-state="partial" aria-pressed="false"><span class="rc-swatch partial"></span> Partially stiffened</button>
-                  <button type="button" data-state="stiff" aria-pressed="false"><span class="rc-swatch stiff"></span> Stiffened arterial wall</button>
+                  <button type="button" data-state="healthy" class="active" aria-pressed="true" disabled><span class="rc-swatch healthy"></span> Healthy elastic</button>
+                  <button type="button" data-state="partial" aria-pressed="false" disabled><span class="rc-swatch partial"></span> Partially stiffened</button>
+                  <button type="button" data-state="stiff" aria-pressed="false" disabled><span class="rc-swatch stiff"></span> Stiffened arterial wall</button>
                 </div>
+                <details class="rc-spectrum-data" id="rc-spectrum-data" hidden><summary>Read frequency-response values</summary><div class="rc-matrix-scroll" tabindex="0" role="region" aria-label="Frequency-response table"><table class="rc-heatmap"><caption id="rc-frequency-caption">Archived frequency-response values</caption><thead><tr><th scope="col">Frequency (Hz)</th><th scope="col">Healthy</th><th scope="col">Partial</th><th scope="col">Stiff</th></tr></thead><tbody id="rc-frequency-body"></tbody></table></div></details>
                 <p class="rc-plot-caption">Median transfer magnitude across the 102-subject virtual cohort. Three vascular states overlaid; 21 plotted frequency samples from the archived 61-bin transfer grid.</p>
               </div>
               <div class="rc-lower-grid">
@@ -1277,18 +1281,18 @@
               </div>
               <div class="rc-matrix-panel">
                 <div class="rc-subpanel-top"><div><span class="rc-eyebrow">05 / CROSS-ARTERY COMPARISON</span><h4>WP2/A2 arterial exposure matrix</h4></div><strong>18 Hz · Pa</strong></div>
-                <div class="rc-matrix-scroll"><table class="rc-heatmap"><caption class="sr-only">Median absolute 18 Hz pressure phasor amplitude in pascals, by artery and vascular wall state</caption><thead><tr><th scope="col">ARTERIAL SITE</th><th scope="col">HEALTHY</th><th scope="col">PARTIAL</th><th scope="col">STIFF</th></tr></thead><tbody id="rc-matrix-body"></tbody></table></div>
+                <div class="rc-matrix-scroll" tabindex="0" role="region" aria-label="Arterial exposure matrix"><table class="rc-heatmap"><caption class="sr-only">Median absolute 18 Hz pressure phasor amplitude in pascals, by artery and vascular wall state</caption><thead><tr><th scope="col">ARTERIAL SITE</th><th scope="col">HEALTHY</th><th scope="col">PARTIAL</th><th scope="col">STIFF</th></tr></thead><tbody id="rc-matrix-body"></tbody></table></div>
                 <p class="rc-plot-caption">Median absolute pressure phasor response to the archived 310 Pa root event. Select a site or a state to examine its spectral and mechanical signature.</p>
               </div>
             </div>
             <aside class="rc-inspector" aria-labelledby="rc-inspector-title">
               <div class="rc-section-head"><span id="rc-inspector-title">06 / EXPOSURE INSPECTOR</span><small>18 Hz</small></div>
-              <div class="rc-inspector-header"><span id="rc-selected-location">LEFT COMMON CAROTID</span><strong id="rc-selected-state">HEALTHY ELASTIC</strong></div>
-              <div class="rc-reading rc-reading-primary"><span>PRESSURE PHASOR / MEDIAN</span><strong id="rc-pressure">240.6 <small>Pa</small></strong></div>
-              <div class="rc-reading"><span>ENDOTHELIAL TRACTION</span><strong id="rc-traction">0.420 <small>Pa</small></strong></div>
-              <div class="rc-reading"><span>RADIAL DISPLACEMENT</span><strong id="rc-displacement">8.71 <small>µm</small></strong></div>
-              <div class="rc-reading"><span>WALL ACCELERATION</span><strong id="rc-acceleration">0.111 <small>m/s²</small></strong></div>
-              <div class="rc-reading"><span>TRACTION GRADIENT</span><strong id="rc-gradient">47.5 <small>Pa/s</small></strong></div>
+              <div class="rc-inspector-header" aria-live="polite" aria-atomic="true"><span id="rc-selected-location">LEFT COMMON CAROTID</span><strong id="rc-selected-state">HEALTHY ELASTIC</strong></div>
+              <div class="rc-reading rc-reading-primary"><span>PRESSURE PHASOR / MEDIAN</span><strong id="rc-pressure">— <small>Pa</small></strong></div>
+              <div class="rc-reading"><span>ENDOTHELIAL TRACTION</span><strong id="rc-traction">— <small>Pa</small></strong></div>
+              <div class="rc-reading"><span>RADIAL DISPLACEMENT</span><strong id="rc-displacement">— <small>µm</small></strong></div>
+              <div class="rc-reading"><span>WALL ACCELERATION</span><strong id="rc-acceleration">— <small>m/s²</small></strong></div>
+              <div class="rc-reading"><span>TRACTION GRADIENT</span><strong id="rc-gradient">— <small>Pa/s</small></strong></div>
               <div class="rc-model-library">
                 <div class="rc-section-head"><span>07 / VIRTUAL DISEASE LIBRARY</span><small>4 PRESETS</small></div>
                 <p>Mechanistic research pathways available across the broader VascuQuest platform.</p>

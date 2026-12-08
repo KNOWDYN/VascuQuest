@@ -271,3 +271,13 @@ for ref in capability_set["hasDefinedTerm"]:
     term = ids[ref["@id"]]
     assert term["@type"] == "DefinedTerm" and term["inDefinedTermSet"] == {"@id": capability_set["@id"]}
 print("PASS: all 13 local semantic graphs closed; precise vocabulary, current citation identity and substantive source-linked content")
+
+# Fail-closed UI invariants; browser tests exercise the dynamic behavior.
+assert 'data-ready="false"' in HTML and 'id="rc-fallback"' in HTML
+for field in ("pressure","traction","displacement","acceleration","gradient"):
+    assert re.search(r'<strong id="rc-' + field + r'">— ', HTML), field
+assert 'id="rc-frequency-body"' in HTML and 'id="rc-spectrum-data" hidden' in HTML
+assert 'id="rc-arteries-title"' in HTML
+assert 'validateArchive' in JS and 'archive=null' in JS
+assert 'data-matrix-key' in JS and 'preventScroll:true' in JS
+print("PASS: fail-closed initial readings, accessible frequency data and focus recovery")
