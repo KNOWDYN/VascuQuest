@@ -10,6 +10,24 @@
   const mobile = doc.querySelector("[data-mobile-nav]");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const motion = doc.querySelector("[data-motion-toggle]");
+  const art = doc.querySelector("[data-motion-source]");
+  if (motion && art) {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const still = art.getAttribute("src");
+    const animated = art.dataset.motionSource;
+    let stopped = preference.matches;
+    function showMotion() {
+      root.classList.toggle("motion-stopped", stopped);
+      art.setAttribute("src", stopped ? still : animated);
+      motion.textContent = stopped ? "Play animation" : "Stop animation";
+    }
+    motion.hidden = false;
+    motion.addEventListener("click", () => { stopped = !stopped; showMotion(); });
+    preference.addEventListener("change", e => { stopped = e.matches; showMotion(); });
+    showMotion();
+  }
+
   function closeMenu() {
     if (!toggle || !mobile) return;
     toggle.setAttribute("aria-expanded", "false");

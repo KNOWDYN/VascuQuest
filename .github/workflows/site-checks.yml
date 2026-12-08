@@ -55,8 +55,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes librsvg2-bin
           python3 tools/site/assemble_public_site.py "$RUNNER_TEMP/vascuquest-pages"
+      - name: Install isolated axe-core accessibility auditor
+        run: npm install --prefix "$RUNNER_TEMP/vq-axe" --no-audit --no-fund axe-core@4.10.3
       - name: Qualify real browser rendering and failure handling
         env:
+          VQ_AXE_PATH: ${{ runner.temp }}/vq-axe/node_modules/axe-core/axe.min.js
           VQ_SCREENSHOTS: ${{ runner.temp }}/vq-screenshots
         run: '"$RUNNER_TEMP/vq-browser/bin/python" tests/site/check_browser.py "$RUNNER_TEMP/vascuquest-pages"'
       - name: Preserve browser evidence

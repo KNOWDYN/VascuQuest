@@ -9,7 +9,9 @@ import json
 import time
 import re
 import hashlib
-site=Path(__file__).resolve().parents[2]/"site"
+import sys
+from struct import unpack
+site=Path(sys.argv[1]).resolve()
 base="https://knowdyn.github.io/VascuQuest/"
 def get(url):
     with urlopen(Request(url,headers={"User-Agent":"VascuQuest-public-site-qualification/1.0","Cache-Control":"no-cache"}),timeout=20) as r:
@@ -26,9 +28,15 @@ for attempt in range(6):
         time.sleep(10)
 sitemap,_=get(base+"sitemap.xml")
 urls=[x.text for x in ET.fromstring(sitemap).findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-assert len(urls)==14 and len(set(urls))==14
+expected_urls=[x.text for x in ET.parse(site/"sitemap.xml").findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+assert urls==expected_urls and len(urls)==14 and len(set(urls))==14
+assert sitemap==(site/"sitemap.xml").read_bytes()
 for url in urls:
     body,headers=get(url)
+    target=url.removeprefix(base)
+    assert url.startswith(base) and target.endswith("/") or url==base
+    expected_page=site/target/"index.html"
+    assert body==expected_page.read_bytes(),f"Deployed HTML differs from qualified artifact: {url}"
     html=body.decode()
     assert "noindex" not in headers.get("X-Robots-Tag","").lower()
     assert re.search(r'<link rel="canonical" href="'+re.escape(url)+r'">',html),url
@@ -39,7 +47,11 @@ assert hashlib.sha256(live).digest()==hashlib.sha256((site/"assets/cardioacousti
 logo,_=get(base+"assets/favicon.svg")
 assert logo==(site/"assets/favicon.svg").read_bytes()
 preview,_=get(base+"assets/social-preview.png")
-assert preview[:8]==bytes.fromhex("89504e470d0a1a0a")
+assert preview==(site/"assets/social-preview.png").read_bytes()
+assert unpack(">II",preview[16:24])==(1200,630)
+for asset in ("app.js","styles.css","assets/stroke-intervention.svg","assets/stroke-intervention-still.svg","knowledge-graph.jsonld"):
+    content,_=get(base+asset)
+    assert content==(site/asset).read_bytes(),f"Deployed asset differs: {asset}"
 try:
     robots,_=get(urljoin(base,"/robots.txt"))
     parser=RobotFileParser()
@@ -52,4 +64,4 @@ except HTTPError as e:
         print("Host-root robots absent; no robots restriction asserted")
     else:
         raise
-print("PASS: 14 live pages, canonical and index directives, graph, archived data and identity assets")
+print("PASS: all 14 live HTML pages and critical assets byte-identical to deployment artifact; canonical and index directives verified")

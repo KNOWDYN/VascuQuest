@@ -22,6 +22,8 @@ base=f"http://127.0.0.1:{server.server_port}/VascuQuest/"
 registry=json.loads((root/"research-library.json").read_text())
 shots=Path(os.environ.get("VQ_SCREENSHOTS","/tmp/vq-screenshots"))
 shots.mkdir(parents=True,exist_ok=True)
+axe_path=Path(os.environ["VQ_AXE_PATH"])
+a11y=[]
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for width,height in [(1440,900),(390,844),(320,720)]:
@@ -59,8 +61,29 @@ with sync_playwright() as p:
             elif slug=="cardioacoustics/":
                 expect(page.locator(".research-data tbody tr")).to_have_count(5)
                 page.screenshot(path=str(shots/f"cardio-{width}.png"),full_page=True)
+            page.add_script_tag(path=str(axe_path))
+            result=page.evaluate("""async () => await axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})""")
+            a11y.append({"page":slug or "/", "width":width,"violations":result["violations"],"incomplete":result["incomplete"]})
             assert not errors,(slug,errors)
         page.close()
+    (shots/"accessibility.json").write_text(json.dumps(a11y,indent=2))
+    # Gate all automatically detected WCAG violations, not manual-review items.
+    failures=[(r["page"],r["width"],[(v["id"],len(v["nodes"])) for v in r["violations"]]) for r in a11y if r["violations"]]
+    print("Accessibility findings:",failures,flush=True)
+    page=browser.new_page(reduced_motion="no-preference")
+    page.route("https://**/*",lambda route:route.abort())
+    page.goto(base)
+    expect(page.locator("[data-motion-toggle]")).to_have_text("Stop animation")
+    expect(page.locator("[data-motion-source]")).to_have_attribute("src","assets/stroke-intervention.svg")
+    page.locator("[data-motion-toggle]").focus()
+    page.keyboard.press("Enter")
+    expect(page.locator("[data-motion-toggle]")).to_have_text("Play animation")
+    expect(page.locator("[data-motion-source]")).to_have_attribute("src","assets/stroke-intervention-still.svg")
+    page.keyboard.press("Enter")
+    expect(page.locator("[data-motion-toggle]")).to_have_text("Stop animation")
+    page.emulate_media(reduced_motion="reduce")
+    expect(page.locator("[data-motion-source]")).to_have_attribute("src","assets/stroke-intervention-still.svg")
+    page.close()
     for malformed in (False,True):
         page=browser.new_page(reduced_motion="reduce")
         page.route("https://**/*",lambda route:route.abort())
@@ -86,4 +109,5 @@ with sync_playwright() as p:
     page.close()
     browser.close()
 server.shutdown()
+assert not failures, failures
 print("PASS: 42 page/viewport checks, keyboard interactions, archive failure/malformed responses, no-JavaScript fallback")

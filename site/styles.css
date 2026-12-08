@@ -453,3 +453,9 @@
 .enhanced .reveal:focus-within{opacity:1;transform:none}
 .research-page .research-header .brand{min-width:0}
 @media(max-width:420px){.research-page .research-header-inner{width:calc(100% - 32px)}}
+
+/* Explicit motion control; the still illustration is also the no-script default. */
+.motion-toggle{position:absolute;z-index:5;left:1rem;bottom:4rem;min-height:44px;padding:.5rem .75rem;background:#10242d;color:#f6f7f5;border:1px solid #a6bec5;font-size:.75rem;font-weight:600;border-radius:3px;cursor:pointer}
+.motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.motion-stopped *, .motion-stopped *::before, .motion-stopped *::after{animation-play-state:paused!important}
+@media(max-width:600px){.motion-toggle{left:.75rem;bottom:2.5rem;font-size:.6875rem}}

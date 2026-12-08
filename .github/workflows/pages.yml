@@ -28,7 +28,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -57,4 +57,4 @@ jobs:
         uses: actions/deploy-pages@v5
 
       - name: Verify deployed public pages and crawl configuration
-        run: python3 tests/site/check_live_site.py
+        run: python3 tests/site/check_live_site.py "$RUNNER_TEMP/vascuquest-pages"
