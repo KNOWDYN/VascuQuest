@@ -104,7 +104,13 @@ assert graph["@context"] == "https://schema.org"
 nodes = graph["@graph"]
 ids = {node["@id"]: node for node in nodes}
 assert len(ids) == len(nodes)
-assert all(k.startswith(base + "#") for k in ids)
+author_id = "https://khalid-saqr.github.io/#khalid-saqr"
+assert all(k.startswith(base + "#") or k == author_id for k in ids)
+assert ids[author_id]["@type"] == "Person"
+assert "https://knowdyn.github.io/VascuQuest/#author" in ids[author_id]["sameAs"]
+assert "https://orcid.org/0000-0002-3058-2705" in ids[author_id]["sameAs"]
+assert ids[base + "#software"]["author"] == {"@id": author_id}
+assert base + "#author" not in ids
 def check_refs(obj):
     if isinstance(obj, dict):
         if set(obj) == {"@id"}:
@@ -224,7 +230,7 @@ for slug in slugs:
         assert all(base + "#evidence-" + v.lower() in local_ids for v in ("SOURCE","RECONSTRUCTED","DERIVED","INFERRED","MODELLED"))
     if slug == "citation":
         assert page_node["mainEntity"]["@id"] == base + "#software"
-        assert {base + "#author", base + "#historical-citation", base + "#pwdb"} <= set(local_ids)
+        assert {author_id, base + "#historical-citation", base + "#pwdb"} <= set(local_ids)
         assert "citation" in local_ids[base + "#software"]
     if slug == "documentation":
         assert page_node["@type"] == "CollectionPage"
@@ -282,3 +288,12 @@ assert 'id="rc-arteries-title"' in HTML
 assert 'validateArchive' in JS and 'archive=null' in JS
 assert 'data-matrix-key' in JS and 'preventScroll:true' in JS
 print("PASS: fail-closed initial readings, accessible frequency data and focus recovery")
+
+for record in registry["pages"]:
+    if record.get("authorContext"):
+        url=record["authorContext"]["url"]
+        page=all_pages[base+record["slug"]+"/"][0]
+        assert f'href="{url}"' in page
+        assert url in ids[base+"#page-"+record["slug"].replace("/","-")]["relatedLink"]
+assert 'id="author" href="https://khalid-saqr.github.io/biography/"' in HTML
+print("PASS: shared canonical author identity and visible contextual links")

@@ -97,7 +97,11 @@
         "vascular-mechanics",
         "statistics",
         "scientific-integrity"
-      ]
+      ],
+      "authorContext": {
+        "url": "https://khalid-saqr.github.io/connections/model-validity/",
+        "title": "Model validity and scientific evidence"
+      }
     },
     {
       "slug": "cardioacoustics",
@@ -143,7 +147,11 @@
         "vascular-mechanics",
         "spectral-analysis",
         "scientific-integrity"
-      ]
+      ],
+      "authorContext": {
+        "url": "https://khalid-saqr.github.io/knowledge/womersley-flow/",
+        "title": "Womersley flow and pulsatile arterial physics"
+      }
     },
     {
       "slug": "vascular-mechanics",
@@ -189,7 +197,11 @@
         "virtual-disease",
         "spectral-analysis",
         "statistics"
-      ]
+      ],
+      "authorContext": {
+        "url": "https://khalid-saqr.github.io/knowledge/arterial-flow-physics/",
+        "title": "Arterial flow physics"
+      }
     },
     {
       "slug": "kinematics",
@@ -236,7 +248,11 @@
         "hemospace",
         "vascular-mechanics",
         "scientific-integrity"
-      ]
+      ],
+      "authorContext": {
+        "url": "https://khalid-saqr.github.io/knowledge/arterial-flow-physics/",
+        "title": "Arterial flow physics"
+      }
     },
     {
       "slug": "mechanical-closure",
@@ -283,7 +299,11 @@
         "vascular-mechanics",
         "spectral-analysis",
         "scientific-integrity"
-      ]
+      ],
+      "authorContext": {
+        "url": "https://khalid-saqr.github.io/knowledge/arterial-flow-physics/",
+        "title": "Arterial flow physics"
+      }
     },
     {
       "slug": "spectral-analysis",
@@ -328,7 +348,11 @@
         "cardioacoustics",
         "vascular-mechanics",
         "statistics"
-      ]
+      ],
+      "authorContext": {
+        "url": "https://khalid-saqr.github.io/knowledge/womersley-flow/",
+        "title": "Womersley flow and pulsatile arterial physics"
+      }
     },
     {
       "slug": "statistics",
@@ -518,7 +542,11 @@
         "kinematics",
         "statistics",
         "citation"
-      ]
+      ],
+      "authorContext": {
+        "url": "https://khalid-saqr.github.io/connections/model-validity/",
+        "title": "Model validity and scientific evidence"
+      }
     },
     {
       "slug": "citation",
@@ -564,7 +592,11 @@
         "cardioacoustics",
         "scientific-integrity",
         "documentation"
-      ]
+      ],
+      "authorContext": {
+        "url": "https://khalid-saqr.github.io/biography/",
+        "title": "Khalid Saqr — scientific biography"
+      }
     },
     {
       "slug": "documentation",

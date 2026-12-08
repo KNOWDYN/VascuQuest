@@ -57,7 +57,8 @@
         "https://knowdyn.github.io/VascuQuest/mechanical-closure/",
         "https://knowdyn.github.io/VascuQuest/hemospace/",
         "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
-        "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+        "https://knowdyn.github.io/VascuQuest/scientific-integrity/",
+        "https://khalid-saqr.github.io/knowledge/arterial-flow-physics/"
       ]
     },
     {
@@ -94,7 +95,10 @@
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
       "@type": "Organization",
       "name": "KNOWDYN",
-      "url": "https://github.com/KNOWDYN"
+      "url": "https://knowdyn.com/",
+      "sameAs": [
+        "https://github.com/KNOWDYN"
+      ]
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#software",
@@ -108,7 +112,7 @@
       "softwareRequirements": "Python >=3.11,\u003c3.15",
       "datePublished": "2026-10-08",
       "author": {
-        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+        "@id": "https://khalid-saqr.github.io/#khalid-saqr"
       },
       "publisher": {
         "@id": "https://knowdyn.github.io/VascuQuest/#organization"
@@ -120,9 +124,52 @@
       "releaseNotes": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0"
     },
     {
-      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@id": "https://khalid-saqr.github.io/#khalid-saqr",
       "@type": "Person",
-      "name": "Khalid M. Saqr"
+      "name": "Khalid Saqr",
+      "alternateName": [
+        "Khalid M. Saqr",
+        "Khaled Saqr",
+        "K. Saqr",
+        "K.M. Saqr",
+        "خالد صقر"
+      ],
+      "url": "https://khalid-saqr.github.io/biography/",
+      "sameAs": [
+        "https://github.com/khalid-saqr",
+        "https://orcid.org/0000-0002-3058-2705",
+        "https://scholar.google.com/citations?hl=en&user=uE0_tFwAAAAJ&view_op=list_works&sortby=pubdate",
+        "https://www.scopus.com/authid/detail.uri?authorId=23567148300",
+        "https://www.researchgate.net/profile/Khalid-Saqr",
+        "https://www.linkedin.com/in/khalidsaqr",
+        "https://www.amazon.com/stores/Khalid-Saqr/author/B0BQH9115V",
+        "https://aasciences.africa/affiliates/54",
+        "https://loop.frontiersin.org/people/1114718/overview",
+        "https://knowdyn.github.io/VascuQuest/#author"
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ORCID",
+          "value": "0000-0002-3058-2705",
+          "url": "https://orcid.org/0000-0002-3058-2705"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Google Scholar author ID",
+          "value": "uE0_tFwAAAAJ"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Scopus Author ID",
+          "value": "23567148300"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Amazon Author ID",
+          "value": "B0BQH9115V"
+        }
+      ]
     }
   ]
 }</script>
@@ -148,7 +195,7 @@
         <section id="section-5"><h2>Moving-wall compatibility</h2><p>At the wall, u_r(R) = −RU_z/2 − UR_z. If source fields satisfy A_t + (AU)_z = 0, this equals R_t. Time-dependent compatibility therefore depends on source continuity and known physical timing; exact continuum reconstruction does not imply a zero numerical residual on arbitrary sampled inputs.</p></section>
         <section id="section-6"><h2>Spatial differentiation and qualification</h2><p>Nonuniform finite differences use stored physical coordinates, never crossing declared anatomical boundaries. Runs with fewer than three stored positions cannot identify the required second spatial derivative, so derivative-dependent values are masked explicitly. Inspect valid_path_mask, spacing diagnostics and certificate residuals before downstream analysis. The rigid-tube limit retains ordinary axial-shear vorticity even without wall motion.</p></section>
         <section id="section-7"><h2>Research question</h2><p>Investigate how axial shear and radial-motion/path-variation contributions to azimuthal vorticity differ along a supported arterial path.</p></section>
-        
+        <section><h2>Related author research</h2><p>For scientific context beyond the documented software methods, see <a href="https://khalid-saqr.github.io/knowledge/arterial-flow-physics/">Arterial flow physics</a> on the author’s research website. The guide and software have distinct evidence and validation scopes.</p></section>
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>This is not unrestricted three-dimensional flow reconstruction, CFD, turbulence modelling, secondary flow or independently validated wall shear stress.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>
       <aside class="research-rail" aria-label="Technical references and related research">

@@ -56,7 +56,8 @@
         "https://knowdyn.github.io/VascuQuest/hemospace/",
         "https://knowdyn.github.io/VascuQuest/virtual-disease/",
         "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
-        "https://knowdyn.github.io/VascuQuest/statistics/"
+        "https://knowdyn.github.io/VascuQuest/statistics/",
+        "https://khalid-saqr.github.io/knowledge/arterial-flow-physics/"
       ]
     },
     {
@@ -93,7 +94,10 @@
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
       "@type": "Organization",
       "name": "KNOWDYN",
-      "url": "https://github.com/KNOWDYN"
+      "url": "https://knowdyn.com/",
+      "sameAs": [
+        "https://github.com/KNOWDYN"
+      ]
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#software",
@@ -107,7 +111,7 @@
       "softwareRequirements": "Python >=3.11,\u003c3.15",
       "datePublished": "2026-10-08",
       "author": {
-        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+        "@id": "https://khalid-saqr.github.io/#khalid-saqr"
       },
       "publisher": {
         "@id": "https://knowdyn.github.io/VascuQuest/#organization"
@@ -119,9 +123,52 @@
       "releaseNotes": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0"
     },
     {
-      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@id": "https://khalid-saqr.github.io/#khalid-saqr",
       "@type": "Person",
-      "name": "Khalid M. Saqr"
+      "name": "Khalid Saqr",
+      "alternateName": [
+        "Khalid M. Saqr",
+        "Khaled Saqr",
+        "K. Saqr",
+        "K.M. Saqr",
+        "خالد صقر"
+      ],
+      "url": "https://khalid-saqr.github.io/biography/",
+      "sameAs": [
+        "https://github.com/khalid-saqr",
+        "https://orcid.org/0000-0002-3058-2705",
+        "https://scholar.google.com/citations?hl=en&user=uE0_tFwAAAAJ&view_op=list_works&sortby=pubdate",
+        "https://www.scopus.com/authid/detail.uri?authorId=23567148300",
+        "https://www.researchgate.net/profile/Khalid-Saqr",
+        "https://www.linkedin.com/in/khalidsaqr",
+        "https://www.amazon.com/stores/Khalid-Saqr/author/B0BQH9115V",
+        "https://aasciences.africa/affiliates/54",
+        "https://loop.frontiersin.org/people/1114718/overview",
+        "https://knowdyn.github.io/VascuQuest/#author"
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ORCID",
+          "value": "0000-0002-3058-2705",
+          "url": "https://orcid.org/0000-0002-3058-2705"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Google Scholar author ID",
+          "value": "uE0_tFwAAAAJ"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Scopus Author ID",
+          "value": "23567148300"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Amazon Author ID",
+          "value": "B0BQH9115V"
+        }
+      ]
     }
   ]
 }</script>
@@ -147,7 +194,7 @@
         <section id="section-5"><h2>Stiffness and propagation</h2><p>The equivalent circular diameter is D = √(4A/π). The Peterson modulus is ΔP/[(Dmax − Dmin)/Dmin] in pascals; the beta index is ln(Ps/Pd)/[(Ds − Dd)/Dd] and dimensionless. Bramwell–Hill speed c = 1/√(ρD_A), in m/s, requires appropriate density ρ (kg/m³). The documented method defaults to 1060 kg/m³ unless specified.</p></section>
         <section id="section-6"><h2>A defensible comparison</h2><p>Compute descriptors individually using aligned native waveforms, retain the canonical subject and site identity, then compare matched cohort vectors. A cycle-wise pressure–area regression slope and its fit quality describe effective response, not a pressure-independent tissue modulus. At supported path positions the same local definitions apply; missing spatial samples must not be filled merely to create a smooth profile.</p></section>
         <section id="section-7"><h2>Research question</h2><p>Compare local pressure–area compliance across matched healthy and stiffened virtual arteries while retaining subject-level identity and physical units.</p></section>
-        
+        <section><h2>Related author research</h2><p>For scientific context beyond the documented software methods, see <a href="https://khalid-saqr.github.io/knowledge/arterial-flow-physics/">Arterial flow physics</a> on the author’s research website. The guide and software have distinct evidence and validation scopes.</p></section>
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>This is post-processing, not coupled FSI or clinical transit-time pulse-wave velocity measurement. Beta stiffness is pressure dependent, and no three-dimensional wall stress field is inferred.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>
       <aside class="research-rail" aria-label="Technical references and related research">

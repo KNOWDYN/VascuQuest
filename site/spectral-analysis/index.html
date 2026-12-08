@@ -55,7 +55,8 @@
       "relatedLink": [
         "https://knowdyn.github.io/VascuQuest/cardioacoustics/",
         "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
-        "https://knowdyn.github.io/VascuQuest/statistics/"
+        "https://knowdyn.github.io/VascuQuest/statistics/",
+        "https://khalid-saqr.github.io/knowledge/womersley-flow/"
       ]
     },
     {
@@ -92,7 +93,10 @@
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
       "@type": "Organization",
       "name": "KNOWDYN",
-      "url": "https://github.com/KNOWDYN"
+      "url": "https://knowdyn.com/",
+      "sameAs": [
+        "https://github.com/KNOWDYN"
+      ]
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#software",
@@ -106,7 +110,7 @@
       "softwareRequirements": "Python >=3.11,\u003c3.15",
       "datePublished": "2026-10-08",
       "author": {
-        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+        "@id": "https://khalid-saqr.github.io/#khalid-saqr"
       },
       "publisher": {
         "@id": "https://knowdyn.github.io/VascuQuest/#organization"
@@ -118,9 +122,52 @@
       "releaseNotes": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0"
     },
     {
-      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@id": "https://khalid-saqr.github.io/#khalid-saqr",
       "@type": "Person",
-      "name": "Khalid M. Saqr"
+      "name": "Khalid Saqr",
+      "alternateName": [
+        "Khalid M. Saqr",
+        "Khaled Saqr",
+        "K. Saqr",
+        "K.M. Saqr",
+        "خالد صقر"
+      ],
+      "url": "https://khalid-saqr.github.io/biography/",
+      "sameAs": [
+        "https://github.com/khalid-saqr",
+        "https://orcid.org/0000-0002-3058-2705",
+        "https://scholar.google.com/citations?hl=en&user=uE0_tFwAAAAJ&view_op=list_works&sortby=pubdate",
+        "https://www.scopus.com/authid/detail.uri?authorId=23567148300",
+        "https://www.researchgate.net/profile/Khalid-Saqr",
+        "https://www.linkedin.com/in/khalidsaqr",
+        "https://www.amazon.com/stores/Khalid-Saqr/author/B0BQH9115V",
+        "https://aasciences.africa/affiliates/54",
+        "https://loop.frontiersin.org/people/1114718/overview",
+        "https://knowdyn.github.io/VascuQuest/#author"
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ORCID",
+          "value": "0000-0002-3058-2705",
+          "url": "https://orcid.org/0000-0002-3058-2705"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Google Scholar author ID",
+          "value": "uE0_tFwAAAAJ"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Scopus Author ID",
+          "value": "23567148300"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Amazon Author ID",
+          "value": "B0BQH9115V"
+        }
+      ]
     }
   ]
 }</script>
@@ -146,7 +193,7 @@
         <section id="section-5"><h2>Forward and backward waves</h2><p>With pulsatile pressure P′ (Pa), flow Q′ (m³/s) and explicit characteristic impedance Zc (Pa·s/m³), separated pressure components are (P′ + ZcQ′)/2 and (P′ − ZcQ′)/2. The implemented reflection magnitude is the ratio of maximum absolute backward pressure to maximum absolute forward pressure, not every reflection coefficient used in the literature.</p></section>
         <section id="section-6"><h2>Choose the appropriate analysis</h2><p>For aligned local pressure and velocity, net wave intensity is (dP/dt)(dU/dt); separated components additionally require density and wave speed. Spectral density and coherence answer different questions from wave separation. Report native sampling, harmonic range, denominator threshold, location and impedance assumptions. Compare only source-supported path positions when studying spatial harmonic evolution.</p></section>
         <section id="section-7"><h2>Research question</h2><p>Compare the spectral structure of pressure and flow across matched virtual states, or quantify cross-site signal association without assuming causation.</p></section>
-        
+        <section><h2>Related author research</h2><p>For scientific context beyond the documented software methods, see <a href="https://khalid-saqr.github.io/knowledge/womersley-flow/">Womersley flow and pulsatile arterial physics</a> on the author’s research website. The guide and software have distinct evidence and validation scopes.</p></section>
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>Coherence is not proof of causal transmission. Wave separation inherits the supplied impedance assumptions, and derived spectra do not create new physiological measurements.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>
       <aside class="research-rail" aria-label="Technical references and related research">

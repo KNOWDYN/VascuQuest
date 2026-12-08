@@ -5,12 +5,58 @@
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
       "@type": "Organization",
       "name": "KNOWDYN",
-      "url": "https://github.com/KNOWDYN"
+      "url": "https://knowdyn.com/",
+      "sameAs": [
+        "https://github.com/KNOWDYN"
+      ]
     },
     {
-      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@id": "https://khalid-saqr.github.io/#khalid-saqr",
       "@type": "Person",
-      "name": "Khalid M. Saqr"
+      "name": "Khalid Saqr",
+      "alternateName": [
+        "Khalid M. Saqr",
+        "Khaled Saqr",
+        "K. Saqr",
+        "K.M. Saqr",
+        "خالد صقر"
+      ],
+      "url": "https://khalid-saqr.github.io/biography/",
+      "sameAs": [
+        "https://github.com/khalid-saqr",
+        "https://orcid.org/0000-0002-3058-2705",
+        "https://scholar.google.com/citations?hl=en&user=uE0_tFwAAAAJ&view_op=list_works&sortby=pubdate",
+        "https://www.scopus.com/authid/detail.uri?authorId=23567148300",
+        "https://www.researchgate.net/profile/Khalid-Saqr",
+        "https://www.linkedin.com/in/khalidsaqr",
+        "https://www.amazon.com/stores/Khalid-Saqr/author/B0BQH9115V",
+        "https://aasciences.africa/affiliates/54",
+        "https://loop.frontiersin.org/people/1114718/overview",
+        "https://knowdyn.github.io/VascuQuest/#author"
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ORCID",
+          "value": "0000-0002-3058-2705",
+          "url": "https://orcid.org/0000-0002-3058-2705"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Google Scholar author ID",
+          "value": "uE0_tFwAAAAJ"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Scopus Author ID",
+          "value": "23567148300"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Amazon Author ID",
+          "value": "B0BQH9115V"
+        }
+      ]
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
@@ -92,6 +138,9 @@
         },
         {
           "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation"
+        },
+        {
+          "@id": "https://khalid-saqr.github.io/#khalid-saqr"
         }
       ],
       "inLanguage": "en",
@@ -135,6 +184,10 @@
         {
           "@id": "https://knowdyn.github.io/VascuQuest/#page-documentation"
         }
+      ],
+      "relatedLink": [
+        "https://khalid-saqr.github.io/",
+        "https://khalid-saqr.github.io/biography/"
       ]
     },
     {
@@ -149,7 +202,7 @@
       "softwareRequirements": "Python >=3.11,<3.15",
       "datePublished": "2026-10-08",
       "author": {
-        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+        "@id": "https://khalid-saqr.github.io/#khalid-saqr"
       },
       "publisher": {
         "@id": "https://knowdyn.github.io/VascuQuest/#organization"
@@ -216,7 +269,7 @@
       "programmingLanguage": "Python",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "author": {
-        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+        "@id": "https://khalid-saqr.github.io/#khalid-saqr"
       },
       "targetProduct": {
         "@id": "https://knowdyn.github.io/VascuQuest/#software"
@@ -229,7 +282,7 @@
       "identifier": "https://doi.org/10.13140/rg.2.2.26784.96004",
       "url": "https://doi.org/10.13140/rg.2.2.26784.96004",
       "author": {
-        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+        "@id": "https://khalid-saqr.github.io/#khalid-saqr"
       },
       "datePublished": "2026",
       "description": "Historical code record for version 0.1.0; not a version 1.0.0 identifier.",
@@ -482,7 +535,8 @@
         "https://knowdyn.github.io/VascuQuest/hemospace/",
         "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
         "https://knowdyn.github.io/VascuQuest/statistics/",
-        "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+        "https://knowdyn.github.io/VascuQuest/scientific-integrity/",
+        "https://khalid-saqr.github.io/connections/model-validity/"
       ]
     },
     {
@@ -511,7 +565,8 @@
         "https://knowdyn.github.io/VascuQuest/datasets/pwdb/",
         "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
         "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
-        "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+        "https://knowdyn.github.io/VascuQuest/scientific-integrity/",
+        "https://khalid-saqr.github.io/knowledge/womersley-flow/"
       ],
       "mentions": [
         {
@@ -561,7 +616,8 @@
         "https://knowdyn.github.io/VascuQuest/hemospace/",
         "https://knowdyn.github.io/VascuQuest/virtual-disease/",
         "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
-        "https://knowdyn.github.io/VascuQuest/statistics/"
+        "https://knowdyn.github.io/VascuQuest/statistics/",
+        "https://khalid-saqr.github.io/knowledge/arterial-flow-physics/"
       ]
     },
     {
@@ -604,7 +660,8 @@
         "https://knowdyn.github.io/VascuQuest/mechanical-closure/",
         "https://knowdyn.github.io/VascuQuest/hemospace/",
         "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
-        "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+        "https://knowdyn.github.io/VascuQuest/scientific-integrity/",
+        "https://khalid-saqr.github.io/knowledge/arterial-flow-physics/"
       ]
     },
     {
@@ -647,7 +704,8 @@
         "https://knowdyn.github.io/VascuQuest/kinematics/",
         "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
         "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
-        "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+        "https://knowdyn.github.io/VascuQuest/scientific-integrity/",
+        "https://khalid-saqr.github.io/knowledge/arterial-flow-physics/"
       ]
     },
     {
@@ -688,7 +746,8 @@
       "relatedLink": [
         "https://knowdyn.github.io/VascuQuest/cardioacoustics/",
         "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
-        "https://knowdyn.github.io/VascuQuest/statistics/"
+        "https://knowdyn.github.io/VascuQuest/statistics/",
+        "https://khalid-saqr.github.io/knowledge/womersley-flow/"
       ]
     },
     {
@@ -836,7 +895,8 @@
         "https://knowdyn.github.io/VascuQuest/virtual-disease/",
         "https://knowdyn.github.io/VascuQuest/kinematics/",
         "https://knowdyn.github.io/VascuQuest/statistics/",
-        "https://knowdyn.github.io/VascuQuest/citation/"
+        "https://knowdyn.github.io/VascuQuest/citation/",
+        "https://khalid-saqr.github.io/connections/model-validity/"
       ]
     },
     {
@@ -865,7 +925,8 @@
         "https://knowdyn.github.io/VascuQuest/datasets/pwdb/",
         "https://knowdyn.github.io/VascuQuest/cardioacoustics/",
         "https://knowdyn.github.io/VascuQuest/scientific-integrity/",
-        "https://knowdyn.github.io/VascuQuest/documentation/"
+        "https://knowdyn.github.io/VascuQuest/documentation/",
+        "https://khalid-saqr.github.io/biography/"
       ],
       "mentions": [
         {
