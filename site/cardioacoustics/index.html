@@ -56,7 +56,8 @@
         "https://knowdyn.github.io/VascuQuest/datasets/pwdb/",
         "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
         "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
-        "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+        "https://knowdyn.github.io/VascuQuest/scientific-integrity/",
+        "https://khalid-saqr.github.io/knowledge/womersley-flow/"
       ],
       "mentions": [
         {
@@ -160,7 +161,10 @@
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
       "@type": "Organization",
       "name": "KNOWDYN",
-      "url": "https://github.com/KNOWDYN"
+      "url": "https://knowdyn.com/",
+      "sameAs": [
+        "https://github.com/KNOWDYN"
+      ]
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#software",
@@ -174,7 +178,7 @@
       "softwareRequirements": "Python >=3.11,\u003c3.15",
       "datePublished": "2026-10-08",
       "author": {
-        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+        "@id": "https://khalid-saqr.github.io/#khalid-saqr"
       },
       "publisher": {
         "@id": "https://knowdyn.github.io/VascuQuest/#organization"
@@ -186,9 +190,52 @@
       "releaseNotes": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0"
     },
     {
-      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@id": "https://khalid-saqr.github.io/#khalid-saqr",
       "@type": "Person",
-      "name": "Khalid M. Saqr"
+      "name": "Khalid Saqr",
+      "alternateName": [
+        "Khalid M. Saqr",
+        "Khaled Saqr",
+        "K. Saqr",
+        "K.M. Saqr",
+        "خالد صقر"
+      ],
+      "url": "https://khalid-saqr.github.io/biography/",
+      "sameAs": [
+        "https://github.com/khalid-saqr",
+        "https://orcid.org/0000-0002-3058-2705",
+        "https://scholar.google.com/citations?hl=en&user=uE0_tFwAAAAJ&view_op=list_works&sortby=pubdate",
+        "https://www.scopus.com/authid/detail.uri?authorId=23567148300",
+        "https://www.researchgate.net/profile/Khalid-Saqr",
+        "https://www.linkedin.com/in/khalidsaqr",
+        "https://www.amazon.com/stores/Khalid-Saqr/author/B0BQH9115V",
+        "https://aasciences.africa/affiliates/54",
+        "https://loop.frontiersin.org/people/1114718/overview",
+        "https://knowdyn.github.io/VascuQuest/#author"
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ORCID",
+          "value": "0000-0002-3058-2705",
+          "url": "https://orcid.org/0000-0002-3058-2705"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Google Scholar author ID",
+          "value": "uE0_tFwAAAAJ"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Scopus Author ID",
+          "value": "23567148300"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Amazon Author ID",
+          "value": "B0BQH9115V"
+        }
+      ]
     }
   ]
 }</script>
@@ -214,7 +261,7 @@
         <section id="section-5"><h2>Network assembly and termination</h2><p>Analytical transfer matrices for individual arterial cells are cascaded and reduced to a two-port pressure/volume-flow admittance per arterial segment. The optional pyva backend assembles the network and junctions. It imposes the root pressure spectrum and uses matched terminal impedances; this isolates wall-state effects without asserting that low-frequency Windkessel parameters describe acoustic terminations.</p></section>
         <section id="section-6"><h2>How to read the public results</h2><p>A transfer magnitude normalised by root pressure is distinct from absolute pressure, traction or displacement under the 310 Pa exposure. The archived pressure medians are magnitudes across the cohort, not the mean of signed instantaneous pressures. The reference phasor uses one subject&#39;s complex coefficient and should not be conflated with a cohort-average waveform. The network backend requires Python 3.12 or later and its optional dependency.</p></section>
         <section id="section-7"><h2>Research question</h2><p>How do prescribed wall states alter the magnitude of the predicted mechanical response across different arterial locations? The table below presents archived cohort medians, not patient measurements.</p></section>
-        <section class="research-data" aria-labelledby="data-heading"><h2 id="data-heading">Archived 18 Hz pressure response</h2><p>Median absolute local pressure phasor magnitude (Pa), WP2/A2, 102 virtual subjects. Values are read from the unchanged public JSON.</p><div class="research-table-scroll" tabindex="0" role="region" aria-label="Archived pressure-response table"><table><caption>Median pressure phasor magnitude (Pa) by arterial site and modelled wall state</caption><thead><tr><th scope="col">Arterial site</th><th scope="col">Healthy</th><th scope="col">Partially stiffened</th><th scope="col">Stiffened</th></tr></thead><tbody><tr><th scope="row">Proximal aorta</th><td>280.7</td><td>274.2</td><td>274.7</td></tr><tr><th scope="row">Left common carotid</th><td>240.6</td><td>244.6</td><td>245.7</td></tr><tr><th scope="row">Abdominal aorta IV</th><td>313.0</td><td>335.8</td><td>342.2</td></tr><tr><th scope="row">Left common iliac</th><td>279.0</td><td>294.5</td><td>301.8</td></tr><tr><th scope="row">Left femoral pathway</th><td>143.8</td><td>180.2</td><td>192.0</td></tr></tbody></table></div><p><a href="../assets/cardioacoustics-dashboard.json">Inspect the public JSON dataset</a> · <a href="../#laboratory">Open the interactive Research Signal Explorer</a>.</p><p class="research-fine">Source archive: Cardioacoustics_ECs_v1.0.0. Recorded source SHA-256: <code>2848af6d21765129ba66179734ee54a756e484c833de2af3c22143c437f693bb</code>. The original archive is not distributed here; no independent DOI or licence is asserted for the summary.</p></section>
+        <section class="research-data" aria-labelledby="data-heading"><h2 id="data-heading">Archived 18 Hz pressure response</h2><p>Median absolute local pressure phasor magnitude (Pa), WP2/A2, 102 virtual subjects. Values are read from the unchanged public JSON.</p><div class="research-table-scroll" tabindex="0" role="region" aria-label="Archived pressure-response table"><table><caption>Median pressure phasor magnitude (Pa) by arterial site and modelled wall state</caption><thead><tr><th scope="col">Arterial site</th><th scope="col">Healthy</th><th scope="col">Partially stiffened</th><th scope="col">Stiffened</th></tr></thead><tbody><tr><th scope="row">Proximal aorta</th><td>280.7</td><td>274.2</td><td>274.7</td></tr><tr><th scope="row">Left common carotid</th><td>240.6</td><td>244.6</td><td>245.7</td></tr><tr><th scope="row">Abdominal aorta IV</th><td>313.0</td><td>335.8</td><td>342.2</td></tr><tr><th scope="row">Left common iliac</th><td>279.0</td><td>294.5</td><td>301.8</td></tr><tr><th scope="row">Left femoral pathway</th><td>143.8</td><td>180.2</td><td>192.0</td></tr></tbody></table></div><p><a href="../assets/cardioacoustics-dashboard.json">Inspect the public JSON dataset</a> · <a href="../#laboratory">Open the interactive Research Signal Explorer</a>.</p><p class="research-fine">Source archive: Cardioacoustics_ECs_v1.0.0. Recorded source SHA-256: <code>2848af6d21765129ba66179734ee54a756e484c833de2af3c22143c437f693bb</code>. The original archive is not distributed here; no independent DOI or licence is asserted for the summary.</p></section><section><h2>Related author research</h2><p>For scientific context beyond the documented software methods, see <a href="https://khalid-saqr.github.io/knowledge/womersley-flow/">Womersley flow and pulsatile arterial physics</a> on the author’s research website. The guide and software have distinct evidence and validation scopes.</p></section>
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>The analytical coupled blood–wall mode is not three-dimensional CFD or numerical FSI. Physical plausibility and predicted loading do not establish a biological endothelial response or a clinical outcome.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>
       <aside class="research-rail" aria-label="Technical references and related research">

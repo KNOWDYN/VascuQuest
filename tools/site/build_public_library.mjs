@@ -40,6 +40,7 @@ function renderPublic(registry,graph,data){
   visit(entity["@id"]);
   for(const [key,value] of Object.entries(scopedNodes.get(pg["@id"])))if(key!=="@id")follow(value);
   const scoped={"@context":graph["@context"],"@graph":[...scopedNodes.values()]};
+  const authorContext=p.authorContext?'<section><h2>Related author research</h2><p>For scientific context beyond the documented software methods, see <a href="'+esc(p.authorContext.url)+'">'+esc(p.authorContext.title)+'</a> on the author’s research website. The guide and software have distinct evidence and validation scopes.</p></section>':"";
   let table="";
   if(p.slug==="cardioacoustics"){
    table=`<section class="research-data" aria-labelledby="data-heading"><h2 id="data-heading">Archived 18 Hz pressure response</h2><p>Median absolute local pressure phasor magnitude (Pa), WP2/A2, ${data.subjects} virtual subjects. Values are read from the unchanged public JSON.</p><div class="research-table-scroll" tabindex="0" role="region" aria-label="Archived pressure-response table"><table><caption>Median pressure phasor magnitude (Pa) by arterial site and modelled wall state</caption><thead><tr><th scope="col">Arterial site</th><th scope="col">Healthy</th><th scope="col">Partially stiffened</th><th scope="col">Stiffened</th></tr></thead><tbody>${data.sites.map(s=>`<tr><th scope="row">${esc(s.label)}</th>${s.states.map(t=>`<td>${t.p50.toFixed(1)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p><a href="${prefix}assets/cardioacoustics-dashboard.json">Inspect the public JSON dataset</a> · <a href="${prefix}#laboratory">Open the interactive Research Signal Explorer</a>.</p><p class="research-fine">Source archive: ${esc(data.archive)}. Recorded source SHA-256: <code>${esc(data.sha256)}</code>. The original archive is not distributed here; no independent DOI or licence is asserted for the summary.</p></section>`;
@@ -91,7 +92,7 @@ function renderPublic(registry,graph,data){
     <div class="container research-body">
       <article aria-label="Scientific overview">
         ${p.sections.map(([title,body],i)=>`<section id="section-${i+1}"><h2>${esc(title)}</h2><p>${esc(body)}</p></section>`).join("\n        ")}
-        ${table}${extras}
+        ${table}${extras}${authorContext}
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>${esc(p.limit)}</p><a href="${link("scientific-integrity")}">Read the scientific integrity framework</a></section>
       </article>
       <aside class="research-rail" aria-label="Technical references and related research">
