@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://knowdyn.github.io/VascuQuest/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/hemospace/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/virtual-disease/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/cardioacoustics/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/vascular-mechanics/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/kinematics/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/mechanical-closure/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/spectral-analysis/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/statistics/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/scientific-visualisation/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/datasets/pwdb/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/scientific-integrity/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/citation/</loc></url>
+  <url><loc>https://knowdyn.github.io/VascuQuest/documentation/</loc></url>
 </urlset>

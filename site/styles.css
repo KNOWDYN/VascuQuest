@@ -395,3 +395,45 @@
 .citation-records a{font-size:.9375rem;font-weight:500}
 .citation-records small,.citation-records small a{font-size:.8125rem;color:var(--ink2)}
 @media(max-width:740px){.citation-grid{grid-template-columns:1fr}}
+
+/* Public scientific library: shared static page template. */
+.research-header{border-bottom:1px solid var(--hair);background:var(--paper)}
+.research-header-inner{min-height:5rem;display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:.75rem}
+.research-header nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center}
+.research-header nav a{font-size:.875rem;font-weight:600;display:flex;align-items:center;min-height:2.75rem}
+.research-header nav a:hover,.research-header nav a:focus-visible{color:var(--oxide)}
+.research-masthead{background:#e7eeeb;border-bottom:1px solid var(--hair);padding-block:clamp(2.5rem,6vw,5rem)}
+.research-breadcrumb{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.8125rem;color:var(--ink2);margin-bottom:2rem}
+.research-breadcrumb a{text-decoration:underline;text-underline-offset:3px}
+.research-masthead h1{font-size:clamp(2.25rem,5.6vw,5rem);max-width:22ch;line-height:1.04;letter-spacing:-.06em;font-weight:500;margin:0 0 1.25rem;overflow-wrap:anywhere}
+.research-deck{max-width:54rem;font-size:clamp(1.0625rem,1.8vw,1.375rem);line-height:1.6;color:var(--ink2);margin:0}
+.research-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,.42fr);gap:clamp(2rem,6vw,6rem);padding-block:clamp(2.5rem,6vw,5rem)}
+.research-body article{min-width:0;max-width:55rem}
+.research-body article section{margin:0 0 2.5rem}
+.research-body article h2,.research-directory h2{font-size:clamp(1.5rem,2.6vw,2.125rem);line-height:1.2;letter-spacing:-.035em;font-weight:600;margin:0 0 .75rem}
+.research-body p{color:var(--ink2);font-size:1.0625rem;line-height:1.75;margin:.5rem 0 1rem}
+.research-body a,.research-directory a:hover{color:#824550;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.research-rail{align-self:start;border-top:2px solid var(--ink);padding-top:1.25rem;min-width:0}
+.research-rail h2{font-size:1rem;letter-spacing:-.02em;margin:0 0 .625rem}
+.research-rail p{font-size:.875rem}
+.research-rail ul{list-style:none;padding:0;margin:0 0 2rem}
+.research-rail li a{display:flex;min-height:2.75rem;align-items:center;padding:.625rem 0;border-bottom:1px solid var(--hair);font-size:.875rem}
+.research-boundary{border-left:3px solid #ad5a63;background:#edf0ed;padding:1.5rem}
+.research-table-scroll{overflow:auto;max-width:100%;border:1px solid var(--hair)}
+.research-data table{border-collapse:collapse;min-width:32rem;width:100%;font-variant-numeric:tabular-nums;text-align:left;font-size:.875rem}
+.research-data caption{padding:.75rem;text-align:left;background:#e7eeeb}
+.research-data td,.research-data th{padding:.75rem;border-bottom:1px solid var(--hair)}
+.research-data td{text-align:right}
+.research-data thead{background:var(--ink);color:var(--paper)}
+.research-data .research-fine{font-size:.8125rem;overflow-wrap:anywhere}
+.research-directory{padding-block:clamp(2.5rem,6vw,5rem);background:#e7eeeb}
+.research-directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem}
+.research-directory-grid a{display:grid;gap:.5rem;border:1px solid var(--hair);background:var(--paper);padding:1.25rem;min-height:8rem}
+.research-directory-grid strong{font-size:1rem;font-weight:600}
+.research-directory-grid span{font-size:.875rem;line-height:1.55;color:var(--ink2)}
+.research-home-library{padding-block:0 3rem}
+.research-home-library h3{font-size:1.25rem;margin:0 0 1rem}
+.research-home-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem}
+.research-home-links a{display:flex;justify-content:space-between;align-items:center;gap:.5rem;min-height:3rem;padding:.75rem;border:1px solid var(--hair);font-size:.875rem;font-weight:600}
+.research-home-links a:hover{color:var(--oxide);border-color:var(--oxide)}
+@media(max-width:740px){.research-body{grid-template-columns:1fr}.research-header-inner{gap:.5rem}.research-header nav{gap:.25rem 1rem}.research-header nav a{font-size:.8125rem}.research-boundary{padding:1rem}}

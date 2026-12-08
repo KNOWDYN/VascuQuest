@@ -50,6 +50,7 @@ jobs:
           node --check site/app.js
           python3 tests/site/check_site.py
           python3 tools/site/sync_knowledge_graph.py --check
+          node tools/site/build_public_library.mjs --check
       - name: Render social preview in deployment artifact
         run: |
           sudo apt-get update

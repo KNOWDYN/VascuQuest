@@ -13,3 +13,7 @@ Author/version sources: CITATION.cff, pyproject.toml, release v1.0.0. Scientific
 Brand: pearl V and Q ring, graphite ground, oxide Q tail; font-independent SVG geometry. Same paths in header/favicon and social preview. The Pages workflow renders the preview directly in the deployment artifact. The tracked PNG remains a legacy snapshot; the validation workflow no longer writes to main.
 
 Host-root robots.txt is outside this repository and its response remains unverified. The project file is informational. Submit the sitemap directly in a verified Search Console property. Pass 2 expands the sitemap and dedicated pages; pass 3 covers external schema validation, browser acceptance and live crawl checks.
+
+## Pass 2: public research library
+
+The public content registry is research-library.json; the graph retains canonical entity identifiers from Pass 1. Run node tools/site/build_public_library.mjs to regenerate all 13 scientific/support pages and sitemap, then python tools/site/sync_knowledge_graph.py to synchronise homepage metadata after graph edits. Generated pages use the shared stylesheet and point to authoritative repository documentation. The cardioacoustics page includes static archived pressure summaries generated from the unchanged data asset. No article metadata or unverified clinical claims are introduced. CI verifies deterministic output and link integrity. Host-root crawl control and live browser/schema verification remain Pass 3 matters.

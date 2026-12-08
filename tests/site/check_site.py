@@ -138,3 +138,85 @@ assert svg.attrib["viewBox"] == "0 0 64 64"
 assert "VQ monogram" in (SITE / "assets/social-preview-source.svg").read_text()
 assert ET.parse(SITE / "sitemap.xml").find("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc").text == base
 print("PASS: canonical graph, entity references, version, dataset boundaries, VQ identity and sitemap")
+
+# Public library: canonical paths, metadata, crawlable internal links and data.
+from urllib.parse import urlsplit, urljoin
+registry = json.loads((SITE / "research-library.json").read_text(encoding="utf-8"))
+slugs = [p["slug"] for p in registry["pages"]]
+assert len(slugs) == len(set(slugs)) == 13
+sitemap = ET.parse(SITE / "sitemap.xml")
+urls = [x.text for x in sitemap.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+assert len(urls) == len(set(urls)) == 14
+assert set(urls) == {base, *(base + slug + "/" for slug in slugs)}
+
+class PublicPage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.h1 = 0
+        self.links = []
+        self.ids = []
+        self.canonical = []
+        self.title = False
+        self.description = False
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.h1 += tag == "h1"
+        self.title |= tag == "title"
+        if "id" in a:
+            self.ids.append(a["id"])
+        if tag == "meta" and a.get("name") == "description":
+            self.description = bool(a.get("content"))
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical.append(a.get("href"))
+        if tag in ("a","link","script","img"):
+            val = a.get("href") or a.get("src")
+            if val:
+                self.links.append(val)
+
+def inspect(path, url):
+    content = path.read_text(encoding="utf-8")
+    obj = PublicPage()
+    obj.feed(content)
+    assert obj.h1 == 1 and obj.title and obj.description
+    assert obj.canonical == [url]
+    assert len(obj.ids) == len(set(obj.ids))
+    return content, obj
+
+all_pages = {base: inspect(SITE / "index.html", base)}
+for slug in slugs:
+    url = base + slug + "/"
+    content, obj = inspect(SITE / slug / "index.html", url)
+    all_pages[url] = content, obj
+    block = re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', content)
+    assert block
+    local = json.loads(block[1])
+    page_node = local["@graph"][0]
+    assert page_node == ids[base + "#page-" + slug.replace("/", "-")]
+    assert local["@graph"][1] == ids[page_node["mainEntity"]["@id"]]
+    assert "Scientific scope and limitations" in content
+
+for url, (content, obj) in all_pages.items():
+    for link in obj.links:
+        absolute = urljoin(url, link)
+        if not absolute.startswith(base):
+            continue
+        parsed = urlsplit(absolute)
+        target = parsed.path.removeprefix(urlsplit(base).path)
+        local_path = SITE / target
+        if target.endswith("/") or not target:
+            local_path /= "index.html"
+        assert local_path.is_file(), f"Broken public link: {url} -> {link}"
+        if parsed.fragment and local_path.suffix == ".html":
+            target_url = absolute.split("#")[0].split("?")[0]
+            if target_url in all_pages:
+                assert parsed.fragment in all_pages[target_url][1].ids, f"Broken fragment {absolute}"
+
+assert all(base + slug + "/" in urls for slug in slugs)
+for slug in slugs:
+    assert any(urljoin(base, link).split("#")[0] == base + slug + "/" for link in all_pages[base][1].links) or any(urljoin(base + "documentation/", link) == base + slug + "/" for link in all_pages[base + "documentation/"][1].links)
+cardio = all_pages[base + "cardioacoustics/"][0]
+for site in DATA["sites"]:
+    for state in site["states"]:
+        assert f"<td>{state['p50']:.1f}</td>" in cardio
+assert DATA["sha256"] in cardio
+print("PASS: 13 generated pages, 14 canonical sitemap URLs, internal links, page metadata and archived static data")
