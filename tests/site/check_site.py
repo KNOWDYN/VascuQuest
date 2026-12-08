@@ -121,7 +121,8 @@ pwdb = ids[base + "#pwdb"]
 dashboard = ids[base + "#dashboard"]
 version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 assert software["softwareVersion"] == version
-assert software["downloadUrl"].endswith("/releases/tag/v" + version)
+assert software["downloadUrl"].endswith("/zipball/v" + version)
+assert software["releaseNotes"].endswith("/releases/tag/v" + version)
 assert "10.13140" not in json.dumps({k:v for k,v in software.items() if k != "citation"})
 assert "0.1.0" in citation["name"]
 assert pwdb["identifier"] == "https://doi.org/10.5281/zenodo.3275625"

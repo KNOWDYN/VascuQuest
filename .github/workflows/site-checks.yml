@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   verify-site:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -43,15 +43,22 @@ jobs:
         run: python3 tools/site/sync_knowledge_graph.py --check
       - name: Check generated research pages and sitemap
         run: node tools/site/build_public_library.mjs --check
+      - name: Check vocabulary against Schema.org official JSON-LD
+        run: python3 tests/site/check_schema_vocabulary.py
       - name: Install isolated browser qualification tools
         run: |
           python3 -m venv "$RUNNER_TEMP/vq-browser"
           "$RUNNER_TEMP/vq-browser/bin/pip" install playwright==1.51.0
           "$RUNNER_TEMP/vq-browser/bin/python" -m playwright install --with-deps chromium
+      - name: Assemble exact production artifact
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes librsvg2-bin
+          python3 tools/site/assemble_public_site.py "$RUNNER_TEMP/vascuquest-pages"
       - name: Qualify real browser rendering and failure handling
         env:
           VQ_SCREENSHOTS: ${{ runner.temp }}/vq-screenshots
-        run: '"$RUNNER_TEMP/vq-browser/bin/python" tests/site/check_browser.py site'
+        run: '"$RUNNER_TEMP/vq-browser/bin/python" tests/site/check_browser.py "$RUNNER_TEMP/vascuquest-pages"'
       - name: Preserve browser evidence
         if: always()
         uses: actions/upload-artifact@v4
