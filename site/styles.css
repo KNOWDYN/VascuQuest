@@ -459,3 +459,8 @@
 .motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .motion-stopped *, .motion-stopped *::before, .motion-stopped *::after{animation-play-state:paused!important}
 @media(max-width:600px){.motion-toggle{left:.75rem;bottom:2.5rem;font-size:.6875rem}}
+
+/* Axe-core findings: preserve palette while meeting small-text contrast. */
+.eyebrow,.kicker:not(.kicker-light){color:#35666a}
+.rc-channel-selector button small{color:#d0e1e5}
+.research-table-scroll:focus-visible{outline:2px solid #35666a;outline-offset:3px}
