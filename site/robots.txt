@@ -1,4 +1,6 @@
+# Project-scoped file for reference only; crawler policy is controlled by
+# https://knowdyn.github.io/robots.txt at the host root.
+# Submit the sitemap directly in the verified Search Console property.
 User-agent: *
 Allow: /
-
 Sitemap: https://knowdyn.github.io/VascuQuest/sitemap.xml

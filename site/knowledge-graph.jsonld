@@ -1,0 +1,279 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#organization",
+      "@type": "Organization",
+      "name": "KNOWDYN",
+      "url": "https://github.com/KNOWDYN"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#website",
+      "@type": "WebSite",
+      "name": "VascuQuest",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#webpage",
+      "@type": "WebPage",
+      "name": "VascuQuest — Computational Vascular Science",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "isPartOf": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#website"
+      },
+      "mainEntity": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#software"
+      },
+      "about": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#software"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#dashboard"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation"
+        }
+      ],
+      "inLanguage": "en"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#software",
+      "@type": "SoftwareApplication",
+      "name": "VascuQuest",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,<3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true,
+      "featureList": [
+        "HEMOSPACE virtual cardiovascular records",
+        "Virtual Disease mechanistic arterial models",
+        "Vascular mechanics",
+        "Exact axisymmetric kinematics",
+        "Mechanical closure",
+        "Spectral and wave analysis",
+        "Population statistics",
+        "Scientific visualisation"
+      ],
+      "hasPart": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#source-code"
+      },
+      "citation": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+        }
+      ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#source-code",
+      "@type": "SoftwareSourceCode",
+      "name": "VascuQuest source code",
+      "codeRepository": "https://github.com/KNOWDYN/VascuQuest",
+      "url": "https://github.com/KNOWDYN/VascuQuest",
+      "programmingLanguage": "Python",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "targetProduct": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#software"
+      }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation",
+      "@type": "CreativeWork",
+      "name": "VascuQuest 0.1.0: A Provenance-Aware Scientific Software Interface to the Pulse Wave DataBase",
+      "identifier": "https://doi.org/10.13140/rg.2.2.26784.96004",
+      "url": "https://doi.org/10.13140/rg.2.2.26784.96004",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "datePublished": "2026",
+      "description": "Historical code record for version 0.1.0; not a version 1.0.0 identifier."
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#pwdb",
+      "@type": "Dataset",
+      "name": "Pulse Wave Database (PWDB): A database of arterial pulse waves representative of healthy adults",
+      "alternateName": "PWDB",
+      "description": "External dataset of simulated arterial pulse waves for 4,374 virtual subjects aged 25–75 years, designed to represent healthy adult physiology.",
+      "identifier": "https://doi.org/10.5281/zenodo.3275625",
+      "url": "https://doi.org/10.5281/zenodo.3275625",
+      "creator": [
+        {
+          "@type": "Person",
+          "name": "Peter H Charlton",
+          "sameAs": "https://orcid.org/0000-0003-3836-8655"
+        },
+        {
+          "@type": "Person",
+          "name": "Jorge Mariscal Harana"
+        },
+        {
+          "@type": "Person",
+          "name": "Samuel Vennin"
+        },
+        {
+          "@type": "Person",
+          "name": "Ye Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Phil Chowienczyk"
+        },
+        {
+          "@type": "Person",
+          "name": "Jordi Alastruey",
+          "sameAs": "https://orcid.org/0000-0003-3742-5259"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zenodo"
+      },
+      "datePublished": "2019-04-10",
+      "version": "0.2.0 Revised Submission to AJP Heart Circ",
+      "license": "https://opendatacommons.org/licenses/pddl/1.0/"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#archive",
+      "@type": "Dataset",
+      "name": "Cardioacoustics_ECs_v1.0.0",
+      "description": "Separate frozen research archive underlying the public dashboard. The source ZIP is not redistributed by this website.",
+      "citation": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#dashboard",
+      "@type": "Dataset",
+      "name": "VascuQuest Cardioacoustics Research Signal Explorer — curated summary",
+      "url": "https://knowdyn.github.io/VascuQuest/#laboratory",
+      "description": "Derived cohort summaries for 102 virtual subjects across five arterial sites and three modelled wall states; 21 samples of the original 61-bin 10–40 Hz frequency grid, 18 Hz pressure phasor summaries and pulse-wave velocity by age stratum.",
+      "isBasedOn": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#archive"
+      },
+      "distribution": {
+        "@type": "DataDownload",
+        "contentUrl": "https://knowdyn.github.io/VascuQuest/assets/cardioacoustics-dashboard.json",
+        "encodingFormat": "application/json"
+      },
+      "variableMeasured": [
+        "Pressure transfer gain (dB)",
+        "Endothelial traction transfer (mPa/Pa)",
+        "Wall displacement transfer (nm/Pa)",
+        "Pressure phasor magnitude (Pa)",
+        "Carotid–femoral pulse wave velocity (m/s)"
+      ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes",
+      "@type": "DefinedTermSet",
+      "name": "VascuQuest scientific evidence classes",
+      "url": "https://knowdyn.github.io/VascuQuest/#evidence",
+      "description": "Classification of how a scientific quantity was obtained, distinct from its validity or clinical applicability.",
+      "hasDefinedTerm": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-source"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-reconstructed"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-derived"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-inferred"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-modelled"
+        }
+      ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-source",
+      "@type": "DefinedTerm",
+      "name": "SOURCE",
+      "termCode": "SOURCE",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Canonical scientific record"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-reconstructed",
+      "@type": "DefinedTerm",
+      "name": "RECONSTRUCTED",
+      "termCode": "RECONSTRUCTED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Deterministic source recovery"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-derived",
+      "@type": "DefinedTerm",
+      "name": "DERIVED",
+      "termCode": "DERIVED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Explicit scientific calculation"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-inferred",
+      "@type": "DefinedTerm",
+      "name": "INFERRED",
+      "termCode": "INFERRED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Qualified analytical inference"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-modelled",
+      "@type": "DefinedTerm",
+      "name": "MODELLED",
+      "termCode": "MODELLED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Mechanistic research output"
+    }
+  ]
+}

@@ -91,3 +91,50 @@ assert isclose(DATA["pwv"]["healthy"][0], 5.95)
 assert isclose(DATA["pwv"]["stiff"][-1], 12.44)
 
 print("PASS: semantic page, responsive controls, authentic archive summary, 5 arteries, 3 states and source provenance")
+
+# Public semantic foundation checks; no scientific engine imports.
+import re
+import tomllib
+from xml.etree import ElementTree as ET
+base = "https://knowdyn.github.io/VascuQuest/"
+graph = json.loads((SITE / "knowledge-graph.jsonld").read_text(encoding="utf-8"))
+inline = re.findall(r'<script type="application/ld\+json" id="vq-knowledge-graph">([\s\S]*?)</script>', HTML)
+assert len(inline) == 1 and json.loads(inline[0]) == graph
+assert graph["@context"] == "https://schema.org"
+nodes = graph["@graph"]
+ids = {node["@id"]: node for node in nodes}
+assert len(ids) == len(nodes)
+assert all(k.startswith(base + "#") for k in ids)
+def check_refs(obj):
+    if isinstance(obj, dict):
+        if set(obj) == {"@id"}:
+            assert obj["@id"] in ids, "Unresolved graph reference"
+        for v in obj.values():
+            check_refs(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            check_refs(v)
+check_refs(graph)
+software = ids[base + "#software"]
+citation = ids[base + "#historical-citation"]
+pwdb = ids[base + "#pwdb"]
+dashboard = ids[base + "#dashboard"]
+version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+assert software["softwareVersion"] == version
+assert software["downloadUrl"].endswith("/releases/tag/v" + version)
+assert "10.13140" not in json.dumps({k:v for k,v in software.items() if k != "citation"})
+assert "0.1.0" in citation["name"]
+assert pwdb["identifier"] == "https://doi.org/10.5281/zenodo.3275625"
+assert pwdb["license"] == "https://opendatacommons.org/licenses/pddl/1.0/"
+assert "license" not in dashboard and "license" not in ids[base + "#archive"]
+assert dashboard["distribution"]["contentUrl"] == base + "assets/cardioacoustics-dashboard.json"
+assert set(x["termCode"] for x in nodes if x["@type"] == "DefinedTerm") == {"SOURCE","RECONSTRUCTED","DERIVED","INFERRED","MODELLED"}
+assert "not clinical predictions" in HTML and "not patients" in HTML
+assert "4,374" in HTML and "102" in HTML
+assert "knowledge-graph.jsonld" in HTML
+svg = ET.parse(SITE / "assets/favicon.svg").getroot()
+assert "VQ monogram" in svg.attrib["aria-label"]
+assert svg.attrib["viewBox"] == "0 0 64 64"
+assert "VQ monogram" in (SITE / "assets/social-preview-source.svg").read_text()
+assert ET.parse(SITE / "sitemap.xml").find("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc").text == base
+print("PASS: canonical graph, entity references, version, dataset boundaries, VQ identity and sitemap")

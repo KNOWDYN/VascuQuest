@@ -4,12 +4,18 @@ on:
   pull_request:
     paths:
       - "site/**"
+      - "tools/site/**"
+      - "CITATION.cff"
+      - "pyproject.toml"
       - "tests/site/**"
       - ".github/workflows/site-checks.yml"
   push:
     branches: [main]
     paths:
       - "site/**"
+      - "tools/site/**"
+      - "CITATION.cff"
+      - "pyproject.toml"
       - "tests/site/**"
       - ".github/workflows/site-checks.yml"
   workflow_dispatch:
@@ -22,7 +28,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Enforce website-only upgrade boundary
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'upgrade/public-site-')
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 tools/site/check_public_scope.py "$BASE_SHA" HEAD
       - name: Check JavaScript syntax
         run: node --check site/app.js
       - name: Check website structure and mathematical references
         run: python3 tests/site/check_site.py
+      - name: Check embedded graph synchronisation
+        run: python3 tools/site/sync_knowledge_graph.py --check

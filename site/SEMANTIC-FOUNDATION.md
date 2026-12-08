@@ -1,0 +1,15 @@
+# Public semantic foundation
+Only site/, tools/site/, tests/site/ and three public-site workflows are authorised. The package is read-only.
+
+The canonical public graph is knowledge-graph.jsonld. Run python tools/site/sync_knowledge_graph.py after updating it. CI checks inline synchronisation, references and package version without importing the scientific engine. Stable entity IDs use the canonical Pages URL.
+
+Verified DataCite records:
+- https://doi.org/10.13140/rg.2.2.26784.96004 identifies "VascuQuest 0.1.0: A Provenance-Aware Scientific Software Interface to the Pulse Wave DataBase" (Dataset/Code, 2026). CITATION.cff still associates it with 1.0.0, but is protected. The graph uses the GitHub release URL for 1.0.0 and records the historical citation separately.
+- https://doi.org/10.5281/zenodo.3275625 identifies PWDB, 4,374 virtual subjects, 2019, PDDL 1.0.
+- No new DOI, creator or licence is asserted for the frozen archive or derived public dashboard summary.
+
+Author/version sources: CITATION.cff, pyproject.toml, release v1.0.0. Scientific limitations: docs/SCIENTIFIC_MODEL.md. Dashboard lineage: site/IMPLEMENTATION.md.
+
+Brand: pearl V and Q ring, graphite ground, oxide Q tail; font-independent SVG geometry. Same paths in header/favicon and social preview. The Pages workflow renders the preview directly in the deployment artifact. The tracked PNG remains a legacy snapshot; the validation workflow no longer writes to main.
+
+Host-root robots.txt is outside this repository and its response remains unverified. The project file is informational. Submit the sitemap directly in a verified Search Console property. Pass 2 expands the sitemap and dedicated pages; pass 3 covers external schema validation, browser acceptance and live crawl checks.

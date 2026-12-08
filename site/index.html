@@ -5,32 +5,315 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f7f5">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="VascuQuest brings virtual cardiovascular populations, mechanistic disease modelling and advanced haemodynamic science together for vascular prognostics research, digital-twin strategies and endovascular innovation.">
+  <meta name="description" content="Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.">
   <meta name="author" content="KNOWDYN">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/ld+json" title="VascuQuest public knowledge graph" href="knowledge-graph.jsonld">
   <link rel="canonical" href="https://knowdyn.github.io/VascuQuest/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VascuQuest">
   <meta property="og:title" content="VascuQuest — Computational Vascular Science">
   <meta property="og:description" content="Study the signals. Model the disease. Advance the intervention. Explore population-scale computational vascular research.">
   <meta property="og:url" content="https://knowdyn.github.io/VascuQuest/">
-  <meta property="og:image" content="https://knowdyn.github.io/VascuQuest/assets/social-preview.png?v=20261108-site">
+  <meta property="og:image" content="https://knowdyn.github.io/VascuQuest/assets/social-preview.png?v=vq-identity-1">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:secure_url" content="https://knowdyn.github.io/VascuQuest/assets/social-preview.png?v=20261108-site">
+  <meta property="og:image:secure_url" content="https://knowdyn.github.io/VascuQuest/assets/social-preview.png?v=vq-identity-1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VascuQuest homepage: The future of endovascular research, in motion. Pearl editorial design beside cerebral angiography artwork.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VascuQuest — Computational Vascular Science">
   <meta name="twitter:description" content="Virtual cardiovascular populations, vascular foresight and in silico research.">
-  <meta name="twitter:image" content="https://knowdyn.github.io/VascuQuest/assets/social-preview.png?v=20261108-site">
+  <meta name="twitter:image" content="https://knowdyn.github.io/VascuQuest/assets/social-preview.png?v=vq-identity-1">
   <meta name="twitter:image:alt" content="VascuQuest endovascular research homepage artwork.">
   <title>VascuQuest — Computational Vascular Science</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=vq-identity-1" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261127-visual">
   <script defer src="app.js"></script>
+  <script type="application/ld+json" id="vq-knowledge-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#organization",
+      "@type": "Organization",
+      "name": "KNOWDYN",
+      "url": "https://github.com/KNOWDYN"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#website",
+      "@type": "WebSite",
+      "name": "VascuQuest",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#webpage",
+      "@type": "WebPage",
+      "name": "VascuQuest — Computational Vascular Science",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "isPartOf": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#website"
+      },
+      "mainEntity": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#software"
+      },
+      "about": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#software"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#dashboard"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation"
+        }
+      ],
+      "inLanguage": "en"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#software",
+      "@type": "SoftwareApplication",
+      "name": "VascuQuest",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,<3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true,
+      "featureList": [
+        "HEMOSPACE virtual cardiovascular records",
+        "Virtual Disease mechanistic arterial models",
+        "Vascular mechanics",
+        "Exact axisymmetric kinematics",
+        "Mechanical closure",
+        "Spectral and wave analysis",
+        "Population statistics",
+        "Scientific visualisation"
+      ],
+      "hasPart": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#source-code"
+      },
+      "citation": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+        }
+      ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#source-code",
+      "@type": "SoftwareSourceCode",
+      "name": "VascuQuest source code",
+      "codeRepository": "https://github.com/KNOWDYN/VascuQuest",
+      "url": "https://github.com/KNOWDYN/VascuQuest",
+      "programmingLanguage": "Python",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "targetProduct": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#software"
+      }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation",
+      "@type": "CreativeWork",
+      "name": "VascuQuest 0.1.0: A Provenance-Aware Scientific Software Interface to the Pulse Wave DataBase",
+      "identifier": "https://doi.org/10.13140/rg.2.2.26784.96004",
+      "url": "https://doi.org/10.13140/rg.2.2.26784.96004",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "datePublished": "2026",
+      "description": "Historical code record for version 0.1.0; not a version 1.0.0 identifier."
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#pwdb",
+      "@type": "Dataset",
+      "name": "Pulse Wave Database (PWDB): A database of arterial pulse waves representative of healthy adults",
+      "alternateName": "PWDB",
+      "description": "External dataset of simulated arterial pulse waves for 4,374 virtual subjects aged 25–75 years, designed to represent healthy adult physiology.",
+      "identifier": "https://doi.org/10.5281/zenodo.3275625",
+      "url": "https://doi.org/10.5281/zenodo.3275625",
+      "creator": [
+        {
+          "@type": "Person",
+          "name": "Peter H Charlton",
+          "sameAs": "https://orcid.org/0000-0003-3836-8655"
+        },
+        {
+          "@type": "Person",
+          "name": "Jorge Mariscal Harana"
+        },
+        {
+          "@type": "Person",
+          "name": "Samuel Vennin"
+        },
+        {
+          "@type": "Person",
+          "name": "Ye Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Phil Chowienczyk"
+        },
+        {
+          "@type": "Person",
+          "name": "Jordi Alastruey",
+          "sameAs": "https://orcid.org/0000-0003-3742-5259"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zenodo"
+      },
+      "datePublished": "2019-04-10",
+      "version": "0.2.0 Revised Submission to AJP Heart Circ",
+      "license": "https://opendatacommons.org/licenses/pddl/1.0/"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#archive",
+      "@type": "Dataset",
+      "name": "Cardioacoustics_ECs_v1.0.0",
+      "description": "Separate frozen research archive underlying the public dashboard. The source ZIP is not redistributed by this website.",
+      "citation": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#dashboard",
+      "@type": "Dataset",
+      "name": "VascuQuest Cardioacoustics Research Signal Explorer — curated summary",
+      "url": "https://knowdyn.github.io/VascuQuest/#laboratory",
+      "description": "Derived cohort summaries for 102 virtual subjects across five arterial sites and three modelled wall states; 21 samples of the original 61-bin 10–40 Hz frequency grid, 18 Hz pressure phasor summaries and pulse-wave velocity by age stratum.",
+      "isBasedOn": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#archive"
+      },
+      "distribution": {
+        "@type": "DataDownload",
+        "contentUrl": "https://knowdyn.github.io/VascuQuest/assets/cardioacoustics-dashboard.json",
+        "encodingFormat": "application/json"
+      },
+      "variableMeasured": [
+        "Pressure transfer gain (dB)",
+        "Endothelial traction transfer (mPa/Pa)",
+        "Wall displacement transfer (nm/Pa)",
+        "Pressure phasor magnitude (Pa)",
+        "Carotid–femoral pulse wave velocity (m/s)"
+      ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes",
+      "@type": "DefinedTermSet",
+      "name": "VascuQuest scientific evidence classes",
+      "url": "https://knowdyn.github.io/VascuQuest/#evidence",
+      "description": "Classification of how a scientific quantity was obtained, distinct from its validity or clinical applicability.",
+      "hasDefinedTerm": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-source"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-reconstructed"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-derived"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-inferred"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#evidence-modelled"
+        }
+      ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-source",
+      "@type": "DefinedTerm",
+      "name": "SOURCE",
+      "termCode": "SOURCE",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Canonical scientific record"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-reconstructed",
+      "@type": "DefinedTerm",
+      "name": "RECONSTRUCTED",
+      "termCode": "RECONSTRUCTED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Deterministic source recovery"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-derived",
+      "@type": "DefinedTerm",
+      "name": "DERIVED",
+      "termCode": "DERIVED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Explicit scientific calculation"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-inferred",
+      "@type": "DefinedTerm",
+      "name": "INFERRED",
+      "termCode": "INFERRED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Qualified analytical inference"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-modelled",
+      "@type": "DefinedTerm",
+      "name": "MODELLED",
+      "termCode": "MODELLED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Mechanistic research output"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,7 +321,7 @@
     <div class="header-inner container">
       <a class="brand" href="#top" aria-label="VascuQuest home">
         <span class="brand-symbol" aria-hidden="true">
-          <svg viewBox="0 0 40 40"><path d="M20 34V23c0-4-4-6-7-11L8 5m12 18c0-4 4-6 7-11l5-7M20 19l-2-5"/><circle cx="20" cy="23" r="2.4"/></svg>
+          <img src="assets/favicon.svg?v=vq-identity-1" width="64" height="64" alt="">
         </span>
         <span class="brand-lockup"><strong>VascuQuest</strong><small>COMPUTATIONAL VASCULAR SCIENCE</small></span>
       </a>
@@ -62,7 +345,7 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-rule"></span> OPEN RESEARCH PLATFORM <span class="eyebrow-sep">/</span> V1.0</div>
           <h1 id="hero-heading">The future of endovascular research, <span class="serif-accent">in motion.</span></h1>
-          <p class="hero-text">Study cardiovascular signals. Model vascular disease. Advance the intervention. A unified research environment for virtual populations, haemodynamic insight and endovascular innovation.</p>
+          <p class="hero-text">Study cardiovascular signals. Model vascular disease. Explore endovascular research. An open-source Python and command-line research platform for virtual populations and reproducible haemodynamic analysis.</p>
           <div class="hero-actions">
             <a class="button button-dark" href="#laboratory">Explore the science <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
             <a class="button button-outline" href="#frontiers">Discover applications <span aria-hidden="true">↘</span></a>
@@ -80,7 +363,7 @@
         </div>
       </div>
       <div class="container hero-stats" aria-label="Research platform scope">
-        <div class="stat"><strong>4,000<span>+</span></strong><span>VIRTUAL SUBJECTS</span></div>
+        <div class="stat"><strong>4,374</strong><span>PWDB VIRTUAL SUBJECTS</span></div>
         <div class="stat"><strong>116</strong><span>ARTERIAL SEGMENTS</span></div>
         <div class="stat"><strong>04</strong><span>DISEASE MODELS</span></div>
         <div class="stat"><strong>05</strong><span>EVIDENCE CLASSES</span></div>
@@ -257,7 +540,7 @@
             <a href="assets/cardioacoustics-dashboard.json" target="_blank" rel="noopener noreferrer">Inspect dashboard data ↗</a>
           </footer>
         </div>
-        <p class="lab-caption">The dashboard presents archived modelled cardioacoustic outputs and research population statistics. Disease-model links reference the wider VascuQuest research platform.</p>
+        <p class="lab-caption">The dashboard presents archived modelled cardioacoustic outputs and research population statistics. Disease-model links reference the wider VascuQuest research platform. Virtual subjects are simulations, not patients; these results are not clinical predictions.</p>
       </div>
     </section>
     <section class="capabilities section-light" id="capabilities" aria-labelledby="capabilities-title">
@@ -282,11 +565,24 @@
       </div>
     </section>
 
+    <section class="public-citation section-light" id="citation" aria-labelledby="citation-title">
+  <div class="container citation-grid">
+    <div><p class="kicker">SCIENTIFIC IDENTITY / CITATION</p><h2 id="citation-title">Research you can reference.</h2><p>VascuQuest 1.0.0 is open-source Python research software by Khalid M. Saqr, published by KNOWDYN on 8 October 2026 under Apache-2.0. Its capabilities are for in silico research, not diagnosis, prognosis or treatment decisions.</p><p>See <a href="https://github.com/KNOWDYN/VascuQuest/blob/main/docs/MECHANICAL_CLOSURE.md">mechanical closure</a> and the <a href="https://github.com/KNOWDYN/VascuQuest/blob/main/docs/SCIENTIFIC_MODEL.md">scientific model</a> for assumptions, evidence classes and limitations.</p></div>
+    <div class="citation-records">
+      <div><strong>Software · current release</strong><a href="https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0">VascuQuest 1.0.0 · 8 October 2026</a><small>Official versioned release; <a href="https://github.com/KNOWDYN/VascuQuest/blob/main/CITATION.cff">repository citation record</a>.</small></div>
+      <div><strong>Historical citation · version 0.1.0</strong><a href="https://doi.org/10.13140/rg.2.2.26784.96004">10.13140/RG.2.2.26784.96004</a><small>DataCite identifies this DOI as the earlier 0.1.0 code record, not the 1.0.0 release.</small></div>
+      <div><strong>External source dataset · PWDB</strong><a href="https://doi.org/10.5281/zenodo.3275625">10.5281/zenodo.3275625</a><small>Charlton et al. · 2019 · <a href="https://opendatacommons.org/licenses/pddl/1.0/">PDDL 1.0</a>. Cite independently of the software.</small></div>
+      <div><strong>Public dashboard · curated data</strong><a href="assets/cardioacoustics-dashboard.json">Cardioacoustics_ECs_v1.0.0 summary (JSON)</a><small>Derived from a separate frozen archive, not redistributed here. No independent DOI or dataset-specific licence is asserted for this summary. The software licence is not assigned to the data.</small></div>
+      <div><strong>Machine-readable identity</strong><a href="knowledge-graph.jsonld">Public knowledge graph · JSON-LD</a></div>
+    </div>
+  </div>
+</section>
+
     <section class="closing" id="start" aria-labelledby="closing-title">
       <div class="closing-orbit" aria-hidden="true"></div>
       <div class="container closing-content reveal"><p class="kicker kicker-light">OPEN SCIENCE / OPEN SOURCE</p><h2 id="closing-title">The next vascular question<br>starts <em>here.</em></h2><p>Investigate population-scale cardiovascular physiology, explore mechanistic disease and build reproducible research workflows with VascuQuest.</p><div class="closing-actions"><a class="button button-pearl" href="https://github.com/KNOWDYN/VascuQuest" target="_blank" rel="noopener noreferrer">Access VascuQuest <span aria-hidden="true">↗</span></a><a class="button button-transparent" href="https://github.com/KNOWDYN/VascuQuest/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">Read documentation →</a></div><div class="install-command"><span>GET STARTED</span><code>python -m pip install git+https://github.com/KNOWDYN/VascuQuest.git</code><button type="button" data-copy="python -m pip install git+https://github.com/KNOWDYN/VascuQuest.git" aria-label="Copy installation command">COPY</button></div></div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container footer-top"><a class="footer-brand" href="#top">VascuQuest<span> / KNOWDYN</span></a><div><a href="https://github.com/KNOWDYN/VascuQuest">GitHub</a><a href="https://github.com/KNOWDYN/VascuQuest/blob/main/CITATION.cff">Citation</a><a href="https://github.com/KNOWDYN/VascuQuest/blob/main/LICENSE">Apache-2.0</a><a href="https://github.com/KNOWDYN/VascuQuest/issues">Issues</a></div></div><div class="container footer-bottom"><span>© 2026 KNOWDYN LTD · COMPUTATIONAL VASCULAR SCIENCE</span><span>RESEARCH SOFTWARE · IN SILICO VASCULAR SCIENCE</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+  <footer class="site-footer"><div class="container footer-top"><a class="footer-brand" href="#top">VascuQuest<span> / KNOWDYN</span></a><div><a href="https://github.com/KNOWDYN/VascuQuest">GitHub</a><a href="#citation">Citation</a><a href="knowledge-graph.jsonld">Knowledge graph</a><a href="https://github.com/KNOWDYN/VascuQuest/blob/main/LICENSE">Apache-2.0</a><a href="https://github.com/KNOWDYN/VascuQuest/issues">Issues</a></div></div><div class="container footer-bottom"><span>© 2026 KNOWDYN LTD · COMPUTATIONAL VASCULAR SCIENCE</span><span>RESEARCH SOFTWARE · IN SILICO VASCULAR SCIENCE</span><a href="#top">BACK TO TOP ↑</a></div></footer>
 </body>
 </html>
