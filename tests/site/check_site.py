@@ -105,7 +105,12 @@ nodes = graph["@graph"]
 ids = {node["@id"]: node for node in nodes}
 assert len(ids) == len(nodes)
 author_id = "https://khalid-saqr.github.io/#khalid-saqr"
-assert all(k.startswith(base + "#") or k == author_id for k in ids)
+cerebro_id = "https://khalid-saqr.github.io/cerebro/#website"
+assert all(k.startswith(base + "#") or k in {author_id, cerebro_id} for k in ids)
+assert ids[cerebro_id]["@type"] == "WebSite"
+assert ids[cerebro_id]["author"] == {"@id": author_id}
+assert {"@id": cerebro_id} in ids[base + "#webpage"]["mentions"]
+assert 'href="https://khalid-saqr.github.io/cerebro/connections/"' in HTML
 assert ids[author_id]["@type"] == "Person"
 assert "https://knowdyn.github.io/VascuQuest/#author" in ids[author_id]["sameAs"]
 assert "https://orcid.org/0000-0002-3058-2705" in ids[author_id]["sameAs"]

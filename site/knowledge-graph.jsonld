@@ -141,6 +141,9 @@
         },
         {
           "@id": "https://khalid-saqr.github.io/#khalid-saqr"
+        },
+        {
+          "@id": "https://khalid-saqr.github.io/cerebro/#website"
         }
       ],
       "inLanguage": "en",
@@ -187,7 +190,8 @@
       ],
       "relatedLink": [
         "https://khalid-saqr.github.io/",
-        "https://khalid-saqr.github.io/biography/"
+        "https://khalid-saqr.github.io/biography/",
+        "https://khalid-saqr.github.io/cerebro/connections/"
       ]
     },
     {
@@ -1100,6 +1104,16 @@
           "@id": "https://knowdyn.github.io/VascuQuest/#scientific-visualisation"
         }
       ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://khalid-saqr.github.io/cerebro/#website",
+      "name": "Cerebro — Thinking in public",
+      "url": "https://khalid-saqr.github.io/cerebro/",
+      "description": "Independent intellectual publication by Khalid Saqr.",
+      "author": {
+        "@id": "https://khalid-saqr.github.io/#khalid-saqr"
+      }
     }
   ]
 }
