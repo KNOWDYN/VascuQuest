@@ -11,7 +11,35 @@ function renderPublic(registry,graph,data){
  const ref=x=>base+"#"+x;
  for(const p of pages){
   const prefix="../".repeat(p.slug.split("/").length), link=s=>prefix+s+"/", url=base+p.slug+"/", pg=byId[ref("page-"+p.slug.replaceAll("/","-"))], entity=byId[ref(p.entity)];
-  const scoped={"@context":"https://schema.org","@graph":[pg,entity,{"@id":ref("website"),"@type":"WebSite","name":"VascuQuest","url":base},{"@id":ref("organization"),"@type":"Organization","name":"KNOWDYN","url":"https://github.com/KNOWDYN"},{"@id":ref("software"),"@type":"SoftwareApplication","name":"VascuQuest","url":base,"softwareVersion":byId[ref("software")].softwareVersion}]};
+  // Resolve local reference closure; omit out-of-page navigation/index edges.
+  const scopedNodes=new Map();
+  const project=node=>{
+   const copy=JSON.parse(JSON.stringify(node));
+   if(copy["@id"]===ref("website"))delete copy.hasPart;
+   if(copy["@id"]===ref("software")){
+    delete copy.about;
+    if(entity["@id"]!==copy["@id"]){delete copy.citation;delete copy.hasPart;delete copy.featureList;}
+   }
+   if(copy["@id"]===ref("scientific-capabilities"))delete copy.hasDefinedTerm;
+   if(copy.subjectOf?.["@id"]&&copy.subjectOf["@id"]!==pg["@id"])delete copy.subjectOf;
+   return copy;
+  };
+  const follow=value=>{
+   if(!value||typeof value!=="object")return;
+   if(value["@id"]&&Object.keys(value).length===1){visit(value["@id"]);return;}
+   for(const child of Object.values(value))follow(child);
+  };
+  const visit=id=>{
+   if(scopedNodes.has(id))return;
+   if(!byId[id])throw new Error("Unknown local entity: "+id);
+   const node=project(byId[id]);
+   scopedNodes.set(id,node);
+   for(const [key,value] of Object.entries(node))if(key!=="@id")follow(value);
+  };
+  scopedNodes.set(pg["@id"],project(pg));
+  visit(entity["@id"]);
+  for(const [key,value] of Object.entries(scopedNodes.get(pg["@id"])))if(key!=="@id")follow(value);
+  const scoped={"@context":graph["@context"],"@graph":[...scopedNodes.values()]};
   let table="";
   if(p.slug==="cardioacoustics"){
    table=`<section class="research-data" aria-labelledby="data-heading"><h2 id="data-heading">Archived 18 Hz pressure response</h2><p>Median absolute local pressure phasor magnitude (Pa), WP2/A2, ${data.subjects} virtual subjects. Values are read from the unchanged public JSON.</p><div class="research-table-scroll"><table><caption>Median pressure phasor magnitude (Pa) by arterial site and modelled wall state</caption><thead><tr><th scope="col">Arterial site</th><th scope="col">Healthy</th><th scope="col">Partially stiffened</th><th scope="col">Stiffened</th></tr></thead><tbody>${data.sites.map(s=>`<tr><th scope="row">${esc(s.label)}</th>${s.states.map(t=>`<td>${t.p50.toFixed(1)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p><a href="${prefix}assets/cardioacoustics-dashboard.json">Inspect the public JSON dataset</a> · <a href="${prefix}#laboratory">Open the interactive Research Signal Explorer</a>.</p><p class="research-fine">Source archive: ${esc(data.archive)}. Recorded source SHA-256: <code>${esc(data.sha256)}</code>. The original archive is not distributed here; no independent DOI or licence is asserted for the summary.</p></section>`;

@@ -84,10 +84,64 @@
       }
     },
     {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-source",
+      "@type": "DefinedTerm",
+      "name": "SOURCE",
+      "termCode": "SOURCE",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Canonical scientific record"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-reconstructed",
+      "@type": "DefinedTerm",
+      "name": "RECONSTRUCTED",
+      "termCode": "RECONSTRUCTED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Deterministic source recovery"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-derived",
+      "@type": "DefinedTerm",
+      "name": "DERIVED",
+      "termCode": "DERIVED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Explicit scientific calculation"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-inferred",
+      "@type": "DefinedTerm",
+      "name": "INFERRED",
+      "termCode": "INFERRED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Qualified analytical inference"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#evidence-modelled",
+      "@type": "DefinedTerm",
+      "name": "MODELLED",
+      "termCode": "MODELLED",
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#evidence-classes"
+      },
+      "description": "Mechanistic research output"
+    },
+    {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
@@ -100,7 +154,27 @@
       "@type": "SoftwareApplication",
       "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
     }
   ]
 }</script>
@@ -122,7 +196,10 @@
         <section id="section-1"><h2>Five evidence classes</h2><p>SOURCE identifies a canonical scientific record. RECONSTRUCTED identifies deterministic source recovery. DERIVED identifies an explicit calculation. INFERRED identifies qualified analytical inference. MODELLED identifies a mechanistic research output.</p></section>
         <section id="section-2"><h2>Evidence is not validity</h2><p>The class explains how a result arose. Validity, availability, plausibility, numerical qualification and clinical applicability are separate questions. A result retains subject, dataset, location, method, units and provenance context.</p></section>
         <section id="section-3"><h2>Reproducibility by design</h2><p>Scientific methods consume existing aligned results; analysis does not silently mutate source datasets or regenerate disease states. Analytical and numerical qualification evidence must be interpreted within the method and execution scope it actually supports.</p></section>
-        <section id="section-4"><h2>Interpretation boundary</h2><p>VascuQuest is a computational research platform, not a patient record, diagnosis, clinical prognosis, treatment recommendation or evidence of intervention efficacy. Independent validation is required for any such claim.</p></section>
+        <section id="section-4"><h2>What a scientific result must identify</h2><p>A ScientificResult records dataset identity, subject or cohort, quantity, units, vascular location, coordinates, method and provenance. Identity must not depend on a local filename or cache path. Pairing follows canonical subject IDs; simultaneous waveform operations also require aligned time coordinates and compatible location semantics.</p></section>
+        <section id="section-5"><h2>Evidence across the research chain</h2><p>A supported pressure waveform decoded from PWDB is SOURCE. Flow reconstructed as Q = UA from aligned source values is RECONSTRUCTED. A pressure–area distensibility calculation is DERIVED. An output of a separately identified inference method is INFERRED, subject to its validity domain. A disease-state waveform generated by an explicit intervention is MODELLED; later calculations on it preserve that modelled ancestry.</p></section>
+        <section id="section-6"><h2>Report numerical qualification separately</h2><p>Analytical tests and manufactured signals establish bounded method properties. Reader qualification establishes compatibility with the authoritative data layout and fixture, not full re-execution of every source artifact. Solver validation applies to the configurations and evidence actually assessed. Document missing, masked or unsupported results rather than treating an absent value as zero or a validated clinical observation.</p></section>
+        <section id="section-7"><h2>Interpretation boundary</h2><p>VascuQuest is a computational research platform, not a patient record, diagnosis, clinical prognosis, treatment recommendation or evidence of intervention efficacy. Independent validation is required for any such claim.</p></section>
         
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>All public scientific claims must respect the documented scope. A numerical certificate or a provenance record alone is not clinical validation.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>

@@ -55,19 +55,33 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#vascular-mechanics",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Vascular mechanics",
       "description": "Derive local arterial mechanical descriptors from aligned VascuQuest pressure and luminal-area waveforms.",
       "url": "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-vascular-mechanics"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities",
+      "@type": "DefinedTermSet",
+      "name": "VascuQuest scientific capability vocabulary",
+      "description": "Defined scientific research capabilities documented by the VascuQuest public research library; not independent software applications or clinical services.",
+      "url": "https://knowdyn.github.io/VascuQuest/documentation/"
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
@@ -80,7 +94,27 @@
       "@type": "SoftwareApplication",
       "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
     }
   ]
 }</script>
@@ -102,7 +136,10 @@
         <section id="section-1"><h2>Measure mechanical response</h2><p>Vascular mechanics derives area and equivalent-diameter strain, area compliance, area distensibility, effective pressure–area slope, Peterson elastic modulus and beta stiffness index from existing results.</p></section>
         <section id="section-2"><h2>Understand wave propagation</h2><p>The Bramwell–Hill wave-speed estimate connects pressure–area mechanics to a local wave-speed descriptor under its assumptions. Pressure–area loop integrals describe local cyclic behaviour without claiming a complete three-dimensional energy balance.</p></section>
         <section id="section-3"><h2>Alignment and evidence</h2><p>Pressure and area must correspond to the same subject, vascular location and time coordinates. The methods retain provenance and do not silently resample. Quantities derived from modelled disease waveforms remain descriptors of modelled data.</p></section>
-        <section id="section-4"><h2>Research question</h2><p>Compare local pressure–area compliance across matched healthy and stiffened virtual arteries while retaining subject-level identity and physical units.</p></section>
+        <section id="section-4"><h2>Cycle-wise definitions in SI units</h2><p>Let ΔA = Amax − Amin and ΔP = Pmax − Pmin for aligned pressure and area samples. Area compliance is C_A = ΔA/ΔP (m²/Pa); area distensibility is D_A = ΔA/(Amin ΔP) (Pa⁻¹). Positive area and nonzero pulse pressure are required. This fixes the baseline-area convention rather than treating alternative distensibility definitions as interchangeable.</p></section>
+        <section id="section-5"><h2>Stiffness and propagation</h2><p>The equivalent circular diameter is D = √(4A/π). The Peterson modulus is ΔP/[(Dmax − Dmin)/Dmin] in pascals; the beta index is ln(Ps/Pd)/[(Ds − Dd)/Dd] and dimensionless. Bramwell–Hill speed c = 1/√(ρD_A), in m/s, requires appropriate density ρ (kg/m³). The documented method defaults to 1060 kg/m³ unless specified.</p></section>
+        <section id="section-6"><h2>A defensible comparison</h2><p>Compute descriptors individually using aligned native waveforms, retain the canonical subject and site identity, then compare matched cohort vectors. A cycle-wise pressure–area regression slope and its fit quality describe effective response, not a pressure-independent tissue modulus. At supported path positions the same local definitions apply; missing spatial samples must not be filled merely to create a smooth profile.</p></section>
+        <section id="section-7"><h2>Research question</h2><p>Compare local pressure–area compliance across matched healthy and stiffened virtual arteries while retaining subject-level identity and physical units.</p></section>
         
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>This is post-processing, not coupled FSI or clinical transit-time pulse-wave velocity measurement. Beta stiffness is pressure dependent, and no three-dimensional wall stress field is inferred.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>

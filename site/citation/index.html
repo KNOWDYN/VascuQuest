@@ -38,7 +38,7 @@
         "@id": "https://knowdyn.github.io/VascuQuest/#organization"
       },
       "mainEntity": {
-        "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation"
+        "@id": "https://knowdyn.github.io/VascuQuest/#software"
       },
       "about": {
         "@id": "https://knowdyn.github.io/VascuQuest/#software"
@@ -51,7 +51,90 @@
         "https://knowdyn.github.io/VascuQuest/cardioacoustics/",
         "https://knowdyn.github.io/VascuQuest/scientific-integrity/",
         "https://knowdyn.github.io/VascuQuest/documentation/"
+      ],
+      "mentions": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#archive"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#dashboard"
+        }
       ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#software",
+      "@type": "SoftwareApplication",
+      "name": "VascuQuest",
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true,
+      "featureList": [
+        "HEMOSPACE virtual cardiovascular records",
+        "Virtual Disease mechanistic arterial models",
+        "Vascular mechanics",
+        "Exact axisymmetric kinematics",
+        "Mechanical closure",
+        "Spectral and wave analysis",
+        "Population statistics",
+        "Scientific visualisation"
+      ],
+      "hasPart": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#source-code"
+      },
+      "citation": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+        }
+      ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#organization",
+      "@type": "Organization",
+      "name": "KNOWDYN",
+      "url": "https://github.com/KNOWDYN"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#source-code",
+      "@type": "SoftwareSourceCode",
+      "name": "VascuQuest source code",
+      "codeRepository": "https://github.com/KNOWDYN/VascuQuest",
+      "url": "https://github.com/KNOWDYN/VascuQuest",
+      "programmingLanguage": "Python",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "targetProduct": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#software"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation",
@@ -69,23 +152,90 @@
       }
     },
     {
+      "@id": "https://knowdyn.github.io/VascuQuest/#pwdb",
+      "@type": "Dataset",
+      "name": "Pulse Wave Database (PWDB): A database of arterial pulse waves representative of healthy adults",
+      "alternateName": "PWDB",
+      "description": "External dataset of simulated arterial pulse waves for 4,374 virtual subjects aged 25–75 years, designed to represent healthy adult physiology.",
+      "identifier": "https://doi.org/10.5281/zenodo.3275625",
+      "url": "https://doi.org/10.5281/zenodo.3275625",
+      "creator": [
+        {
+          "@type": "Person",
+          "name": "Peter H Charlton",
+          "sameAs": "https://orcid.org/0000-0003-3836-8655"
+        },
+        {
+          "@type": "Person",
+          "name": "Jorge Mariscal Harana"
+        },
+        {
+          "@type": "Person",
+          "name": "Samuel Vennin"
+        },
+        {
+          "@type": "Person",
+          "name": "Ye Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Phil Chowienczyk"
+        },
+        {
+          "@type": "Person",
+          "name": "Jordi Alastruey",
+          "sameAs": "https://orcid.org/0000-0003-3742-5259"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zenodo"
+      },
+      "datePublished": "2019-04-10",
+      "version": "0.2.0 Revised Submission to AJP Heart Circ",
+      "license": "https://opendatacommons.org/licenses/pddl/1.0/"
+    },
+    {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
-    },
-    {
-      "@id": "https://knowdyn.github.io/VascuQuest/#organization",
-      "@type": "Organization",
-      "name": "KNOWDYN",
-      "url": "https://github.com/KNOWDYN"
-    },
-    {
-      "@id": "https://knowdyn.github.io/VascuQuest/#software",
-      "@type": "SoftwareApplication",
-      "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#archive",
+      "@type": "Dataset",
+      "name": "Cardioacoustics_ECs_v1.0.0",
+      "description": "Separate frozen research archive underlying the public dashboard. The source ZIP is not redistributed by this website.",
+      "citation": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#dashboard",
+      "@type": "Dataset",
+      "name": "VascuQuest Cardioacoustics Research Signal Explorer — curated summary",
+      "url": "https://knowdyn.github.io/VascuQuest/cardioacoustics/",
+      "description": "Derived cohort summaries for 102 virtual subjects across five arterial sites and three modelled wall states; 21 samples of the original 61-bin 10–40 Hz frequency grid, 18 Hz pressure phasor summaries and pulse-wave velocity by age stratum.",
+      "isBasedOn": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#archive"
+      },
+      "distribution": {
+        "@type": "DataDownload",
+        "contentUrl": "https://knowdyn.github.io/VascuQuest/assets/cardioacoustics-dashboard.json",
+        "encodingFormat": "application/json"
+      },
+      "variableMeasured": [
+        "Pressure transfer gain (dB)",
+        "Endothelial traction transfer (mPa/Pa)",
+        "Wall displacement transfer (nm/Pa)",
+        "Pressure phasor magnitude (Pa)",
+        "Carotid–femoral pulse wave velocity (m/s)"
+      ]
     }
   ]
 }</script>
@@ -107,7 +257,10 @@
         <section id="section-1"><h2>Current software release</h2><p>VascuQuest 1.0.0, Khalid M. Saqr, 8 October 2026, KNOWDYN. The official versioned GitHub release identifies the current open-source Python package. The software is licensed under Apache-2.0.</p></section>
         <section id="section-2"><h2>Historical persistent identifier</h2><p>DataCite identifies DOI 10.13140/RG.2.2.26784.96004 as VascuQuest 0.1.0: A Provenance-Aware Scientific Software Interface to the Pulse Wave DataBase. It must not be presented as a verified DOI of release 1.0.0. The repository citation file remains unchanged.</p></section>
         <section id="section-3"><h2>Cite source data independently</h2><p>PWDB is an externally authored dataset published in 2019, DOI 10.5281/zenodo.3275625, with PDDL 1.0 rights. Cite the original record whenever using its data. The frozen cardioacoustics research archive and the derived public dashboard summary do not have a verified independent DOI or asserted dataset-specific licence here.</p></section>
-        <section id="section-4"><h2>Trace a computational result</h2><p>Record the actual software version, source dataset identity, cohort and method parameters, and evidence class. Consult the scientific contract for the scope of every result.</p></section>
+        <section id="section-4"><h2>How to cite the actual computation</h2><p>A reproducible software citation should name the author, software, exact release and versioned release URL. If using a specific repository revision rather than an official release, record its commit SHA as well. The historical DOI is a separate reference to the earlier code record, not a substitute for the version identifier of the software actually used.</p></section>
+        <section id="section-5"><h2>Dataset and method provenance</h2><p>A publication using PWDB should identify its canonical DOI and relevant source artifacts. A study based on a generated disease cohort should also identify the intervention, canonical parent subjects, execution configuration, persisted modelled dataset identity and analysis methods. Refer to the relevant technical contract for definitions and assumptions.</p></section>
+        <section id="section-6"><h2>Citation versus validation</h2><p>A persistent identifier establishes discoverable record identity; it does not establish independent peer review or clinical validity. A source-code release under Apache-2.0 does not grant rights to unrelated datasets. The public dashboard is a derivative summary of a separate frozen archive; its recorded checksum provides lineage but is not an independent registered dataset identifier.</p></section>
+        <section id="section-7"><h2>Trace a computational result</h2><p>Record the actual software version, source dataset identity, cohort and method parameters, and evidence class. Consult the scientific contract for the scope of every result.</p></section>
         <p><a href="https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0">Current release</a> · <a href="https://doi.org/10.13140/rg.2.2.26784.96004">Historical DOI</a> · <a href="https://doi.org/10.5281/zenodo.3275625">PWDB DOI</a> · <a href="https://github.com/KNOWDYN/VascuQuest/blob/main/CITATION.cff">Repository citation record</a>.</p>
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>No new DOI, peer-reviewed publication, clinical validation or dataset ownership is claimed by this website.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>

@@ -397,12 +397,15 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#hemospace",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "HEMOSPACE",
       "description": "Construct and interrogate provenance-aware virtual cardiovascular records and phenotype-driven cohorts from the Pulse Wave Database.",
       "url": "https://knowdyn.github.io/VascuQuest/hemospace/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-hemospace"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
     },
     {
@@ -439,12 +442,15 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#virtual-disease",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Virtual Disease",
       "description": "Create controlled one-dimensional vascular disease counterfactuals from canonical healthy PWDB simulation instances.",
       "url": "https://knowdyn.github.io/VascuQuest/virtual-disease/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-virtual-disease"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
     },
     {
@@ -505,16 +511,27 @@
         "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
         "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
         "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+      ],
+      "mentions": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#archive"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+        }
       ]
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#vascular-mechanics",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Vascular mechanics",
       "description": "Derive local arterial mechanical descriptors from aligned VascuQuest pressure and luminal-area waveforms.",
       "url": "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-vascular-mechanics"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
     },
     {
@@ -548,12 +565,15 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#kinematics",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Exact vascular kinematics",
       "description": "Reconstruct the continuum velocity and vorticity fields implied by path-resolved mean velocity and luminal area under declared axioms.",
       "url": "https://knowdyn.github.io/VascuQuest/kinematics/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-kinematics"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
     },
     {
@@ -588,12 +608,15 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#mechanical-closure",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Mechanical-closure kinematics",
       "description": "Investigate strain, rotation, Lamb loading, hydrodynamic charge and traction using existing certified axisymmetric fields.",
       "url": "https://knowdyn.github.io/VascuQuest/mechanical-closure/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-mechanical-closure"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
     },
     {
@@ -628,12 +651,15 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#spectral-analysis",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Spectral and wave analysis",
       "description": "Analyse arterial waveforms using Fourier harmonics, spectra, impedance, wave separation and frequency-domain relationships.",
       "url": "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-spectral-analysis"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
     },
     {
@@ -666,12 +692,15 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#statistics",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Virtual cohort statistics",
       "description": "Compare native VascuQuest scientific results with explicit subject alignment, resampling, regression and uncertainty analysis.",
       "url": "https://knowdyn.github.io/VascuQuest/statistics/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-statistics"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
     },
     {
@@ -707,12 +736,15 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#scientific-visualisation",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Scientific visualisation",
       "description": "Create declarative, traceable scientific figures from already-defined VascuQuest results.",
       "url": "https://knowdyn.github.io/VascuQuest/scientific-visualisation/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-scientific-visualisation"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
     },
     {
@@ -820,7 +852,7 @@
         "@id": "https://knowdyn.github.io/VascuQuest/#organization"
       },
       "mainEntity": {
-        "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation"
+        "@id": "https://knowdyn.github.io/VascuQuest/#software"
       },
       "about": {
         "@id": "https://knowdyn.github.io/VascuQuest/#software"
@@ -833,21 +865,110 @@
         "https://knowdyn.github.io/VascuQuest/cardioacoustics/",
         "https://knowdyn.github.io/VascuQuest/scientific-integrity/",
         "https://knowdyn.github.io/VascuQuest/documentation/"
+      ],
+      "mentions": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#historical-citation"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#archive"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#dashboard"
+        }
       ]
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#documentation-topic",
-      "@type": "Thing",
-      "name": "VascuQuest research documentation",
-      "description": "Navigate the scientific capabilities, authoritative technical contracts and reproducible research workflows of VascuQuest.",
+      "@type": "ItemList",
+      "name": "VascuQuest research library",
+      "description": "Directory of the twelve scientific and support guides linked from the research library.",
       "url": "https://knowdyn.github.io/VascuQuest/documentation/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-documentation"
-      }
+      },
+      "numberOfItems": 12,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HEMOSPACE: virtual cardiovascular records",
+          "url": "https://knowdyn.github.io/VascuQuest/hemospace/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Virtual Disease: mechanistic arterial disease modelling",
+          "url": "https://knowdyn.github.io/VascuQuest/virtual-disease/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cardioacoustics: arterial frequency response and endothelial loading",
+          "url": "https://knowdyn.github.io/VascuQuest/cardioacoustics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Vascular mechanics: arterial stiffness and pressure–area analysis",
+          "url": "https://knowdyn.github.io/VascuQuest/vascular-mechanics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Exact vascular kinematics: axisymmetric velocity and vorticity",
+          "url": "https://knowdyn.github.io/VascuQuest/kinematics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Mechanical closure: haemodynamic mechanical-state analysis",
+          "url": "https://knowdyn.github.io/VascuQuest/mechanical-closure/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Spectral and wave analysis: arterial haemodynamic signals",
+          "url": "https://knowdyn.github.io/VascuQuest/spectral-analysis/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Virtual cohort statistics and scientific inference",
+          "url": "https://knowdyn.github.io/VascuQuest/statistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Scientific visualisation: reproducible haemodynamic figures",
+          "url": "https://knowdyn.github.io/VascuQuest/scientific-visualisation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Pulse Wave Database (PWDB): source data and attribution",
+          "url": "https://knowdyn.github.io/VascuQuest/datasets/pwdb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Scientific integrity: provenance, evidence and limitations",
+          "url": "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Cite VascuQuest: software, releases and datasets",
+          "url": "https://knowdyn.github.io/VascuQuest/citation/"
+        }
+      ]
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#page-documentation",
-      "@type": "WebPage",
+      "@type": "CollectionPage",
       "name": "VascuQuest research library and documentation",
       "description": "Navigate the scientific capabilities, authoritative technical contracts and reproducible research workflows of VascuQuest.",
       "url": "https://knowdyn.github.io/VascuQuest/documentation/",
@@ -883,6 +1004,39 @@
         "https://knowdyn.github.io/VascuQuest/datasets/pwdb/",
         "https://knowdyn.github.io/VascuQuest/scientific-integrity/",
         "https://knowdyn.github.io/VascuQuest/citation/"
+      ]
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities",
+      "@type": "DefinedTermSet",
+      "name": "VascuQuest scientific capability vocabulary",
+      "description": "Defined scientific research capabilities documented by the VascuQuest public research library; not independent software applications or clinical services.",
+      "url": "https://knowdyn.github.io/VascuQuest/documentation/",
+      "hasDefinedTerm": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#hemospace"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#virtual-disease"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#vascular-mechanics"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#kinematics"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#mechanical-closure"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#spectral-analysis"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#statistics"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#scientific-visualisation"
+        }
       ]
     }
   ]

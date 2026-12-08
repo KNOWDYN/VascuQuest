@@ -26,7 +26,7 @@
   "@graph": [
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#page-documentation",
-      "@type": "WebPage",
+      "@type": "CollectionPage",
       "name": "VascuQuest research library and documentation",
       "description": "Navigate the scientific capabilities, authoritative technical contracts and reproducible research workflows of VascuQuest.",
       "url": "https://knowdyn.github.io/VascuQuest/documentation/",
@@ -66,19 +66,98 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#documentation-topic",
-      "@type": "Thing",
-      "name": "VascuQuest research documentation",
-      "description": "Navigate the scientific capabilities, authoritative technical contracts and reproducible research workflows of VascuQuest.",
+      "@type": "ItemList",
+      "name": "VascuQuest research library",
+      "description": "Directory of the twelve scientific and support guides linked from the research library.",
       "url": "https://knowdyn.github.io/VascuQuest/documentation/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-documentation"
-      }
+      },
+      "numberOfItems": 12,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HEMOSPACE: virtual cardiovascular records",
+          "url": "https://knowdyn.github.io/VascuQuest/hemospace/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Virtual Disease: mechanistic arterial disease modelling",
+          "url": "https://knowdyn.github.io/VascuQuest/virtual-disease/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cardioacoustics: arterial frequency response and endothelial loading",
+          "url": "https://knowdyn.github.io/VascuQuest/cardioacoustics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Vascular mechanics: arterial stiffness and pressure–area analysis",
+          "url": "https://knowdyn.github.io/VascuQuest/vascular-mechanics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Exact vascular kinematics: axisymmetric velocity and vorticity",
+          "url": "https://knowdyn.github.io/VascuQuest/kinematics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Mechanical closure: haemodynamic mechanical-state analysis",
+          "url": "https://knowdyn.github.io/VascuQuest/mechanical-closure/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Spectral and wave analysis: arterial haemodynamic signals",
+          "url": "https://knowdyn.github.io/VascuQuest/spectral-analysis/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Virtual cohort statistics and scientific inference",
+          "url": "https://knowdyn.github.io/VascuQuest/statistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Scientific visualisation: reproducible haemodynamic figures",
+          "url": "https://knowdyn.github.io/VascuQuest/scientific-visualisation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Pulse Wave Database (PWDB): source data and attribution",
+          "url": "https://knowdyn.github.io/VascuQuest/datasets/pwdb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Scientific integrity: provenance, evidence and limitations",
+          "url": "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Cite VascuQuest: software, releases and datasets",
+          "url": "https://knowdyn.github.io/VascuQuest/citation/"
+        }
+      ]
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
@@ -91,7 +170,27 @@
       "@type": "SoftwareApplication",
       "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
     }
   ]
 }</script>
@@ -113,7 +212,10 @@
         <section id="section-1"><h2>Start with the scientific question</h2><p>Use HEMOSPACE for source records and cohort selection, Virtual Disease for controlled counterfactual modelling, mechanics or kinematics for physical descriptors, spectral analysis for signal relationships and statistics for aligned cohort inference.</p></section>
         <section id="section-2"><h2>From inputs to scientific outputs</h2><p>Identify the dataset and virtual subjects; select or materialise the appropriate state; calculate quantities using the documented method; analyse aligned results; and render a reproducible figure. The software retains provenance and scientific evidence classifications throughout.</p></section>
         <section id="section-3"><h2>Read the governing contracts</h2><p>The linked repository documentation distinguishes normative current contracts from frozen qualification and historical records. The research library summarises current capabilities; the original contracts remain authoritative for equations, APIs, assumptions and limitations.</p></section>
-        <section id="section-4"><h2>Install and explore</h2><p>The official release and repository provide the Python package and command-line interface. Python 3.11–3.14 is supported by the current package; optional dependencies vary by capability.</p></section>
+        <section id="section-4"><h2>Choose a documented entry point</h2><p>The repository release supports core Python installation from the checked-out source using the command “python -m pip install .”. Optional research, plotting, path-reading, JAX and cardioacoustics dependencies are selected according to the task. Importing the core package does not itself download PWDB or execute a disease simulation. Consult the current release documentation before choosing runtime extras.</p></section>
+        <section id="section-5"><h2>A complete study design</h2><p>For example, select a canonical virtual cohort, define a carotid stenosis intervention, materialise the modelled states, calculate matched pressure–area or spectral endpoints, apply paired statistics and produce a declared figure specification. Retain the input dataset, intervention and result identities across each stage. A downstream analysis does not silently regenerate or alter the disease solver state.</p></section>
+        <section id="section-6"><h2>Navigate evidence as well as functionality</h2><p>Read the scientific model for identity, evidence and interpretation rules; subsystem documentation for formulas and input contracts; and the relevant qualification record for its execution scope. Frozen historical qualification labels are not blanket claims about every current capability. The research guides provide a starting point for method selection, but the original documented contracts govern actual software.</p></section>
+        <section id="section-7"><h2>Install and explore</h2><p>The official release and repository provide the Python package and command-line interface. Python 3.11–3.14 is supported by the current package; optional dependencies vary by capability.</p></section>
         <p><a href="https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0">Official release</a> · <a href="https://github.com/KNOWDYN/VascuQuest">Source code and installation</a>.</p>
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>These pages are explanatory research guides, not scholarly articles or a replacement for the technical contracts.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>

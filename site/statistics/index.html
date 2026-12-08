@@ -57,19 +57,33 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#statistics",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Virtual cohort statistics",
       "description": "Compare native VascuQuest scientific results with explicit subject alignment, resampling, regression and uncertainty analysis.",
       "url": "https://knowdyn.github.io/VascuQuest/statistics/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-statistics"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities",
+      "@type": "DefinedTermSet",
+      "name": "VascuQuest scientific capability vocabulary",
+      "description": "Defined scientific research capabilities documented by the VascuQuest public research library; not independent software applications or clinical services.",
+      "url": "https://knowdyn.github.io/VascuQuest/documentation/"
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
@@ -82,7 +96,27 @@
       "@type": "SoftwareApplication",
       "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
     }
   ]
 }</script>
@@ -104,7 +138,10 @@
         <section id="section-1"><h2>Statistics with scientific identity</h2><p>The qualified statistics namespace preserves dataset, quantity, units, cohort membership, canonical subject IDs and evidence status before operating on a numerical vector.</p></section>
         <section id="section-2"><h2>Methods for controlled comparisons</h2><p>Descriptive statistics, empirical quantiles, paired and independent comparisons, bootstrap confidence intervals, permutation inference, regression, diagnostics, ANOVA and ANCOVA are provided under their documented contracts.</p></section>
         <section id="section-3"><h2>Pairing is not inferred from array length</h2><p>Paired tests require identical canonical subject identities in deterministic order. A disease-state comparison remains a modelled counterfactual comparison, even when its statistical result is well defined.</p></section>
-        <section id="section-4"><h2>Research question</h2><p>Estimate the paired distribution of a modelled arterial response to a prescribed disease intervention in an explicitly selected cohort.</p></section>
+        <section id="section-4"><h2>Define the estimand before selecting a test</h2><p>For a matched virtual disease study, define each subject&#39;s paired difference as disease endpoint minus healthy endpoint, in the original quantity&#39;s units. The mean of those differences describes that selected designed cohort. Independent comparisons require an independent cohort design rather than repurposing a paired analysis. Neither result estimates clinical event probability.</p></section>
+        <section id="section-5"><h2>Reproducible inference and diagnostics</h2><p>Bootstrap confidence intervals require a declared confidence level, resample count and seed; permutation tests respect the paired or independent design. Regression preserves aligned predictors and outcomes. Partial correlation uses linear residualisation against controls, and a coefficient remains an association unless a separately justified causal design supports interpretation.</p></section>
+        <section id="section-6"><h2>Report an interpretable result</h2><p>Record cohort membership and exclusions, endpoint definition, effect size where supported, uncertainty, method parameters and diagnostics. Where multiple hypotheses are tested, the implemented Benjamini–Hochberg adjustment can control the declared false-discovery-rate procedure. A statistically significant modelled response is not equivalent to a clinically validated difference.</p></section>
+        <section id="section-7"><h2>Research question</h2><p>Estimate the paired distribution of a modelled arterial response to a prescribed disease intervention in an explicitly selected cohort.</p></section>
         
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>Empirical fractions in a designed virtual population are not patient risk estimates or epidemiological prevalence. Resampling and p-values do not establish clinical validity.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>

@@ -54,19 +54,33 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#spectral-analysis",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Spectral and wave analysis",
       "description": "Analyse arterial waveforms using Fourier harmonics, spectra, impedance, wave separation and frequency-domain relationships.",
       "url": "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-spectral-analysis"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities",
+      "@type": "DefinedTermSet",
+      "name": "VascuQuest scientific capability vocabulary",
+      "description": "Defined scientific research capabilities documented by the VascuQuest public research library; not independent software applications or clinical services.",
+      "url": "https://knowdyn.github.io/VascuQuest/documentation/"
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
@@ -79,7 +93,27 @@
       "@type": "SoftwareApplication",
       "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
     }
   ]
 }</script>
@@ -101,7 +135,10 @@
         <section id="section-1"><h2>Examine the frequency domain</h2><p>The spectral module provides Fourier amplitudes and phases, power and cross-spectral density, coherence, transfer functions and time–frequency analysis through STFT and CWT.</p></section>
         <section id="section-2"><h2>Study arterial wave physics</h2><p>Pressure–flow impedance, characteristic-impedance estimates, wave separation, reflection magnitude and wave intensity can be evaluated when the required aligned local signals and explicit assumptions are available.</p></section>
         <section id="section-3"><h2>Preserve sampling and location</h2><p>Frequency-domain methods require native uniform time sampling. Local pressure–flow relations require co-location. Cross-site signal associations require the same virtual subject and aligned time coordinates.</p></section>
-        <section id="section-4"><h2>Research question</h2><p>Compare the spectral structure of pressure and flow across matched virtual states, or quantify cross-site signal association without assuming causation.</p></section>
+        <section id="section-4"><h2>Pressure–flow input impedance</h2><p>For aligned local pressure and volumetric flow after mean removal, complex harmonic impedance is Z_n = P_n/Q_n. Its magnitude has units Pa·s/m³ and its phase is reported in radians. Harmonics whose flow coefficient is below the declared denominator threshold are undefined rather than assigned arbitrary impedance. The higher-harmonic median estimator of characteristic impedance is method dependent.</p></section>
+        <section id="section-5"><h2>Forward and backward waves</h2><p>With pulsatile pressure P′ (Pa), flow Q′ (m³/s) and explicit characteristic impedance Zc (Pa·s/m³), separated pressure components are (P′ + ZcQ′)/2 and (P′ − ZcQ′)/2. The implemented reflection magnitude is the ratio of maximum absolute backward pressure to maximum absolute forward pressure, not every reflection coefficient used in the literature.</p></section>
+        <section id="section-6"><h2>Choose the appropriate analysis</h2><p>For aligned local pressure and velocity, net wave intensity is (dP/dt)(dU/dt); separated components additionally require density and wave speed. Spectral density and coherence answer different questions from wave separation. Report native sampling, harmonic range, denominator threshold, location and impedance assumptions. Compare only source-supported path positions when studying spatial harmonic evolution.</p></section>
+        <section id="section-7"><h2>Research question</h2><p>Compare the spectral structure of pressure and flow across matched virtual states, or quantify cross-site signal association without assuming causation.</p></section>
         
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>Coherence is not proof of causal transmission. Wave separation inherits the supplied impedance assumptions, and derived spectra do not create new physiological measurements.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>

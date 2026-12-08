@@ -56,19 +56,33 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#mechanical-closure",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Mechanical-closure kinematics",
       "description": "Investigate strain, rotation, Lamb loading, hydrodynamic charge and traction using existing certified axisymmetric fields.",
       "url": "https://knowdyn.github.io/VascuQuest/mechanical-closure/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-mechanical-closure"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities",
+      "@type": "DefinedTermSet",
+      "name": "VascuQuest scientific capability vocabulary",
+      "description": "Defined scientific research capabilities documented by the VascuQuest public research library; not independent software applications or clinical services.",
+      "url": "https://knowdyn.github.io/VascuQuest/documentation/"
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
@@ -81,7 +95,27 @@
       "@type": "SoftwareApplication",
       "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
     }
   ]
 }</script>
@@ -103,7 +137,10 @@
         <section id="section-1"><h2>Go beyond a scalar shear descriptor</h2><p>The mechanical-closure layer derives strain and rotation tensors, Q, Lamb vector, hydrodynamic charge and complete Newtonian wall traction from an existing KinematicLift and explicit physical inputs.</p></section>
         <section id="section-2"><h2>Independent physical construction</h2><p>Generalized Crocco terms are constructed independently rather than forcing a residual to zero. Near-wall Lamb loading is evaluated in an explicitly defined radial-shell control volume; for a sloped wall this is not silently redefined as a strictly normal shell.</p></section>
         <section id="section-3"><h2>Compare mechanical states</h2><p>Dimensionless mechanical-state vectors and declared correspondence weights support closure-distance comparisons. Pressure, time, density, viscosity and characteristic scales must be supplied explicitly. Analytical Poiseuille benchmarks and independent certificates delimit the qualification.</p></section>
-        <section id="section-4"><h2>Research question</h2><p>Can two states with similar wall-shear descriptors differ in their broader mechanical-state representation? The qualified closure metric supports that defined comparison.</p></section>
+        <section id="section-4"><h2>Independent identities and physical units</h2><p>With strain tensor S and rotation tensor Ω (s⁻¹), Q = (Ω:Ω − S:S)/2 has units s⁻². For velocity u and vorticity ω, the Lamb vector convention is ℓ = u × ω, with L = −ℓ. Hydrodynamic charge is independently evaluated as div(L) and −2Q − ∇²K, where K is kinetic energy per unit mass. Their difference is a numerical implementation check, not a fitted closure.</p></section>
+        <section id="section-5"><h2>Traction and mechanical-head decomposition</h2><p>Newtonian tangential traction is the projection (I − nnᵀ)(2μS)n at the local wall normal n; μ is dynamic viscosity in Pa·s. The generalised Crocco decomposition independently constructs unsteady acceleration, mechanical-head gradient and viscous diffusion, retaining the vector residual. Inputs include explicit physical time, pressure in Pa, density, viscosity and characteristic scales.</p></section>
+        <section id="section-6"><h2>Qualification and comparison design</h2><p>Effective third source derivatives require at least four stored positions within an anatomical differentiation run; shorter runs are masked. The analytical Poiseuille paired regression demonstrates equal wall shear when U/R is fixed but a different near-wall Lamb load, with a fourfold difference in the documented benchmark. This qualifies the comparison under declared correspondence and thresholds; it is not evidence of different biological responses.</p></section>
+        <section id="section-7"><h2>Research question</h2><p>Can two states with similar wall-shear descriptors differ in their broader mechanical-state representation? The qualified closure metric supports that defined comparison.</p></section>
         
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>Deterministic post-processing under the declared kinematic and Newtonian assumptions; not a general CFD/FSI solution or proof of a biological mechanism.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>

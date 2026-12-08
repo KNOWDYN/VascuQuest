@@ -51,6 +51,14 @@
         "https://knowdyn.github.io/VascuQuest/vascular-mechanics/",
         "https://knowdyn.github.io/VascuQuest/spectral-analysis/",
         "https://knowdyn.github.io/VascuQuest/scientific-integrity/"
+      ],
+      "mentions": [
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#archive"
+        },
+        {
+          "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+        }
       ]
     },
     {
@@ -79,10 +87,68 @@
       }
     },
     {
+      "@id": "https://knowdyn.github.io/VascuQuest/#archive",
+      "@type": "Dataset",
+      "name": "Cardioacoustics_ECs_v1.0.0",
+      "description": "Separate frozen research archive underlying the public dashboard. The source ZIP is not redistributed by this website.",
+      "citation": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#pwdb"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#pwdb",
+      "@type": "Dataset",
+      "name": "Pulse Wave Database (PWDB): A database of arterial pulse waves representative of healthy adults",
+      "alternateName": "PWDB",
+      "description": "External dataset of simulated arterial pulse waves for 4,374 virtual subjects aged 25–75 years, designed to represent healthy adult physiology.",
+      "identifier": "https://doi.org/10.5281/zenodo.3275625",
+      "url": "https://doi.org/10.5281/zenodo.3275625",
+      "creator": [
+        {
+          "@type": "Person",
+          "name": "Peter H Charlton",
+          "sameAs": "https://orcid.org/0000-0003-3836-8655"
+        },
+        {
+          "@type": "Person",
+          "name": "Jorge Mariscal Harana"
+        },
+        {
+          "@type": "Person",
+          "name": "Samuel Vennin"
+        },
+        {
+          "@type": "Person",
+          "name": "Ye Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Phil Chowienczyk"
+        },
+        {
+          "@type": "Person",
+          "name": "Jordi Alastruey",
+          "sameAs": "https://orcid.org/0000-0003-3742-5259"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zenodo"
+      },
+      "datePublished": "2019-04-10",
+      "version": "0.2.0 Revised Submission to AJP Heart Circ",
+      "license": "https://opendatacommons.org/licenses/pddl/1.0/"
+    },
+    {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
@@ -95,7 +161,27 @@
       "@type": "SoftwareApplication",
       "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
     }
   ]
 }</script>
@@ -117,7 +203,10 @@
         <section id="section-1"><h2>A mechanical input to the arterial wall</h2><p>The cardioacoustics extension studies independently supplied root-pressure spectra as mechanical excitations of the virtual arterial network. It combines an oscillatory Womersley flow relation with a linearised elastic-Voigt wall law; it does not treat PWDB high-order pulse harmonics as measured heart sounds.</p></section>
         <section id="section-2"><h2>A curated research dataset</h2><p>The public summary derives from Cardioacoustics_ECs_v1.0.0. The frozen archive is not redistributed here. Its cohort consists of 102 virtual subjects, five arterial sites and three modelled wall states; the browser presents 21 samples of a 61-bin frequency grid spanning 10–40 Hz.</p></section>
         <section id="section-3"><h2>What the measures mean</h2><p>Pressure transfer gain is expressed in dB; endothelial traction transfer in mPa per Pa of root pressure; and wall displacement transfer in nm per Pa. The 18 Hz WP2/A2 exposure uses a 310 Pa root-pressure input. The displayed harmonic reconstruction is a single-frequency component for virtual subject #1048, not a measured time-domain signal.</p></section>
-        <section id="section-4"><h2>Research question</h2><p>How do prescribed wall states alter the magnitude of the predicted mechanical response across different arterial locations? The table below presents archived cohort medians, not patient measurements.</p></section>
+        <section id="section-4"><h2>Frequency-domain arterial mechanics</h2><p>The local wall compliance is complex and frequency dependent: C*A(ω) = [β/(2A₀) + iωΓ/√A₀]⁻¹, where A₀ is reference area, β and Γ are the documented elastic and viscous wall parameters, and ω is angular frequency (rad/s). The Womersley relation supplies the oscillatory flow factor. These together define a coupled blood–wall propagation mode rather than a bulk-fluid sound-speed approximation.</p></section>
+        <section id="section-5"><h2>Network assembly and termination</h2><p>Analytical transfer matrices for individual arterial cells are cascaded and reduced to a two-port pressure/volume-flow admittance per arterial segment. The optional pyva backend assembles the network and junctions. It imposes the root pressure spectrum and uses matched terminal impedances; this isolates wall-state effects without asserting that low-frequency Windkessel parameters describe acoustic terminations.</p></section>
+        <section id="section-6"><h2>How to read the public results</h2><p>A transfer magnitude normalised by root pressure is distinct from absolute pressure, traction or displacement under the 310 Pa exposure. The archived pressure medians are magnitudes across the cohort, not the mean of signed instantaneous pressures. The reference phasor uses one subject&#39;s complex coefficient and should not be conflated with a cohort-average waveform. The network backend requires Python 3.12 or later and its optional dependency.</p></section>
+        <section id="section-7"><h2>Research question</h2><p>How do prescribed wall states alter the magnitude of the predicted mechanical response across different arterial locations? The table below presents archived cohort medians, not patient measurements.</p></section>
         <section class="research-data" aria-labelledby="data-heading"><h2 id="data-heading">Archived 18 Hz pressure response</h2><p>Median absolute local pressure phasor magnitude (Pa), WP2/A2, 102 virtual subjects. Values are read from the unchanged public JSON.</p><div class="research-table-scroll"><table><caption>Median pressure phasor magnitude (Pa) by arterial site and modelled wall state</caption><thead><tr><th scope="col">Arterial site</th><th scope="col">Healthy</th><th scope="col">Partially stiffened</th><th scope="col">Stiffened</th></tr></thead><tbody><tr><th scope="row">Proximal aorta</th><td>280.7</td><td>274.2</td><td>274.7</td></tr><tr><th scope="row">Left common carotid</th><td>240.6</td><td>244.6</td><td>245.7</td></tr><tr><th scope="row">Abdominal aorta IV</th><td>313.0</td><td>335.8</td><td>342.2</td></tr><tr><th scope="row">Left common iliac</th><td>279.0</td><td>294.5</td><td>301.8</td></tr><tr><th scope="row">Left femoral pathway</th><td>143.8</td><td>180.2</td><td>192.0</td></tr></tbody></table></div><p><a href="../assets/cardioacoustics-dashboard.json">Inspect the public JSON dataset</a> · <a href="../#laboratory">Open the interactive Research Signal Explorer</a>.</p><p class="research-fine">Source archive: Cardioacoustics_ECs_v1.0.0. Recorded source SHA-256: <code>2848af6d21765129ba66179734ee54a756e484c833de2af3c22143c437f693bb</code>. The original archive is not distributed here; no independent DOI or licence is asserted for the summary.</p></section>
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>The analytical coupled blood–wall mode is not three-dimensional CFD or numerical FSI. Physical plausibility and predicted loading do not establish a biological endothelial response or a clinical outcome.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>

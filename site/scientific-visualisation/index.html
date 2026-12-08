@@ -54,19 +54,33 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#scientific-visualisation",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Scientific visualisation",
       "description": "Create declarative, traceable scientific figures from already-defined VascuQuest results.",
       "url": "https://knowdyn.github.io/VascuQuest/scientific-visualisation/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-scientific-visualisation"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities",
+      "@type": "DefinedTermSet",
+      "name": "VascuQuest scientific capability vocabulary",
+      "description": "Defined scientific research capabilities documented by the VascuQuest public research library; not independent software applications or clinical services.",
+      "url": "https://knowdyn.github.io/VascuQuest/documentation/"
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
@@ -79,7 +93,27 @@
       "@type": "SoftwareApplication",
       "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
     }
   ]
 }</script>
@@ -101,7 +135,10 @@
         <section id="section-1"><h2>Figures as reproducible specifications</h2><p>FigureSpec, PanelSpec and LayerSpec describe multipanel layouts and the scientific results being displayed. Insets, waveforms, distributions, spectra, heatmaps and mechanics results can share a documented figure specification.</p></section>
         <section id="section-2"><h2>Large-cohort rendering</h2><p>Rendering may rasterise dense graphics for efficiency, but it must not silently drop observations. Aggregation and density estimation are explicit transformations rather than hidden changes to data.</p></section>
         <section id="section-3"><h2>Publication-oriented layout</h2><p>The engine supports externally placed legends with collision checks and repeatable figure geometry. Statistical annotations should originate in declared analytical results rather than being silently recalculated for decoration.</p></section>
-        <section id="section-4"><h2>Research question</h2><p>Reproduce a multipanel comparison of healthy and modelled disease waveforms using the same declared inputs and figure specification.</p></section>
+        <section id="section-4"><h2>The figure is a scientific recipe</h2><p>A FigureSpec defines ordered panels with unique identities; each PanelSpec contains one or more layers and may contain insets. A layer refers to a scientific result with its quantity, coordinate and provenance. Line, scatter and step plots require compatible one-dimensional coordinates; a heatmap requires a two-dimensional result with declared axis semantics.</p></section>
+        <section id="section-5"><h2>Choose representations that retain meaning</h2><p>An empirical cumulative distribution can display cohort distributions without hiding individual membership in an unexplained scatter reduction. Hexbin plots aggregate explicitly specified x/y observations into cells, while histograms declare their bin count. These transformations should be reported when material to interpretation; rendering optimisation alone must not change scientific values.</p></section>
+        <section id="section-6"><h2>Reproduce the publication output</h2><p>Persist the figure specification alongside the analysed results and rendered output. Multiple arterial time series retain separate location and provenance references even on one axis. Insets remain within parent bounds; exterior legends are measured and checked against plots, axis labels, titles and neighbouring panels. Numerical claims should originate in explicit analytical outputs, not the renderer.</p></section>
+        <section id="section-7"><h2>Research question</h2><p>Reproduce a multipanel comparison of healthy and modelled disease waveforms using the same declared inputs and figure specification.</p></section>
         
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>The plotting layer is not the source of scientific values and does not change evidence semantics.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>

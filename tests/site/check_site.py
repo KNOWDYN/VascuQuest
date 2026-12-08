@@ -128,7 +128,7 @@ assert pwdb["identifier"] == "https://doi.org/10.5281/zenodo.3275625"
 assert pwdb["license"] == "https://opendatacommons.org/licenses/pddl/1.0/"
 assert "license" not in dashboard and "license" not in ids[base + "#archive"]
 assert dashboard["distribution"]["contentUrl"] == base + "assets/cardioacoustics-dashboard.json"
-assert set(x["termCode"] for x in nodes if x["@type"] == "DefinedTerm") == {"SOURCE","RECONSTRUCTED","DERIVED","INFERRED","MODELLED"}
+assert set(x["termCode"] for x in nodes if x["@type"] == "DefinedTerm" and x.get("inDefinedTermSet", {}).get("@id") == base + "#evidence-classes") == {"SOURCE","RECONSTRUCTED","DERIVED","INFERRED","MODELLED"}
 assert "not clinical predictions" in HTML and "not patients" in HTML
 assert "4,374" in HTML and "102" in HTML
 assert "knowledge-graph.jsonld" in HTML
@@ -192,7 +192,49 @@ for slug in slugs:
     local = json.loads(block[1])
     page_node = local["@graph"][0]
     assert page_node == ids[base + "#page-" + slug.replace("/", "-")]
-    assert local["@graph"][1] == ids[page_node["mainEntity"]["@id"]]
+    # Each local graph is independently reference-closed.
+    local_nodes = local["@graph"]
+    local_ids = {n["@id"]: n for n in local_nodes}
+    assert len(local_ids) == len(local_nodes), f"Duplicate local IDs: {slug}"
+    assert local_nodes[1]["@id"] == page_node["mainEntity"]["@id"]
+    def local_refs(value):
+        if isinstance(value, dict):
+            if set(value) == {"@id"}:
+                assert value["@id"] in local_ids, f"Unresolved local reference: {slug}: {value}"
+            for v in value.values():
+                local_refs(v)
+        elif isinstance(value, list):
+            for v in value:
+                local_refs(v)
+    local_refs(local)
+    for node in local_nodes:
+        original = ids[node["@id"]]
+        assert all(original.get(k) == v for k, v in node.items()), f"Noncanonical entity value: {slug}"
+        permitted_omissions = {
+            base + "#website": {"hasPart"},
+            base + "#software": {"about", "citation", "hasPart", "featureList"},
+            base + "#scientific-capabilities": {"hasDefinedTerm"},
+        }.get(node["@id"], set()) | {"subjectOf"}
+        assert set(original) - set(node) <= permitted_omissions
+        assert {"@id", "@type", "name"} <= set(node)
+    if slug == "cardioacoustics":
+        assert {base + "#archive", base + "#pwdb"} <= set(local_ids)
+    if slug == "scientific-integrity":
+        assert all(base + "#evidence-" + v.lower() in local_ids for v in ("SOURCE","RECONSTRUCTED","DERIVED","INFERRED","MODELLED"))
+    if slug == "citation":
+        assert page_node["mainEntity"]["@id"] == base + "#software"
+        assert {base + "#author", base + "#historical-citation", base + "#pwdb"} <= set(local_ids)
+        assert "citation" in local_ids[base + "#software"]
+    if slug == "documentation":
+        assert page_node["@type"] == "CollectionPage"
+        assert local_nodes[1]["@type"] == "ItemList"
+        assert local_nodes[1]["numberOfItems"] == 12
+    record = next(p for p in registry["pages"] if p["slug"] == slug)
+    assert len(record["sections"]) >= 7
+    assert all(heading and body for heading, body in record["sections"])
+    assert sum(len((heading + " " + body).split()) for heading, body in record["sections"]) >= 230
+    for doc in record["docs"]:
+        assert (ROOT / "docs" / (doc + ".md")).is_file(), f"Missing scientific source: {doc}"
     assert "Scientific scope and limitations" in content
 
 for url, (content, obj) in all_pages.items():
@@ -220,3 +262,12 @@ for site in DATA["sites"]:
         assert f"<td>{state['p50']:.1f}</td>" in cardio
 assert DATA["sha256"] in cardio
 print("PASS: 13 generated pages, 14 canonical sitemap URLs, internal links, page metadata and archived static data")
+
+assert not any(node["@type"] == "Thing" for node in nodes)
+capability_set = ids[base + "#scientific-capabilities"]
+assert capability_set["@type"] == "DefinedTermSet"
+assert len(capability_set["hasDefinedTerm"]) == 8
+for ref in capability_set["hasDefinedTerm"]:
+    term = ids[ref["@id"]]
+    assert term["@type"] == "DefinedTerm" and term["inDefinedTermSet"] == {"@id": capability_set["@id"]}
+print("PASS: all 13 local semantic graphs closed; precise vocabulary, current citation identity and substantive source-linked content")

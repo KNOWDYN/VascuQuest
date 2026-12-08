@@ -106,7 +106,11 @@
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
@@ -119,7 +123,27 @@
       "@type": "SoftwareApplication",
       "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
     }
   ]
 }</script>
@@ -141,7 +165,10 @@
         <section id="section-1"><h2>Canonical external source</h2><p>The PWDB revised submission is a dataset of simulated pulse waves representative of healthy adult physiology. Its DataCite record identifies 4,374 virtual subjects across ages 25–75 in ten-year increments. It is not a dataset of 4,374 real patients.</p></section>
         <section id="section-2"><h2>What is available</h2><p>The source includes arterial pressure, flow velocity, luminal area and photoplethysmogram waves at supported sites. MATLAB, CSV and WFDB distributions are provided by the upstream source. VascuQuest preserves canonical dataset and artifact identity.</p></section>
         <section id="section-3"><h2>Attribution and rights</h2><p>The source record is Peter H Charlton, Jorge Mariscal Harana, Samuel Vennin, Ye Li, Phil Chowienczyk and Jordi Alastruey (2019), Pulse Wave Database (PWDB): A database of arterial pulse waves representative of healthy adults. DOI 10.5281/zenodo.3275625. The deposited licence is PDDL 1.0.</p></section>
-        <section id="section-4"><h2>Separate from VascuQuest</h2><p>VascuQuest accesses PWDB without re-hosting or relicensing the source. The cardioacoustics archive and its public derived summary are separate identities, not the canonical dataset.</p></section>
+        <section id="section-4"><h2>Identity and acquisition</h2><p>The canonical manifest names individual artifacts with source locators and expected checksums. Source tables, geometry, common-site waveforms and dense path-resolved files have different representations and capabilities. A matching filename alone is insufficient to establish trusted source identity. Selective access and local registration must preserve the canonical record and verify the applicable artifact.</p></section>
+        <section id="section-5"><h2>A designed physiological population</h2><p>Variations include arterial diameter, heart rate, proximal aortic length, ejection time, mean pressure, peripheral compliance, wave speed, reverse-flow volume, stroke volume and peak-flow timing. They are prescribed deviations around age-specific model means, not measured clinical z-scores. The 116-segment geometry represents the source vascular model, not observed three-dimensional patient anatomy.</p></section>
+        <section id="section-6"><h2>Source waveform and reconstruction boundary</h2><p>The source provides pressure P, mean velocity U, luminal area A and supported PPG waves. Flow Q = UA is recoverable where source quantities align. Dense path access uses canonical MATLAB/HDF5 structure and bounded reading; it does not interpolate missing positions or turn an unavailable waveform into a source measurement. Cite both the source record and actual software release.</p></section>
+        <section id="section-7"><h2>Separate from VascuQuest</h2><p>VascuQuest accesses PWDB without re-hosting or relicensing the source. The cardioacoustics archive and its public derived summary are separate identities, not the canonical dataset.</p></section>
         <p><a href="https://doi.org/10.5281/zenodo.3275625">Original PWDB record</a> · <a href="https://opendatacommons.org/licenses/pddl/1.0/">PDDL 1.0 licence</a>.</p>
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>Designed simulations are not a representative clinical or epidemiological sample. The PWDB licence does not establish the licence of every independently derived research archive.</p><a href="../../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>

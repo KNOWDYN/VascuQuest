@@ -57,19 +57,33 @@
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#virtual-disease",
-      "@type": "Thing",
+      "@type": "DefinedTerm",
       "name": "Virtual Disease",
       "description": "Create controlled one-dimensional vascular disease counterfactuals from canonical healthy PWDB simulation instances.",
       "url": "https://knowdyn.github.io/VascuQuest/virtual-disease/",
       "subjectOf": {
         "@id": "https://knowdyn.github.io/VascuQuest/#page-virtual-disease"
+      },
+      "inDefinedTermSet": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities"
       }
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#scientific-capabilities",
+      "@type": "DefinedTermSet",
+      "name": "VascuQuest scientific capability vocabulary",
+      "description": "Defined scientific research capabilities documented by the VascuQuest public research library; not independent software applications or clinical services.",
+      "url": "https://knowdyn.github.io/VascuQuest/documentation/"
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#website",
       "@type": "WebSite",
       "name": "VascuQuest",
-      "url": "https://knowdyn.github.io/VascuQuest/"
+      "url": "https://knowdyn.github.io/VascuQuest/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      }
     },
     {
       "@id": "https://knowdyn.github.io/VascuQuest/#organization",
@@ -82,7 +96,27 @@
       "@type": "SoftwareApplication",
       "name": "VascuQuest",
       "url": "https://knowdyn.github.io/VascuQuest/",
-      "softwareVersion": "1.0.0"
+      "description": "Open-source Python software for in silico vascular research: virtual cardiovascular populations, mechanistic disease models, haemodynamics and reproducible scientific analysis.",
+      "applicationCategory": "Scientific research software",
+      "operatingSystem": "OS independent",
+      "softwareVersion": "1.0.0",
+      "softwareRequirements": "Python >=3.11,\u003c3.15",
+      "datePublished": "2026-10-08",
+      "author": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#author"
+      },
+      "publisher": {
+        "@id": "https://knowdyn.github.io/VascuQuest/#organization"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://knowdyn.github.io/VascuQuest/assets/favicon.svg",
+      "downloadUrl": "https://github.com/KNOWDYN/VascuQuest/releases/tag/v1.0.0",
+      "isAccessibleForFree": true
+    },
+    {
+      "@id": "https://knowdyn.github.io/VascuQuest/#author",
+      "@type": "Person",
+      "name": "Khalid M. Saqr"
     }
   ]
 }</script>
@@ -104,7 +138,10 @@
         <section id="section-1"><h2>A controlled counterfactual experiment</h2><p>Virtual Disease starts with a healthy virtual subject and applies an explicit causal vascular modification. The one-dimensional cardiovascular model is solved and stored as a separate modelled dataset, preserving the source subject identity for comparisons.</p></section>
         <section id="section-2"><h2>Four disease presets</h2><p>Carotid stenosis and iliac stenosis represent local arterial narrowing. Fusiform abdominal aortic aneurysm represents an altered arterial geometry. Large-artery stiffening changes arterial wall properties. Each preset has its own documented physical and execution contract.</p></section>
         <section id="section-3"><h2>Reproducible population studies</h2><p>Parameterized cohorts preserve selection, intervention, backend and runtime identities. Researchers can inspect persisted disease-state waveforms and compare paired responses with healthy baselines using HEMOSPACE and the qualified analysis modules.</p></section>
-        <section id="section-4"><h2>Research question</h2><p>How does an explicitly prescribed stenosis or stiffness change affect modelled pressure, flow or wave mechanics in aligned virtual subjects?</p></section>
+        <section id="section-4"><h2>Interventions are model inputs, not prescribed outputs</h2><p>Stenosis transformations modify local lumen geometry and incorporate a Young/Seeley-style excess pressure-loss term. Fusiform aneurysm uses a smooth raised-cosine dilation constrained to the specified abdominal-aortic path. Large-artery stiffening scales wall stiffness to achieve an admissible model-space carotid–femoral wave-speed target. Healthy inflow and terminal-bed state remain unchanged unless explicitly modified by a preset.</p></section>
+        <section id="section-5"><h2>Define a reproducible parameter study</h2><p>Specify a disease condition, anatomical extent and severity within its documented admissible domain. Cohort planning must reject invalid geometry or a stiffening target below the healthy baseline rather than silently clipping it. Keep healthy and counterfactual dataset identities separate, and preserve backend, numerical configuration, subject identity and warnings in the persisted result bundle.</p></section>
+        <section id="section-6"><h2>Interpret the difference correctly</h2><p>An aligned pressure or flow difference is a response to the declared intervention, conditional on the one-dimensional model and its boundary conditions. Subsequent statistics and derived mechanics can quantify that response, but do not convert it into observed therapeutic benefit, clinical severity or risk.</p></section>
+        <section id="section-7"><h2>Research question</h2><p>How does an explicitly prescribed stenosis or stiffness change affect modelled pressure, flow or wave mechanics in aligned virtual subjects?</p></section>
         
         <section class="research-boundary"><h2>Scientific scope and limitations</h2><p>The modelled states are not patients or clinically validated digital twins. The one-dimensional model does not resolve three-dimensional sac recirculation, thrombosis, rupture, plaque vulnerability or treatment efficacy.</p><a href="../scientific-integrity/">Read the scientific integrity framework</a></section>
       </article>
